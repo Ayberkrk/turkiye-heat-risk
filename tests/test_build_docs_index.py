@@ -114,12 +114,14 @@ def test_city_search_filters_turkish_names(tmp_path, monkeypatch):
 const assert = require('node:assert/strict');
 const input = {value: '', addEventListener: (_, fn) => { input.update = fn; }};
 const cards = ['İzmir', 'Şanlıurfa'].map(name => ({hidden: false, querySelector: () => ({textContent: name})}));
-const document = {getElementById: () => input, querySelectorAll: () => cards};
+const status = {textContent: ""};
+const document = {getElementById: id => id === "sehir-arama" ? input : status, querySelectorAll: () => cards};
 """ + script + """
 for (const [query, expected] of [['IZMIR', [false, true]], ['sanliurfa', [true, false]], ['zzz', [true, true]], ['', [false, false]]]) {
     input.value = query;
     input.update();
     assert.deepEqual(cards.map(card => card.hidden), expected);
+    assert.equal(status.textContent, query === "zzz" ? "Şehir bulunamadı." : "");
 }
 """
     subprocess.run([node, "-e", harness], check=True, capture_output=True, text=True)
