@@ -14,6 +14,8 @@
            transition: transform 0.15s; }
   .kart[hidden] { display: none; }
   .arama { max-width: 900px; margin: 0 auto 20px; }
+  .arama-sonucu { max-width: 900px; margin: 0 auto 20px; }
+  .arama-sonucu:empty { margin: 0; }
   .arama input { display: block; width: 100%; box-sizing: border-box; padding: 12px;
                   border: 1px solid #aaa; border-radius: 6px; font-size: 16px; }
   .kart:hover { transform: translateY(-4px); }
@@ -44,6 +46,7 @@ türevi), kod MIT lisanslıdır. Yöntem, sınırlamalar ve kod:
 <label for="sehir-arama">Şehir ara</label>
 <input id="sehir-arama" type="search" placeholder="Şehir adı" autocomplete="off">
 </div>
+<p id="arama-sonucu" class="arama-sonucu" role="status" aria-live="polite"></p>
 <div class="kartlar">
 <div class="kart">
         <h2><a href="./adana/index.html">Adana</a></h2>
@@ -609,13 +612,17 @@ türevi), kod MIT lisanslıdır. Yöntem, sınırlamalar ve kod:
 <script>
   const arama = document.getElementById("sehir-arama");
   const kartlar = document.querySelectorAll(".kart");
+  const sonuc = document.getElementById("arama-sonucu");
   const normalize = text => text.toLocaleLowerCase("tr").normalize("NFD")
     .replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
   arama.addEventListener("input", () => {
     const query = normalize(arama.value.trim());
+    let eslesen = 0;
     kartlar.forEach(kart => {
       kart.hidden = !normalize(kart.querySelector("h2").textContent).includes(query);
+      if (!kart.hidden) eslesen++;
     });
+    sonuc.textContent = query && eslesen === 0 ? "Şehir bulunamadı." : "";
   });
 </script>
 </body>
