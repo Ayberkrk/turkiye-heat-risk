@@ -45,7 +45,7 @@ as it does.
 | **Municipality, planner, NGO** | Neighbourhood ranking, the 1,000 highest-risk streets, report-ready figures, a printable summary | The city's **Excel** file and **summary report** ([Download data](#download-data)) |
 | **GIS user** | All roads and neighbourhood polygons with component columns | **GeoPackage** (opens as one file in QGIS, ArcGIS, NetCAD) |
 | **Journalist** | A table and chart answering "which neighbourhoods are most at risk, and why?" | The "Mahalleler" sheet, `en_riskli_mahalleler.png` |
-| **Researcher** | Every component per road, uncertainty ranges, all cities in one table, a reproducibility manifest | **CSV** + `manifest.json`, `docs/veri/turkiye_mahalleler.csv`, [example notebook](examples/hizli_baslangic.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ayberkrk/turkiye-heat-risk/blob/main/examples/hizli_baslangic.ipynb) |
+| **Researcher** | Every component per road, uncertainty ranges, all cities in one table, a reproducibility manifest | **CSV** + `manifest.json`, `docs/veri/turkiye_mahalleler.csv`, [example notebook](examples/quick_start.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ayberkrk/turkiye-heat-risk/blob/main/examples/quick_start.ipynb) |
 | **Developer, contributor** | A city-agnostic Python pipeline, 550+ tests, a template for new cities | [Quick start](#quick-start), [CONTRIBUTING.en.md](CONTRIBUTING.en.md) |
 
 ## Download data
@@ -74,6 +74,8 @@ are a derivative of OpenStreetMap, so the data package is under **ODbL 1.0**
 (CC BY 4.0); Landsat: USGS (public domain). Code: MIT.
 
 ## Quick start
+
+Explore the published tables in the [English quick-start notebook](examples/quick_start.ipynb) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ayberkrk/turkiye-heat-risk/blob/main/examples/quick_start.ipynb).
 
 ```bash
 git clone https://github.com/Ayberkrk/turkiye-heat-risk.git
