@@ -373,14 +373,18 @@ def run_uncertainty(roads: gpd.GeoDataFrame, years: list[str], main_year: str,
     mahalle_out = None
     if mahalle_ranks:
         ranks = pd.concat(mahalle_ranks, axis=1)
+        top_count = max(1, int(np.ceil(len(ranks) * 0.10)))
         mahalle_out = pd.DataFrame({
             "yol_sayisi": mahalle_key.value_counts(),
             "sira_varsayilan": ranks.iloc[:, 0],
             "sira_medyan": ranks.median(axis=1),
             "sira_p05": ranks.quantile(0.05, axis=1),
             "sira_p95": ranks.quantile(0.95, axis=1),
-            "olasilik_ilk_5": (ranks <= 5).mean(axis=1),
-            "olasilik_ilk_20": (ranks <= 20).mean(axis=1),
+            # Mahalle sayısı eşiği aşmıyorsa olasılık tanım gereği 1'dir ve
+            # kararlılık hakkında bir şey söylemez; boş bırakılır.
+            "olasilik_ilk_5": (ranks <= 5).mean(axis=1) if len(ranks) > 5 else np.nan,
+            "olasilik_ilk_20": (ranks <= 20).mean(axis=1) if len(ranks) > 20 else np.nan,
+            "mahalle_olasilik_ilk_yuzde10": (ranks <= top_count).mean(axis=1),
         }).sort_values("sira_varsayilan")
         mahalle_out.index.name = "mahalle"
 

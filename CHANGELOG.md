@@ -5,6 +5,17 @@ değişiklikleri sürüm sürüm listeler.
 
 ## Unreleased
 
+## 2.1.2 - 2026-12-15
+
+- Düzeltme: veri paketindeki `enlem` ve `boylam` 1 ondalığa yuvarlanıyordu,
+  yollar konumundan bulunamıyordu; artık 6 ondalık.
+- Bir karosunda yıl başına 2'den az sahne olan 8 şehirde `hvi_degisim` ve
+  `lst_degisim` boş; özet raporlara yıllar arası fark uyarısı,
+  `turkiye_sehirler.csv` dosyasına `karo_basina_en_az_sahne` eklendi.
+- Mahalle kararlılığı artık `mahalle_olasilik_ilk_yuzde10` ile gösteriliyor.
+  `olasilik_ilk_5` ve `olasilik_ilk_20`, sıralanan mahalle sayısı bu eşikleri
+  aşmayan şehirlerde (değer tanım gereği 1'di) boş.
+
 ## 2.1.1 - 2026-11-07
 
 - Site artık kendi iş akışıyla (`.github/workflows/pages.yml`) yayımlanıyor;

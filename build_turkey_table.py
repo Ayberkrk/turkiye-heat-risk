@@ -30,7 +30,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from core.cache import atomic_output_path  # noqa: E402
 from core.city_config import CITIES_DIR, load_city_config  # noqa: E402
-from core.export import DISCLAIMER, SOURCES, write_workbook  # noqa: E402
+from core.export import (  # noqa: E402
+    CHANGE_NOTE,
+    DISCLAIMER,
+    MIN_SCENES_FOR_CHANGE,
+    SOURCES,
+    change_is_comparable,
+    min_scenes_per_tile,
+    write_workbook,
+)
 from core.paths import DOCS_DIR, OUTPUT_DIR  # noqa: E402
 
 RELATIVE_NOTE = (
@@ -48,7 +56,7 @@ def _km_weighted(frame: pd.DataFrame, column: str) -> float | None:
     return round(float((frame.loc[valid, column] * weights).sum() / weights.sum()), 3)
 
 
-def collect(output_dir: Path = OUTPUT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
+def collect(output_dir: Path = OUTPUT_DIR, docs_dir: Path = DOCS_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     mahalle_parts, city_rows = [], []
     for city_dir in sorted(p for p in CITIES_DIR.iterdir() if (p / "config.yaml").exists()):
         city_id = city_dir.name
@@ -65,6 +73,8 @@ def collect(output_dir: Path = OUTPUT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
         top = (reliable if len(reliable) else mahalle).iloc[0]
         lst_last = _km_weighted(mahalle, f"lst_ort_{main_year}")
         lst_first = _km_weighted(mahalle, "lst_ort_2020") if main_year != 2020 else None
+        min_scenes = min_scenes_per_tile(docs_dir / city_id / "manifest.json", ["2020", str(main_year)])
+        has_change = lst_last is not None and lst_first is not None and change_is_comparable(min_scenes)
 
         city_rows.append({
             "sehir": config.name, "sehir_kimligi": city_id,
@@ -72,7 +82,8 @@ def collect(output_dir: Path = OUTPUT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
             "yol_sayisi": int(mahalle["yol_sayisi"].sum()), "toplam_yol_km": round(float(mahalle["toplam_yol_km"].sum()), 1),
             f"lst_ort_{main_year}": lst_last,
             f"ndvi_ort_{main_year}": _km_weighted(mahalle, f"ndvi_ort_{main_year}"),
-            "lst_degisim": round(lst_last - lst_first, 3) if lst_last is not None and lst_first is not None else None,
+            "lst_degisim": round(lst_last - lst_first, 3) if has_change else None,
+            "karo_basina_en_az_sahne": min_scenes,
             "en_riskli_mahalle": f"{top['mahalle_adi']} ({top['ilce_adi']})",
             "demografi_ilce_ici_sabit": bool(mahalle["ilce_adi"].nunique() == 1),
         })
@@ -81,14 +92,17 @@ def collect(output_dir: Path = OUTPUT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.concat(mahalle_parts, ignore_index=True), pd.DataFrame(city_rows)
 
 
-def build(output_dir: Path = OUTPUT_DIR, target: Path = DOCS_DIR / "veri") -> Path:
-    mahalle, cities = collect(output_dir)
+def build(output_dir: Path = OUTPUT_DIR, target: Path = DOCS_DIR / "veri",
+          docs_dir: Path = DOCS_DIR) -> Path:
+    mahalle, cities = collect(output_dir, docs_dir)
     target.mkdir(parents=True, exist_ok=True)
     with atomic_output_path(target / "turkiye_mahalleler.csv") as temporary:
         mahalle.to_csv(temporary, index=False)
     with atomic_output_path(target / "turkiye_sehirler.csv") as temporary:
         cities.to_csv(temporary, index=False)
     readme = pd.DataFrame([("Önemli", DISCLAIMER), ("Şehirler arası karşılaştırma", RELATIVE_NOTE),
+                           ("Yıllar arası karşılaştırma", CHANGE_NOTE + " karo_basina_en_az_sahne değeri "
+                            f"{MIN_SCENES_FOR_CHANGE}'den küçük şehirlerde lst_degisim ve hvi_degisim boştur."),
                            ("Sütunların anlamı", "Her şehrin veri paketindeki sutun_sozlugu.csv ile aynı.")],
                           columns=["Başlık", "Açıklama"])
     write_workbook(target / "turkiye_isi_riski.xlsx", {

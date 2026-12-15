@@ -189,6 +189,20 @@ def test_mahalle_ranks_and_outputs_are_written(tmp_path):
     assert len(written) == N and {"olasilik_ilk_yuzde10", "sira_bandi"} <= set(written.columns)
 
 
+@pytest.mark.parametrize(("count", "top5_known", "top20_known"), [(4, False, False), (6, True, False), (24, True, True)])
+def test_top_k_probability_is_blank_when_every_neighbourhood_qualifies(count, top5_known, top20_known):
+    roads = _roads(n=count * unc.MIN_SEGMENTS_PER_MAHALLE)
+    roads["mahalle_adi"] = [f"M{i % count}" for i in range(len(roads))]
+    mahalle = unc.run_uncertainty(roads, YEARS, "2026", unc.UncertaintySettings(runs=20))["mahalle"]
+    assert len(mahalle) == count
+    assert mahalle["olasilik_ilk_5"].notna().all() == top5_known
+    assert mahalle["olasilik_ilk_20"].notna().all() == top20_known
+    share = mahalle["mahalle_olasilik_ilk_yuzde10"]
+    # Her koşuda en az ceil(%10) mahalle ilk dilimdedir (eşitlik yoksa tam o kadar).
+    assert share.between(0, 1).all()
+    assert share.sum() == pytest.approx(max(1, int(np.ceil(count * 0.10))))
+
+
 def test_too_few_runs_is_an_error():
     with pytest.raises(ValueError, match="iki koşu"):
         unc.run_uncertainty(_roads(), YEARS, "2026", unc.UncertaintySettings(runs=1))

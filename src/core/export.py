@@ -31,6 +31,7 @@ import json
 import re
 import shutil
 import zipfile
+from collections import Counter
 from datetime import UTC, datetime
 from html import escape
 from pathlib import Path
@@ -57,6 +58,19 @@ RELEASE_DOWNLOAD_URL = f"{REPO_URL}/releases/latest/download"
 MIN_SEGMENTS_PER_MAHALLE = 20
 PRIORITY_ROAD_COUNT = 1000
 HIGH_CATEGORIES = ["Kritik", "Aşırı Kritik"]
+
+# 6 hane yaklaşık 0,1 m'dir. Koordinatlar öteki ondalıklı sütunlar gibi 1 haneye
+# yuvarlanırsa yol haritada bulunamaz (0,1 derece yaklaşık 10 km).
+COORDINATE_DIGITS = 6
+
+# Bir karonun yılı temsil etmesi için gereken en az sahne. Tek sahne o günün
+# havasını ölçer; iki yılın farkı iklim ya da kent değişimi gibi okunamaz.
+MIN_SCENES_FOR_CHANGE = 2
+
+CHANGE_NOTE = (
+    "Yıllar arası fark, seçilen uydu geçişlerindeki hava koşullarını da içerir; ısınma ya da soğuma eğilimi "
+    "olarak yorumlanmamalıdır."
+)
 
 DISCLAIMER = (
     "Bu endeks bir önceliklendirme aracıdır: sağlık verisiyle (acil başvuru, ölüm) doğrulanmamıştır. "
@@ -110,15 +124,19 @@ COLUMN_DICTIONARY = {
     "toplam_yol_km": ("Birimdeki yolların toplam uzunluğu", "km"),
     "hvi_ort_{year}": ("Birimdeki yolların ortalama HVI'si", "0-100"),
     "yuksek_risk_payi_{year}": ("Birimdeki yolların Kritik ya da Aşırı Kritik olan payı", "0-1"),
-    "hvi_degisim": ("Ortalama HVI'nin ilk yıldan son yıla değişimi", "puan"),
+    "hvi_degisim": ("Ortalama HVI'nin ilk yıldan son yıla değişimi. " + CHANGE_NOTE + " Bir karosunda yıl başına "
+                    f"{MIN_SCENES_FOR_CHANGE} sahneden az olan şehirlerde boştur", "puan"),
     "sira": ("Ortalama HVI'ye göre şehir içi sıra (1 = en riskli)", ""),
     "guvenilir_ortalama": (f"Birimde en az {MIN_SEGMENTS_PER_MAHALLE} yol var mı", "Evet/Hayır"),
     "olasilik_ilk_yuzde10": ("Belirsizlik analizinde yolun en riskli %10'da kalma olasılığı", "0-1"),
     "sira_p05": ("Belirsizlik analizinde sıra yüzdeliğinin %5 değeri", "0-1"),
     "sira_p95": ("Belirsizlik analizinde sıra yüzdeliğinin %95 değeri", "0-1"),
-    "olasilik_ilk_5": ("Belirsizlik analizinde mahallenin en riskli 5 mahalle arasında kalma olasılığı", "0-1"),
-    "olasilik_ilk_20": ("Belirsizlik analizinde mahallenin en riskli 20 mahalle arasında kalma olasılığı",
-                        "0-1"),
+    "olasilik_ilk_5": ("Belirsizlik analizinde mahallenin en riskli 5 mahalle arasında kalma olasılığı; "
+                       "sıralanan mahalle sayısı 5 ya da daha azsa boş", "0-1"),
+    "olasilik_ilk_20": ("Belirsizlik analizinde mahallenin en riskli 20 mahalle arasında kalma olasılığı; "
+                        "sıralanan mahalle sayısı 20 ya da daha azsa boş", "0-1"),
+    "mahalle_olasilik_ilk_yuzde10": ("Belirsizlik analizinde mahallenin, şehrin sıralanan mahallelerinin en riskli "
+                                     "%10'u arasında kalma olasılığı (en az bir mahalle)", "0-1"),
     "sira_medyan": ("Belirsizlik analizinde mahalle sırasının medyanı", ""),
 }
 
@@ -172,17 +190,37 @@ def tidy_roads(roads: gpd.GeoDataFrame, years: list[str]) -> gpd.GeoDataFrame:
                 renames[source.format(year=year)] = target.format(year=year)
     out = roads[list(renames)].rename(columns=renames)
     centroids = roads.to_crs(roads.estimate_utm_crs()).geometry.centroid.to_crs("EPSG:4326")
-    out.insert(out.columns.get_loc("ilce_adi") + 1 if "ilce_adi" in out else 0, "enlem", centroids.y.round(6))
-    out.insert(out.columns.get_loc("enlem") + 1, "boylam", centroids.x.round(6))
+    out.insert(out.columns.get_loc("ilce_adi") + 1 if "ilce_adi" in out else 0, "enlem",
+               centroids.y.round(COORDINATE_DIGITS))
+    out.insert(out.columns.get_loc("enlem") + 1, "boylam", centroids.x.round(COORDINATE_DIGITS))
     for column in out.columns:
-        if pd.api.types.is_float_dtype(out[column]):
+        if column not in ("enlem", "boylam") and pd.api.types.is_float_dtype(out[column]):
             digits = 4 if column.startswith(("grup_", "yasli", "cocuk", "ndvi", "sosyo")) else 1
             out[column] = out[column].round(digits)
     return gpd.GeoDataFrame(out, geometry=roads.geometry, crs=roads.crs)
 
 
-def area_table(roads: pd.DataFrame, years: list[str], by: list[str]) -> pd.DataFrame:
-    """Mahalle ya da ilçe özeti: yol sayısı/uzunluğu, ortalama HVI, yüksek risk payı, değişim."""
+def min_scenes_per_tile(manifest_path: Path, years: list[str]) -> int | None:
+    """Verilen yıllarda bir karoya düşen en az sahne sayısı; manifest yoksa ya da eksikse None."""
+    try:
+        scenes = json.loads(manifest_path.read_text(encoding="utf-8"))["scenes"]
+        counts = [n for year in years for n in Counter(s["tile"] for s in scenes[year]).values()]
+        complete = all(scenes[year] for year in years)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return min(counts) if counts and complete else None
+
+
+def change_is_comparable(min_scenes: int | None) -> bool:
+    """Sahne sayısı bilinmiyorsa değişim gizlenmez; yalnızca yetersiz olduğu bilinen gizlenir."""
+    return min_scenes is None or min_scenes >= MIN_SCENES_FOR_CHANGE
+
+
+def area_table(roads: pd.DataFrame, years: list[str], by: list[str], comparable: bool = True) -> pd.DataFrame:
+    """Mahalle ya da ilçe özeti: yol sayısı/uzunluğu, ortalama HVI, yüksek risk payı, değişim.
+
+    `comparable` False ise (bkz. change_is_comparable) değişim sütunu boş bırakılır.
+    """
     valid = roads.dropna(subset=[f"hvi_yuzde_{years[-1]}", *by])
     grouped = valid.groupby(by, sort=False)
     table = pd.DataFrame({"yol_sayisi": grouped.size(),
@@ -193,7 +231,8 @@ def area_table(roads: pd.DataFrame, years: list[str], by: list[str]) -> pd.DataF
             lambda s: s.isin(HIGH_CATEGORIES).mean()
         )
     if len(years) > 1:
-        table["hvi_degisim"] = table[f"hvi_ort_{years[-1]}"] - table[f"hvi_ort_{years[0]}"]
+        change = table[f"hvi_ort_{years[-1]}"] - table[f"hvi_ort_{years[0]}"]
+        table["hvi_degisim"] = change if comparable else np.nan
     for year in years:
         for column in (f"lst_ort_{year}", f"ndvi_ort_{year}"):
             if column in valid:
@@ -230,7 +269,7 @@ def column_dictionary(columns: list[str]) -> pd.DataFrame:
 
 
 def summary_rows(config: CityConfig, roads: pd.DataFrame, mahalle: pd.DataFrame, years: list[str],
-                 uncertainty: dict | None) -> list[tuple[str, str]]:
+                 uncertainty: dict | None, comparable: bool = True) -> list[tuple[str, str]]:
     main = years[-1]
     valid = roads[f"hvi_yuzde_{main}"].notna()
     rows = [
@@ -245,6 +284,10 @@ def summary_rows(config: CityConfig, roads: pd.DataFrame, mahalle: pd.DataFrame,
     for year in years:
         counts = roads.loc[valid, f"hvi_kategori_{year}"].value_counts()
         rows.append((f"Kategori dağılımı {year}", ", ".join(f"{c}: {int(counts.get(c, 0))}" for c in CATEGORY_ORDER_5)))
+    if len(years) > 1:
+        rows.append(("Yıllar arası karşılaştırma", CHANGE_NOTE if comparable else (
+            f"Yapılmamalı: en az bir uydu karosunda yıl başına {MIN_SCENES_FOR_CHANGE} sahneden az veri var, "
+            "bu yüzden değişim sütunu boş bırakıldı. " + CHANGE_NOTE)))
     reliable = mahalle[mahalle["guvenilir_ortalama"] == "Evet"].head(5)
     rows.append(("En yüksek ortalama HVI'li 5 mahalle",
                  "; ".join(f"{r.mahalle_adi} ({r.ilce_adi}) %{r[f'hvi_ort_{main}']:.1f}" for _, r in reliable.iterrows())))
@@ -358,18 +401,18 @@ def _plot_top_mahalle(mahalle: pd.DataFrame, year: str, path: Path, count: int =
     labels = [f"{r.mahalle_adi} ({r.ilce_adi})" for _, r in top.iterrows()]
     fig, ax = plt.subplots(figsize=(9, 0.42 * len(top) + 1.4), dpi=150)
     bars = ax.barh(labels, top[f"hvi_ort_{year}"], color="#de2d26")
-    has_prob = "olasilik_ilk_20" in top
+    has_prob = "mahalle_olasilik_ilk_yuzde10" in top
     for bar, (_, row) in zip(bars, top.iterrows(), strict=True):
         text = f"{row[f'hvi_ort_{year}']:.1f}"
-        if has_prob and pd.notna(row["olasilik_ilk_20"]):
-            text += f"   ilk 20: %{row['olasilik_ilk_20'] * 100:.0f}"
+        if has_prob and pd.notna(row["mahalle_olasilik_ilk_yuzde10"]):
+            text += f"   ilk %10: %{row['mahalle_olasilik_ilk_yuzde10'] * 100:.0f}"
         ax.text(bar.get_width() + 1, bar.get_y() + bar.get_height() / 2, text, va="center", fontsize=8)
     ax.set_xlim(0, 135 if has_prob else 110)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel(f"Ortalama HVI ({year}, 0-100)")
     title = f"En yüksek ortalama ısı riskli {len(top)} mahalle"
     if has_prob:
-        title += "\n\"ilk 20\": belirsizlik analizinde ilk 20 mahalle arasında kalma olasılığı"
+        title += "\n\"ilk %10\": belirsizlik analizinde mahallelerin ilk %10'unda kalma olasılığı"
     ax.set_title(title, loc="left", fontsize=11)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -442,15 +485,15 @@ def _report_html(config: CityConfig, years: list[str], summary: list[tuple[str, 
                  images: list[tuple[str, str]], files: list[tuple[str, str, str]]) -> str:
     main = years[-1]
     top = mahalle[mahalle["guvenilir_ortalama"] == "Evet"].head(10)
-    has_prob = "olasilik_ilk_20" in top
+    has_prob = "mahalle_olasilik_ilk_yuzde10" in top
     rows = "".join(
         f"<tr><td>{int(r.sira)}</td><td>{escape(str(r.mahalle_adi))}</td><td>{escape(str(r.ilce_adi))}</td>"
         f"<td>{r[f'hvi_ort_{main}']:.1f}</td><td>{r[f'yuksek_risk_payi_{main}'] * 100:.0f}%</td>"
-        + (f"<td>{r['olasilik_ilk_20'] * 100:.0f}%</td>" if has_prob else "")
+        + (f"<td>{r['mahalle_olasilik_ilk_yuzde10'] * 100:.0f}%</td>" if has_prob else "")
         + "</tr>"
         for _, r in top.iterrows()
     )
-    prob_head = "<th>İlk 20'de kalma olasılığı</th>" if has_prob else ""
+    prob_head = "<th>Mahallelerin ilk %10'unda kalma olasılığı</th>" if has_prob else ""
     summary_html = "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in summary
                            if k not in ("Önemli uyarı",))
     images_html = "".join(f'<figure><img src="{escape(src)}" alt="{escape(alt)}"><figcaption>{escape(alt)}</figcaption></figure>'
@@ -544,20 +587,25 @@ def export_city_package(config: CityConfig, roads: gpd.GeoDataFrame | None = Non
         if (uncertainty_dir / "belirsizlik_mahalleler.csv").exists():
             uncertainty_mahalle = pd.read_csv(uncertainty_dir / "belirsizlik_mahalleler.csv")
 
+    manifest = DOCS_DIR / config.city_id / "manifest.json"
+    comparable = change_is_comparable(min_scenes_per_tile(manifest, years))
+
     tidy = tidy_roads(roads, years)
     if uncertainty_roads is not None and "yol_no" in uncertainty_roads:
         # `yol_no`, roads_with_hvi.geojson'daki satır sırasıdır (bkz. core/uncertainty.py).
         extra = uncertainty_roads.set_index("yol_no")[["olasilik_ilk_yuzde10", "sira_p05", "sira_p95"]]
         tidy = tidy.join(extra)
 
-    mahalle = area_table(tidy, years, ["mahalle_adi", "ilce_adi"])
+    mahalle = area_table(tidy, years, ["mahalle_adi", "ilce_adi"], comparable)
     if uncertainty_mahalle is not None:
         split = uncertainty_mahalle["mahalle"].str.extract(r"^(?P<mahalle_adi>.*) \((?P<ilce_adi>[^()]*)\)$")
-        extra = pd.concat([split, uncertainty_mahalle[["sira_medyan", "olasilik_ilk_5", "olasilik_ilk_20"]]], axis=1)
+        # Eski belirsizlik çıktısında `mahalle_olasilik_ilk_yuzde10` yoktur; analiz yenilenene dek sütun atlanır.
+        wanted = ["sira_medyan", "olasilik_ilk_5", "olasilik_ilk_20", "mahalle_olasilik_ilk_yuzde10"]
+        extra = pd.concat([split, uncertainty_mahalle[[c for c in wanted if c in uncertainty_mahalle]]], axis=1)
         mahalle = mahalle.merge(extra, on=["mahalle_adi", "ilce_adi"], how="left")
-    ilce = area_table(tidy, years, ["ilce_adi"])
+    ilce = area_table(tidy, years, ["ilce_adi"], comparable)
     priority = priority_roads(tidy, main)
-    summary = summary_rows(config, tidy, mahalle, years, uncertainty_summary)
+    summary = summary_rows(config, tidy, mahalle, years, uncertainty_summary, comparable)
 
     sheets = {"Özet": pd.DataFrame(summary, columns=["Başlık", "Değer"]), "Mahalleler": mahalle, "İlçeler": ilce,
               "Öncelikli yollar": priority}
@@ -610,7 +658,6 @@ def export_city_package(config: CityConfig, roads: gpd.GeoDataFrame | None = Non
         f"Kaynaklar ve atıf: ozet.html\nKod ve yöntem: {REPO_URL}\n",
         encoding="utf-8",
     )
-    manifest = DOCS_DIR / config.city_id / "manifest.json"
     if manifest.exists():
         shutil.copy2(manifest, out_dir / "manifest.json")
 

@@ -594,7 +594,9 @@ Outputs in `data/processed/<city>/uncertainty/`:
   percentile (`sira_p05`, `sira_p95`, `sira_bandi`) and the probability of being in
   the top 10% / top 20% (`olasilik_ilk_yuzde10`, `olasilik_ilk_yuzde20`).
 - `belirsizlik_mahalleler.csv`: rank distribution of neighbourhoods with at least
-  20 roads by mean score, and the probability of being in the top 5 / top 20.
+  20 roads by mean score, the probability of being in the top 5 / top 20 (empty when
+  no more neighbourhoods than that are ranked) and the probability of being in the
+  top 10% of neighbourhoods (`mahalle_olasilik_ilk_yuzde10`).
 - `belirsizlik_duyarlilik.csv`: first-order sensitivity index
   S<sub>i</sub> = Var(E[Y|X<sub>i</sub>]) / Var(Y) for each decision, where Y is the
   run's Spearman correlation and top-10% overlap with the default index. Continuous
@@ -999,6 +1001,11 @@ turkiye-heat-risk/
   be relaxed but the result quality drops.
 - **Age data resolution**: the elderly population share is at district level - the
   real within-neighbourhood distribution may be more variable than this.
+- **Year-to-year differences include weather**: in cities where a tile has fewer
+  than 2 scenes in a year (Bayburt, Bolu, Erzincan, Gümüşhane, Kırıkkale, Rize,
+  Samsun, Trabzon) `hvi_degisim` and `lst_degisim` are left empty. In the other
+  cities the difference is not separated from the weather of the selected passes
+  either; the number of scenes per tile is in `turkiye_sehirler.csv`.
 - **Single daytime snapshot**: the road-level LST reflects the temperature at the
   time the scene was taken (for Landsat, generally close to the afternoon). The
   night heat island effect (known to be generally stronger) can be added as a

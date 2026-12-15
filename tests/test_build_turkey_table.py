@@ -1,3 +1,5 @@
+import json
+
 import pandas as pd
 import pytest
 
@@ -22,7 +24,7 @@ def test_builds_national_tables_with_city_columns_and_km_weighted_means(tmp_path
     _write_city(out, "eskisehir", [_row("C", "Tepebaşı", 70, 35.0, 36.0, 2.0, guvenilir="Hayır")])
     _write_city(out, "olmayan_sehir", [_row("X", "Y", 1, 1.0, 1.0, 1.0)])  # config'i yok: atlanır
 
-    target = build_turkey_table.build(output_dir=out, target=tmp_path / "veri")
+    target = build_turkey_table.build(output_dir=out, target=tmp_path / "veri", docs_dir=tmp_path / "docs")
 
     mahalle = pd.read_csv(target / "turkiye_mahalleler.csv")
     assert len(mahalle) == 3 and set(mahalle["sehir_kimligi"]) == {"izmir", "eskisehir"}
@@ -42,3 +44,19 @@ def test_builds_national_tables_with_city_columns_and_km_weighted_means(tmp_path
 def test_no_packages_is_a_clear_error(tmp_path):
     with pytest.raises(SystemExit, match="veri paketi yok"):
         build_turkey_table.build(output_dir=tmp_path, target=tmp_path / "veri")
+
+
+def test_change_is_blank_for_cities_with_a_single_scene_tile(tmp_path):
+    out, docs = tmp_path / "output", tmp_path / "docs"
+    for city_id, count in (("izmir", 3), ("gumushane", 1)):
+        _write_city(out, city_id, [_row("A", "Merkez", 80, 40.0, 41.0, 3.0)])
+        (docs / city_id).mkdir(parents=True)
+        (docs / city_id / "manifest.json").write_text(json.dumps(
+            {"scenes": {"2020": [{"tile": "t"}] * count, "2026": [{"tile": "t"}] * 3}}), encoding="utf-8")
+
+    _, cities = build_turkey_table.collect(out, docs)
+
+    cities = cities.set_index("sehir_kimligi")
+    assert cities.loc["izmir", "lst_degisim"] == pytest.approx(1.0)
+    assert pd.isna(cities.loc["gumushane", "lst_degisim"])
+    assert cities["karo_basina_en_az_sahne"].to_dict() == {"izmir": 3, "gumushane": 1}

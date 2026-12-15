@@ -186,3 +186,51 @@ def test_missing_scores_is_a_clear_error(tmp_path):
     with pytest.raises(ValueError, match="hvi_score"):
         export.export_city_package(_make_config(), roads=roads, include_polygons=False, out_dir=tmp_path / "o",
                                    docs_dir=tmp_path / "d")
+
+
+def test_exported_coordinates_locate_the_road(package):
+    _, out, _ = package
+    roads = _roads()
+    expected = roads.to_crs(roads.estimate_utm_crs()).geometry.centroid.to_crs("EPSG:4326")
+    exported = pd.read_csv(out / "testcity_yollar.csv")
+    # 1e-5 derece yaklaşık 1 m.
+    assert np.allclose(exported["enlem"], expected.y, atol=1e-5)
+    assert np.allclose(exported["boylam"], expected.x, atol=1e-5)
+    priority = pd.read_csv(out / "testcity_oncelikli_yollar.csv")
+    assert len(priority[["enlem", "boylam"]].drop_duplicates()) == len(priority)
+
+
+def _write_manifest(docs, scenes):
+    path = docs / "testcity" / "manifest.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"scenes": {y: [{"tile": t} for t in tiles] for y, tiles in scenes.items()}}),
+                    encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize(("tiles_2020", "expected"), [
+    (["a", "a", "b", "b"], 2),
+    (["a", "a", "a", "b"], 1),  # tek karo bile yetersizse yıl temsil edilmiyor
+    ([], None),
+])
+def test_min_scenes_per_tile_is_the_weakest_tile(tmp_path, tiles_2020, expected):
+    path = _write_manifest(tmp_path, {"2020": tiles_2020, "2026": ["a", "a", "a"]})
+    assert export.min_scenes_per_tile(path, YEARS) == expected
+    assert export.min_scenes_per_tile(tmp_path / "yok.json", YEARS) is None
+
+
+@pytest.mark.parametrize(("tiles_2020", "hidden"), [(["a"], True), (["a", "a"], False)])
+def test_change_is_hidden_when_a_tile_has_a_single_scene(monkeypatch, tmp_path, tiles_2020, hidden):
+    docs = tmp_path / "docs"
+    _write_manifest(docs, {"2020": tiles_2020, "2026": ["a", "a", "a"]})
+    monkeypatch.setattr("core.export.city_data_proc", lambda city_id: tmp_path / "proc")
+    monkeypatch.setattr("core.export.DOCS_DIR", docs)
+    out = tmp_path / "out" / "paket"
+    export.export_city_package(_make_config(), roads=_roads(), include_polygons=False, out_dir=out,
+                               docs_dir=docs / "testcity" / "indir")
+    for name in ("mahalleler", "ilceler"):
+        change = pd.read_csv(out / f"testcity_{name}.csv")["hvi_degisim"]
+        assert change.isna().all() if hidden else change.notna().all()
+    html = (out / "ozet.html").read_text(encoding="utf-8")
+    assert export.CHANGE_NOTE in html
+    assert ("Yapılmamalı" in html) is hidden

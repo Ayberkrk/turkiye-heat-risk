@@ -653,7 +653,9 @@ rapora yazılır.
   %5-%95 aralığı (`sira_p05`, `sira_p95`, `sira_bandi`), ilk %10 ve ilk %20
   riskli dilime girme olasılığı (`olasilik_ilk_yuzde10`, `olasilik_ilk_yuzde20`).
 - `belirsizlik_mahalleler.csv`: en az 20 yollu mahallelerin ortalama skora
-  göre sırasının dağılımı ve ilk 5'e / ilk 20'ye girme olasılığı.
+  göre sırasının dağılımı, ilk 5'e / ilk 20'ye girme olasılığı (sıralanan mahalle
+  sayısı eşiği aşmıyorsa boş) ve mahallelerin ilk %10'una girme olasılığı
+  (`mahalle_olasilik_ilk_yuzde10`).
 - `belirsizlik_duyarlilik.csv`: her kararın birinci derece duyarlılık indeksi
   S<sub>i</sub> = Var(E[Y|X<sub>i</sub>]) / Var(Y); Y, koşunun varsayılan
   endeksle Spearman korelasyonu ve ilk %10 örtüşmesi. Sürekli kararlar 10
@@ -1063,6 +1065,11 @@ turkiye-heat-risk/
   durumda `max_cloud_cover` gevşetilebilir ama sonuç kalitesi düşer.
 - **Yaş verisinin çözünürlüğü**: yaşlı nüfus oranı ilçe seviyesinde -
   mahalle-içi gerçek dağılım bundan daha değişken olabilir.
+- **Yıllar arası fark hava koşullarını içerir**: bir karoda yıl başına 2'den az
+  sahne olan şehirlerde (Bayburt, Bolu, Erzincan, Gümüşhane, Kırıkkale, Rize,
+  Samsun, Trabzon) `hvi_degisim` ve `lst_degisim` boş bırakılır. Öteki
+  şehirlerde de fark, seçilen geçişlerin havasından ayrıştırılmış değildir;
+  karo başına sahne sayısı `turkiye_sehirler.csv` içindedir.
 - **Tek gündüz anlık görüntüsü**: yol bazlı LST, sahnenin çekildiği saatteki
   (Landsat için genelde öğleden sonraya yakın) sıcaklığı yansıtır. Gece ısı
   adası etkisi (genelde daha güçlü olduğu bilinir) `--night-lst` bayrağıyla
