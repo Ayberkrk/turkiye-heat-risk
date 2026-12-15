@@ -1,0 +1,51 @@
+oncelik,durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,lst_ort,ndvi_ort,bekleme_dk,sefer_sayisi,hat_sayisi,yeni_kapsanan_nufus,fayda_payi
+1,12323,Yeşilyurt Merkez Cami,Kazım Karabekir Mahallesi,Karabağlar,38.39435,27.113307,81.2,0.82,80.5,43.0,0.09,12.0,35,3,14218,0.0328
+2,12563,Zincirlikuyu 2,Bozyaka Mahallesi,Karabağlar,38.3901,27.126,83.1,0.91,86.6,43.8,0.076,11.7,41,3,12077,0.0286
+3,12290,Gülyaka,Gülyaka Mahallesi,Karabağlar,38.3955,27.12,74.8,0.45,75.6,42.9,0.116,10.7,63,4,12894,0.0274
+4,20256,Nalkesen,Fikri Altay Mahallesi,Karşıyaka,38.4704,27.102,80.6,1.0,63.0,43.3,0.181,15.0,20,2,11468,0.0263
+5,10251,Altıntaş,Altıntaş Mahallesi,Konak,38.4073,27.1241,68.9,0.0,60.1,41.9,0.068,11.3,190,13,12842,0.0252
+6,12270,Karabağlar Cumhuriyet Mesleki ve Teknik Anadolu Lisesi,Bahçelievler Mahallesi,Karabağlar,38.399348,27.112161,75.6,0.55,67.8,43.0,0.148,12.2,97,8,11081,0.0238
+7,40782,Yıldız,Yıldız Mahallesi,Buca,38.3725,27.1783,77.9,0.82,69.2,44.2,0.146,12.8,20,2,10630,0.0236
+8,40371,Umut,Göksu Mahallesi,Buca,38.367,27.1491,78.8,0.64,85.5,45.1,0.059,10.6,17,1,10494,0.0235
+9,40413,Betonyol,Dicle Mahallesi,Buca,38.3947,27.1561,80.0,1.0,70.9,43.7,0.119,13.2,41,4,10340,0.0235
+10,12294,Emek Sitesi,Kazım Karabekir Mahallesi,Karabağlar,38.3909,27.1187,70.3,0.27,77.3,43.0,0.152,9.2,59,3,11675,0.0233
+11,12189,Türkoğlu,Murat Reis Mahallesi,Konak,38.4026,27.1053,74.0,0.0,56.9,42.1,0.125,13.8,13,1,10861,0.0229
+12,12582,Uğur Mumcu,Uğur Mumcu Mahallesi,Karabağlar,38.3824,27.1265,91.4,1.0,89.6,44.6,0.093,13.8,13,1,8660,0.0225
+13,12333,Yeşilyurt Devlet Hastanesi,Vatan Mahallesi,Karabağlar,38.3964,27.104,79.7,0.91,71.5,43.0,0.135,12.9,51,5,9886,0.0224
+14,10312,Üçyol Aktarma,Bahçelievler Mahallesi,Karabağlar,38.403375,27.117118,77.3,0.73,57.6,42.0,0.14,15.0,42,5,10033,0.0221
+15,40103,Fabrika,Laleli Mahallesi,Buca,38.3972,27.149,72.8,0.36,72.1,42.8,0.118,10.6,68,5,10416,0.0216
+16,41422,Zeytintepe,Yenigün Mahallesi,Buca,38.381855,27.167267,78.3,1.0,64.4,42.8,0.169,13.8,26,2,9639,0.0215
+17,20226,Atatürk Bulvarı,Bahriye Üçok Mahallesi,Karşıyaka,38.462102,27.113202,79.5,1.0,61.3,43.1,0.142,15.0,12,1,9418,0.0213
+18,12607,Karabağlar Atatürk Mesleki ve Teknik Anadolu Lisesi,Peker Mahallesi,Karabağlar,38.3683,27.129401,75.9,0.55,87.3,46.0,0.137,9.6,58,4,9854,0.0213
+19,40256,Kozağaç,Çamlıkule Mahallesi,Buca,38.376714,27.169432,86.0,1.0,81.7,44.6,0.081,13.3,27,2,8525,0.0208
+20,20239,Karşıyaka Öğretmen Evi,Bahçelievler Mahallesi,Karşıyaka,38.465751,27.12317,78.9,0.91,60.2,43.3,0.165,15.0,12,1,9214,0.0207
+21,40515,Mehmetçik,Yaylacık Mahallesi,Buca,38.390564,27.181095,71.6,0.18,69.5,42.8,0.091,10.6,51,3,9907,0.0202
+22,12212,Karaselvi,Gülyaka Mahallesi,Karabağlar,38.3854,27.1152,73.1,0.45,82.8,43.1,0.093,9.3,168,10,9636,0.02
+23,16138,Günaltay,Günaltay Mahallesi,Karabağlar,38.374658,27.114476,79.3,1.0,60.9,42.8,0.213,15.0,12,1,8865,0.02
+24,40263,Fırat,Çamlıpınar Mahallesi,Buca,38.3701,27.1585,80.8,1.0,71.7,44.8,0.126,13.3,27,2,8223,0.0189
+25,24227,Telli Bahçe,Şemikler Mahallesi,Karşıyaka,38.476387,27.09393,81.9,1.0,65.4,43.4,0.09,15.0,20,2,8072,0.0188
+26,31100,Kasap,Muhittin Erener Mahallesi,Bayraklı,38.474781,27.178687,72.5,0.36,75.8,42.9,0.1,10.0,51,5,9112,0.0188
+27,40417,Manolya,Dicle Mahallesi,Buca,38.3995,27.1586,80.0,1.0,70.9,43.7,0.119,13.2,41,4,8245,0.0188
+28,20212,Çayırcı,Goncalar Mahallesi,Karşıyaka,38.4649,27.1088,73.4,0.0,61.2,43.3,0.136,12.7,170,14,8793,0.0184
+29,10271,Hakimevleri,Basın Sitesi Mahallesi,Karabağlar,38.4012,27.0988,79.8,1.0,61.7,41.7,0.152,15.0,14,2,8086,0.0183
+30,10517,Demokrasi Üniversitesi,Üçkuyular Mahallesi,Karabağlar,38.3926,27.072301,80.9,1.0,63.6,42.1,0.163,15.0,21,3,7850,0.0181
+31,40801,Çamlıkule Park,Çamlıkule Mahallesi,Buca,38.3719,27.1706,70.3,0.27,76.7,44.8,0.073,9.2,39,2,8855,0.0177
+32,40778,Köşe,Yıldız Mahallesi,Buca,38.3765,27.1768,77.9,0.82,69.2,44.2,0.146,12.8,20,2,7983,0.0177
+33,12263,Spotçular,Bahçelievler Mahallesi,Karabağlar,38.400596,27.123426,79.4,0.82,76.9,44.1,0.086,12.0,114,10,7784,0.0176
+34,10275,Amerikan Koleji,Göztepe Mahallesi,Konak,38.3949,27.0912,66.2,0.0,40.8,41.4,0.232,15.0,14,2,9330,0.0176
+35,12200,Kilimci Tepe,Bahar Mahallesi,Karabağlar,38.3962,27.1274,71.3,0.18,71.8,42.4,0.178,10.2,146,10,8525,0.0173
+36,12825,Zeytin,İhsan Alyanak Mahallesi,Karabağlar,38.3663,27.1203,86.1,1.0,85.1,44.1,0.132,12.9,14,1,7035,0.0172
+37,12568,Seniha Mayda Ortaokulu,Uğur Mumcu Mahallesi,Karabağlar,38.385195,27.123939,78.5,0.64,84.7,44.6,0.098,10.6,34,2,7689,0.0172
+38,20412,Şemikler Lisesi,Şemikler Mahallesi,Karşıyaka,38.472,27.0963,79.4,1.0,61.0,42.5,0.118,15.0,21,2,7577,0.0171
+39,40761,Yeşilkent,Atatürk Mahallesi,Buca,38.374376,27.184006,63.9,0.0,70.1,43.6,0.103,8.2,31,2,9336,0.017
+40,12646,Emniyet,Barış Mahallesi,Karabağlar,38.3795,27.1182,81.2,0.82,85.7,44.4,0.114,11.2,16,1,7333,0.0169
+41,40272,Buca Anadolu Lisesi,İnönü Mahallesi,Buca,38.361989,27.148362,78.8,0.82,73.8,45.2,0.098,12.3,44,3,7545,0.0169
+42,12062,Yağhaneler,Kocatepe Mahallesi,Konak,38.404626,27.129116,62.2,0.0,60.0,41.9,0.098,9.0,136,7,9486,0.0168
+43,41298,Nazım Hikmet Parkı,Yenigün Mahallesi,Buca,38.3747,27.1636,63.8,0.0,64.9,43.2,0.152,8.9,61,3,9238,0.0168
+44,12218,Yıkık Cami,Umut Mahallesi,Karabağlar,38.3757,27.1076,81.3,0.82,82.9,45.5,0.1,11.7,63,6,7221,0.0167
+45,12574,Aydın,Sarıyer Mahallesi,Karabağlar,38.3859,27.1317,90.0,1.0,86.8,45.0,0.139,13.8,13,1,6319,0.0162
+46,20233,Bahriye Üçok,Bahçelievler Mahallesi,Karşıyaka,38.46587,27.11576,76.1,0.64,55.7,42.9,0.242,15.0,12,1,7369,0.0159
+47,30978,Şehit Hakan Uysal,Çay Mahallesi,Bayraklı,38.4692,27.1761,71.7,0.27,72.4,42.7,0.081,10.2,50,5,7769,0.0158
+48,12652,Barış,Selvili Mahallesi,Karabağlar,38.3772,27.1235,81.0,0.73,85.3,45.6,0.127,11.2,16,1,6775,0.0156
+49,20444,Gümüşpala Karakol,Gümüşpala Mahallesi,Bayraklı,38.469405,27.134929,85.4,1.0,71.5,43.0,0.095,15.0,26,3,6341,0.0154
+50,40814,Nergis,Çamlıpınar Mahallesi,Buca,38.3677,27.168,70.3,0.27,78.6,44.1,0.065,9.0,40,2,7698,0.0154

@@ -131,6 +131,7 @@ Yazar: Ayberk Korkmaz, Eskişehir Osmangazi Üniversitesi
 - [Çok yıllı duyarlılık ve müdahale analizi](#çok-yıllı-duyarlılık-ve-müdahale-analizi)
 - [Belirsizlik ve duyarlılık analizi](#belirsizlik-ve-duyarlılık-analizi)
 - [Doğrulama ve ek duyarlılık kontrolleri](#doğrulama-ve-ek-duyarlılık-kontrolleri)
+- [Durak ısı riski ve gölgelik yer seçimi](#durak-ısı-riski-ve-gölgelik-yer-seçimi)
 - [2020 → 2026: Bulgular](#2020--2026-bulgular)
 - [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
 - [Proje yapısı](#proje-yapısı)
@@ -738,6 +739,48 @@ etkisi bilinmiyor.
 
 </details>
 
+## Durak ısı riski ve gölgelik yer seçimi
+
+HVI yolları puanlar; sıcağa uzun süre maruz kalan ise durakta bekleyen yolcudur.
+`stop_heat.py` HVI çıktısını resmi bir GTFS tarifesiyle birleştirir. İlk şehir
+İzmir'dir (ESHOT): [harita](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/),
+[tüm duraklar](docs/izmir/duraklar/duraklar.csv),
+[önerilen 50 durak](docs/izmir/duraklar/golgelik_onerisi.csv).
+
+```bash
+python stop_heat.py --city izmir --count 50
+```
+
+**Durak riski (0-100)**, durağın en yakın yolunun HVI'si ile hafta içi 11:00-17:00
+arasındaki ortalama beklemenin geometrik ortalamasıdır. Bekleme, hat başına sefer
+aralığının yarısıdır (en çok 15 dakika) ve hatların sefer sayısıyla ağırlıklandırılır.
+Seferin son durağı sayılmaz, çünkü orada yolcu iner.
+
+**Yer seçimi** ağırlıklı bir maksimum kapsama problemidir: her kişi, 300 m içindeki
+gölgelikli durakların en risklisi kadar fayda sağlar, toplam fayda en büyüklenir.
+Saatte ikiden az sefer alan duraklar aday değildir. Çözüm açgözlü yöntemle bulunur,
+en iyiye uzaklığı Lagrange gevşetmesiyle sınırlanır.
+
+| İzmir, 50 gölgelik | 300 m içindeki nüfus |
+|---|---|
+| **Seçim** (en iyinin en az %93'ü) | **~458.000** |
+| En çok seferli 50 aday durak | ~126.000 |
+| En riskli 50 aday durak | ~91.000 |
+
+**Sonucun dayanıklılığı.** Bekleme ağırlığı 0,25-0,75 ya da bekleme tavanı 10-20
+dakika olduğunda 50 durağın 35-43'ü aynı kalır. Yürüme mesafesi 200 ya da 400 m
+alınırsa yalnızca 9-18'i aynıdır; Karabağlar ve Buca ise her denemede seçimin
+çoğunluğunu oluşturur. Liste bu yüzden kesin duraklar değil, öncelikli bölgeler
+olarak okunmalıdır. Risk sıralamasında ilk %10'daki durakların %57'si ağırlık
+değişse de orada kalır (`kararlilik` sütunu).
+
+**Sınırlamalar.** Durak düzeyinde biniş verisi açık olmadığı için talep, çevrede
+yaşayan nüfustur; aktarma merkezleri ve iş bölgeleri olduğundan düşük görünür.
+Mevcut gölgelikler bilinmez, öneriler sahada doğrulanmalıdır. Bekleme tarifeden
+tahmindir, yürüme mesafesi kuş uçuşudur. OSM'deki durak verisi bu analiz için
+yeterli olmayabilir (ör. Eskişehir'de yaklaşık 120 otobüs durağı), bu yüzden yeni
+şehir için resmi GTFS gerekir: `--gtfs dosya.zip` ya da `GTFS_FEEDS` kaydı.
+
 ## 2020 → 2026: Bulgular
 
 *(İzmir, 6 yıllık pencere. Her yıl için 4 uydu karosunda karo başına 3,
@@ -991,6 +1034,7 @@ turkiye-heat-risk/
 ├── uncertainty_analysis.py   # HVI sıralamasının Monte Carlo belirsizlik/duyarlılık analizi
 ├── validation_analysis.py    # İstasyon karşılaştırması, tampon duyarlılığı, 2020-2026 ayrıştırması
 ├── export_city.py            # Şehir veri paketini (Excel/CSV/GeoPackage/görseller) yeniden üretir
+├── stop_heat.py              # Durak ısı riski ve gölgelik yer seçimi (GTFS + HVI)
 ├── validate_city.py           # Yeni bir şehir config.yaml'ını hızlıca doğrular
 ├── validate_city_data.py      # Tüm şehir kayıtları için çevrimdışı kalite/kapsam raporu
 ├── build_docs_index.py        # docs/ altındaki şehirler için karşılaştırma sayfası üretir

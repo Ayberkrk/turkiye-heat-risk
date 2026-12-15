@@ -1,0 +1,46 @@
+{
+  "golgelik_sayisi": 50,
+  "aday_durak": 4157,
+  "kapsanan_nufus": 458222,
+  "erisim_alanindaki_nufus": 3055547,
+  "en_iyiye_gore_en_az_oran": 0.928,
+  "karsilastirma": {
+    "secim": {
+      "fayda": 351569,
+      "nufus": 458222
+    },
+    "en_riskli_duraklar": {
+      "fayda": 80175,
+      "nufus": 90574
+    },
+    "en_cok_seferli_duraklar": {
+      "fayda": 76338,
+      "nufus": 126144
+    }
+  },
+  "sehir": "İzmir",
+  "yil": "2026",
+  "uretim_tarihi": "2026-12-15",
+  "tarifedeki_durak": 11894,
+  "puanlanan_durak": 6394,
+  "ilk_yuzde10_durak": 640,
+  "ilk_yuzde10_kararli_pay": 0.57,
+  "ayarlar": {
+    "start_hour": 11,
+    "end_hour": 17,
+    "max_wait_min": 15.0,
+    "wait_weight": 0.5,
+    "max_road_distance_m": 100.0,
+    "walk_m": 300.0,
+    "cell_m": 100.0,
+    "min_trips": 12
+  },
+  "sinirlamalar": [
+    "Durak düzeyinde biniş verisi açık değil; talep, çevrede yaşayan nüfustur. Aktarma merkezleri ve iş bölgeleri olduğundan düşük görünür.",
+    "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
+    "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
+    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir.",
+    "Yürüme mesafesi kuş uçuşudur."
+  ],
+  "kaynak": "Tarife: ESHOT GTFS, İzmir Büyükşehir Belediyesi Açık Veri Portalı."
+}

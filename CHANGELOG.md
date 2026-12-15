@@ -5,6 +5,11 @@ değişiklikleri sürüm sürüm listeler.
 
 ## Unreleased
 
+- **Durak ısı riski ve gölgelik yer seçimi**: `stop_heat.py`, HVI'yi resmi GTFS
+  tarifesiyle birleştirip durakları puanlıyor ve sınırlı sayıda gölgelik için
+  durak seçiyor (`core/transit_stops.py`). İlk şehir İzmir: 6.394 durak,
+  harita ve tablolar `docs/izmir/duraklar/` altında.
+
 ## 2.1.2 - 2026-12-15
 
 - Düzeltme: veri paketindeki `enlem` ve `boylam` 1 ondalığa yuvarlanıyordu,

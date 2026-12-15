@@ -111,6 +111,7 @@ Author: Ayberk Korkmaz, Eskişehir Osmangazi University
 - [Multi-year sensitivity and intervention analysis](#multi-year-sensitivity-and-intervention-analysis)
 - [Uncertainty and sensitivity analysis](#uncertainty-and-sensitivity-analysis)
 - [Validation and additional sensitivity checks](#validation-and-additional-sensitivity-checks)
+- [Transit stop heat risk and shelter siting](#transit-stop-heat-risk-and-shelter-siting)
 - [2020 → 2026: Findings](#2020--2026-findings)
 - [Setup and running](#setup-and-running)
 - [Project structure](#project-structure)
@@ -678,6 +679,47 @@ effect of this is unknown.
 
 </details>
 
+## Transit stop heat risk and shelter siting
+
+The HVI scores roads, but the person exposed for longest is the passenger waiting at
+a stop. `stop_heat.py` combines the HVI with an official GTFS timetable. The first
+city is İzmir (ESHOT buses): [map](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/),
+[all stops](docs/izmir/duraklar/duraklar.csv),
+[50 proposed stops](docs/izmir/duraklar/golgelik_onerisi.csv).
+
+```bash
+python stop_heat.py --city izmir --count 50
+```
+
+**Stop risk (0-100)** is the geometric mean of the HVI of the nearest road and the
+average weekday wait between 11:00 and 17:00. The wait is half the headway per route
+(at most 15 minutes), weighted by trips. The last stop of a trip is not counted,
+because passengers only alight there.
+
+**Siting** is a weighted maximum coverage problem: each resident benefits by the
+highest risk among the sheltered stops within 300 m, and the total is maximised.
+Stops with fewer than two departures per hour are not candidates. A greedy method
+finds the solution and a Lagrangian relaxation bounds its distance from the optimum.
+
+| İzmir, 50 shelters | Residents within 300 m |
+|---|---|
+| **Selection** (at least 93% of the optimum) | **~458,000** |
+| 50 candidate stops with most departures | ~126,000 |
+| 50 candidate stops with highest risk | ~91,000 |
+
+**Robustness.** With a wait weight of 0.25-0.75 or a wait cap of 10-20 minutes, 35-43
+of the 50 stops stay the same. With a walking distance of 200 or 400 m only 9-18 do,
+while Karabağlar and Buca make up most of the selection in every trial. Read the list
+as priority areas, not as exact stops. 57% of the top 10% riskiest stops stay there
+when the weight changes (`kararlilik` column).
+
+**Limitations.** Stop-level boardings are not open data, so demand is the resident
+population nearby; interchanges and business districts are understated. Existing
+shelters are unknown, so proposals need a field check. Waits are estimated from the
+timetable and walking distance is a straight line. OSM stops may be too sparse for
+this analysis (about 120 bus stops in Eskişehir), so a new city needs an official
+GTFS feed: `--gtfs file.zip` or an entry in `GTFS_FEEDS`.
+
 ## 2020 → 2026: Findings
 
 *(İzmir, a 6-year window. For each year, the pixel-wise median of 4 satellite
@@ -928,6 +970,7 @@ turkiye-heat-risk/
 ├── uncertainty_analysis.py   # Monte Carlo uncertainty/sensitivity analysis of the HVI ranking
 ├── validation_analysis.py    # Station comparison, buffer sensitivity, 2020-2026 decomposition
 ├── export_city.py            # Rebuilds a city's data package (Excel/CSV/GeoPackage/figures)
+├── stop_heat.py              # Transit stop heat risk and shelter siting (GTFS + HVI)
 ├── validate_city.py           # Quickly validates a new city's config.yaml
 ├── build_docs_index.py        # Produces the comparison page for the cities under docs/
 ├── tools/
