@@ -30,6 +30,7 @@ from core.paths import DOCS_DIR  # noqa: E402
 
 _INVALID_FORMULA_VERSION = "invalid"
 _CITY_ID_RE = re.compile(r"^[a-z0-9_]+$")
+STOP_COMPARISON = "durak-karsilastirma"  # bkz. build_stop_comparison.py
 _REQUIRED_STATS_FIELDS = {
     "city_id", "name", "years", "road_count", "avg_hvi_percentage", "top_risk_mahalle",
 }
@@ -113,8 +114,11 @@ def _stop_map_note(cities: list[dict]) -> str:
              for c in cities if _has_stop_map(c["city_id"])]
     if not links:
         return ""
+    comparison = ""
+    if (DOCS_DIR / STOP_COMPARISON / "index.html").exists():
+        comparison = f' <a href="./{STOP_COMPARISON}/">Şehirleri karşılaştır: sıcakta durağa kim uzak?</a>'
     return ('<p class="aciklama"><b>Durak ısı riski ve gölgelik yer seçimi:</b> hangi durakta beklemek en riskli, '
-            f'sınırlı sayıda gölgelik nereye konmalı? {len(links)} şehir: {", ".join(links)}.</p>')
+            f'sınırlı sayıda gölgelik nereye konmalı? {len(links)} şehir: {", ".join(links)}.{comparison}</p>')
 
 
 def _city_card(stats: dict) -> str:

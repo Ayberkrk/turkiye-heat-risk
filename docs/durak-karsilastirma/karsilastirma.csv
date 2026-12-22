@@ -1,0 +1,15 @@
+sehir_id,sehir,ortanca_yurume_m,uzak_pay,uzak_sicak_pay,lst_farki,golgelik,talep_payi,yari_talep,tarife
+kastamonu,Kastamonu,494,0.6381,0.2722,-0.54,6,0.2457,,Topluluk
+burdur,Burdur,627,0.6375,0.2717,-0.37,11,0.4213,20,Topluluk
+ordu,Ordu,516,0.5462,0.0843,-5.91,46,0.6822,21,Topluluk
+kirklareli,Kırklareli,332,0.4379,0.278,0.68,12,0.5332,11,Topluluk
+adana,Adana,336,0.4115,0.1639,-0.76,50,0.207,220,Topluluk
+konya,Konya,329,0.3781,0.2108,0.44,50,0.2079,361,Resmi
+antalya,Antalya,304,0.3628,0.1973,0.26,50,0.2015,247,Topluluk
+kocaeli,Kocaeli,264,0.3465,0.0886,-2.85,50,0.2862,159,Topluluk
+duzce,Düzce,297,0.332,0.1203,-0.98,7,0.3146,16,Topluluk
+erzurum,Erzurum,253,0.2716,0.0996,-1.18,28,0.3907,47,Topluluk
+gaziantep,Gaziantep,252,0.2704,0.1717,0.77,50,0.2496,185,Resmi
+istanbul,İstanbul (Fatih),280,0.2678,0.107,-0.34,17,0.2492,58,Resmi
+mugla,Muğla,252,0.2612,0.1808,0.69,7,0.4557,9,Topluluk
+izmir,İzmir,237,0.2095,0.1024,-0.22,50,0.1384,437,Resmi

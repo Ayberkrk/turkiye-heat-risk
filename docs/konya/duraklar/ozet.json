@@ -2,35 +2,47 @@
   "golgelik_sayisi": 50,
   "aday_durak": 1280,
   "kapsanan_nufus": 25628,
-  "kapsanan_talep_payi": 0.2072,
-  "erisim_alanindaki_nufus": 581730,
-  "en_iyiye_gore_en_az_oran": 0.875,
+  "kapsanan_talep_payi": 0.2079,
+  "erisim_alanindaki_nufus": 549679,
+  "en_iyiye_gore_en_az_oran": 0.881,
   "karsilastirma": {
     "secim": {
-      "fayda": 74561,
+      "fayda": 70667,
       "nufus": 25628,
-      "talep_payi": 0.2072
+      "talep_payi": 0.2079
     },
     "en_riskli_duraklar": {
-      "fayda": 17312,
+      "fayda": 16474,
       "nufus": 10497,
-      "talep_payi": 0.0373
+      "talep_payi": 0.0376
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 32909,
-      "nufus": 14752,
-      "talep_payi": 0.091
+      "fayda": 31210,
+      "nufus": 14726,
+      "talep_payi": 0.0914
     }
+  },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.0677,
+      "25": 0.1328,
+      "50": 0.2079,
+      "100": 0.3069,
+      "200": 0.4192,
+      "400": 0.5108
+    },
+    "butun_adaylar": 0.5594,
+    "talebin_yarisi_icin": 361
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.56,
     "yurume_400_m": 0.6,
     "kus_ucusu_mesafe": 0.32,
-    "bekleme_agirligi_0.25": 0.88,
-    "bekleme_agirligi_0.75": 0.9,
+    "bekleme_agirligi_0.25": 0.86,
+    "bekleme_agirligi_0.75": 0.92,
     "faaliyet_payi_0.0": 0.18,
     "faaliyet_payi_0.5": 0.86,
-    "faaliyet_payi_1.0": 0.94
+    "faaliyet_payi_1.0": 0.92
   },
   "sehir": "Konya",
   "yil": "2026",
@@ -54,11 +66,29 @@
     "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
   "durak_turu": "otobüs",
   "kaynak": "Tarife: Konya Büyükşehir Belediyesi Açık Veri Portalı (CC BY 4.0).",
-  "resmi_tarife": true
+  "resmi_tarife": true,
+  "erisim": {
+    "nufus": 571140,
+    "sik_durak": 1720,
+    "ortanca_yurume_m": 329,
+    "uzak_nufus_payi": {
+      "300": 0.5552,
+      "400": 0.3781,
+      "500": 0.258
+    },
+    "her_durak_uzak_nufus_payi": 0.1838,
+    "uzak_ve_sicak_nufus_payi": 0.2108,
+    "uzak_ve_sicak_nufus": 120382,
+    "uzaktakilerin_sicaktaki_payi": 0.558,
+    "lst_farki_uzak_yakin": 0.44,
+    "ortanca_lst": 41.4,
+    "rayli_durak": 62
+  }
 }

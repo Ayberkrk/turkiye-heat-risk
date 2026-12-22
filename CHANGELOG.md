@@ -15,6 +15,11 @@ değişiklikleri sürüm sürüm listeler.
   `--activity-share`). Faaliyetin payı (0,75) İstanbul'daki 185 raylı istasyonun
   2025 yolcu sayılarıyla sınandı (`tools/calibrate_activity.py`). `ozet.json` her varsayım için seçimin ne kadarının aynı
   kaldığını veriyor.
+- **Durağa erişim**: nüfusun sık seferli durağa yol ağı mesafesi ve yüzey sıcaklığı
+  (`core/stop_access.py`, `erisim.csv`); 14 şehrin karşılaştırma sayfası
+  (`build_stop_comparison.py`, `docs/durak-karsilastirma/`).
+- `ozet.json` gölgelik sayısı arttıkça kapsanan talebi veriyor (`getiri`).
+- Durak analizinde OSM'deki sanayi, liman ve askeri alanlara konut nüfusu yazılmıyor.
 - Durak haritalarına ana sayfadan, şehir kartlarından ve şehir haritalarından
   bağlantı var.
 

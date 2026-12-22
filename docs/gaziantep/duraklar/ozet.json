@@ -1,36 +1,48 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 1803,
-  "kapsanan_nufus": 63110,
-  "kapsanan_talep_payi": 0.2466,
-  "erisim_alanindaki_nufus": 968724,
-  "en_iyiye_gore_en_az_oran": 0.905,
+  "kapsanan_nufus": 63255,
+  "kapsanan_talep_payi": 0.2496,
+  "erisim_alanindaki_nufus": 872547,
+  "en_iyiye_gore_en_az_oran": 0.913,
   "karsilastirma": {
     "secim": {
-      "fayda": 126424,
-      "nufus": 63110,
-      "talep_payi": 0.2466
+      "fayda": 114607,
+      "nufus": 63255,
+      "talep_payi": 0.2496
     },
     "en_riskli_duraklar": {
-      "fayda": 27992,
+      "fayda": 26256,
       "nufus": 49987,
-      "talep_payi": 0.0343
+      "talep_payi": 0.0357
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 35178,
-      "nufus": 33400,
-      "talep_payi": 0.079
+      "fayda": 31605,
+      "nufus": 27946,
+      "talep_payi": 0.0784
     }
+  },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.0745,
+      "25": 0.1521,
+      "50": 0.2496,
+      "100": 0.3734,
+      "200": 0.5178,
+      "400": 0.6487
+    },
+    "butun_adaylar": 0.7226,
+    "talebin_yarisi_icin": 185
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.4,
-    "yurume_400_m": 0.46,
+    "yurume_400_m": 0.48,
     "kus_ucusu_mesafe": 0.36,
-    "bekleme_agirligi_0.25": 0.8,
+    "bekleme_agirligi_0.25": 0.82,
     "bekleme_agirligi_0.75": 0.84,
     "faaliyet_payi_0.0": 0.18,
-    "faaliyet_payi_0.5": 0.88,
-    "faaliyet_payi_1.0": 0.94
+    "faaliyet_payi_0.5": 0.86,
+    "faaliyet_payi_1.0": 0.92
   },
   "sehir": "Gaziantep",
   "yil": "2026",
@@ -54,11 +66,29 @@
     "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
   "durak_turu": "otobüs",
   "kaynak": "Tarife: Gaziantep Büyükşehir Belediyesi Açık Veri Portalı.",
-  "resmi_tarife": true
+  "resmi_tarife": true,
+  "erisim": {
+    "nufus": 974140,
+    "sik_durak": 2126,
+    "ortanca_yurume_m": 252,
+    "uzak_nufus_payi": {
+      "300": 0.3984,
+      "400": 0.2704,
+      "500": 0.2032
+    },
+    "her_durak_uzak_nufus_payi": 0.2235,
+    "uzak_ve_sicak_nufus_payi": 0.1717,
+    "uzak_ve_sicak_nufus": 167294,
+    "uzaktakilerin_sicaktaki_payi": 0.635,
+    "lst_farki_uzak_yakin": 0.77,
+    "ortanca_lst": 47.1,
+    "rayli_durak": 55
+  }
 }

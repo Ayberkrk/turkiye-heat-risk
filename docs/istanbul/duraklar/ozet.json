@@ -2,25 +2,35 @@
   "golgelik_sayisi": 17,
   "aday_durak": 176,
   "kapsanan_nufus": 56874,
-  "kapsanan_talep_payi": 0.2489,
-  "erisim_alanindaki_nufus": 298622,
+  "kapsanan_talep_payi": 0.2492,
+  "erisim_alanindaki_nufus": 296750,
   "en_iyiye_gore_en_az_oran": 0.968,
   "karsilastirma": {
     "secim": {
-      "fayda": 47499,
+      "fayda": 47259,
       "nufus": 56874,
-      "talep_payi": 0.2489
+      "talep_payi": 0.2492
     },
     "en_riskli_duraklar": {
-      "fayda": 35042,
+      "fayda": 34870,
       "nufus": 39413,
-      "talep_payi": 0.1524
+      "talep_payi": 0.1526
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 13101,
+      "fayda": 13038,
       "nufus": 22068,
-      "talep_payi": 0.0854
+      "talep_payi": 0.0855
     }
+  },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.1683,
+      "25": 0.3184,
+      "50": 0.4642,
+      "100": 0.5733
+    },
+    "butun_adaylar": 0.5809,
+    "talebin_yarisi_icin": 58
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.47,
@@ -54,11 +64,29 @@
     "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
   "durak_turu": "otobüs",
   "kaynak": "Tarife: İETT GTFS, İBB Açık Veri Portalı.",
-  "resmi_tarife": true
+  "resmi_tarife": true,
+  "erisim": {
+    "nufus": 336717,
+    "sik_durak": 876,
+    "ortanca_yurume_m": 280,
+    "uzak_nufus_payi": {
+      "300": 0.4581,
+      "400": 0.2678,
+      "500": 0.1231
+    },
+    "her_durak_uzak_nufus_payi": 0.2617,
+    "uzak_ve_sicak_nufus_payi": 0.107,
+    "uzak_ve_sicak_nufus": 36014,
+    "uzaktakilerin_sicaktaki_payi": 0.399,
+    "lst_farki_uzak_yakin": -0.34,
+    "ortanca_lst": 44.2,
+    "rayli_durak": 133
+  }
 }

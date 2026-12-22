@@ -1,26 +1,36 @@
 {
   "golgelik_sayisi": 12,
   "aday_durak": 121,
-  "kapsanan_nufus": 4573,
-  "kapsanan_talep_payi": 0.5334,
-  "erisim_alanindaki_nufus": 24306,
+  "kapsanan_nufus": 4479,
+  "kapsanan_talep_payi": 0.5332,
+  "erisim_alanindaki_nufus": 23934,
   "en_iyiye_gore_en_az_oran": 0.968,
   "karsilastirma": {
     "secim": {
-      "fayda": 7625,
-      "nufus": 4573,
-      "talep_payi": 0.5334
+      "fayda": 7500,
+      "nufus": 4479,
+      "talep_payi": 0.5332
     },
     "en_riskli_duraklar": {
-      "fayda": 2516,
-      "nufus": 4018,
-      "talep_payi": 0.1284
+      "fayda": 2470,
+      "nufus": 3923,
+      "talep_payi": 0.1281
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 3273,
+      "fayda": 3227,
       "nufus": 2122,
-      "talep_payi": 0.2349
+      "talep_payi": 0.2352
     }
+  },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.4822,
+      "25": 0.6851,
+      "50": 0.8111,
+      "100": 0.8476
+    },
+    "butun_adaylar": 0.8477,
+    "talebin_yarisi_icin": 11
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.42,
@@ -28,7 +38,7 @@
     "kus_ucusu_mesafe": 0.25,
     "bekleme_agirligi_0.25": 0.75,
     "bekleme_agirligi_0.75": 0.83,
-    "faaliyet_payi_0.0": 0.25,
+    "faaliyet_payi_0.0": 0.17,
     "faaliyet_payi_0.5": 0.75,
     "faaliyet_payi_1.0": 0.92
   },
@@ -54,11 +64,29 @@
     "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
   "durak_turu": "otobüs",
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
-  "resmi_tarife": false
+  "resmi_tarife": false,
+  "erisim": {
+    "nufus": 37723,
+    "sik_durak": 124,
+    "ortanca_yurume_m": 332,
+    "uzak_nufus_payi": {
+      "300": 0.5462,
+      "400": 0.4379,
+      "500": 0.3919
+    },
+    "her_durak_uzak_nufus_payi": 0.4379,
+    "uzak_ve_sicak_nufus_payi": 0.278,
+    "uzak_ve_sicak_nufus": 10488,
+    "uzaktakilerin_sicaktaki_payi": 0.635,
+    "lst_farki_uzak_yakin": 0.68,
+    "ortanca_lst": 42.2,
+    "rayli_durak": 0
+  }
 }

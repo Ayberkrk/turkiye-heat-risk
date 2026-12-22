@@ -34,7 +34,7 @@ import requests  # noqa: E402
 import shapely  # noqa: E402
 from rasterio.windows import from_bounds  # noqa: E402
 
-from core.activity import cell_activity, load_activity_places  # noqa: E402
+from core.activity import cell_activity, load_activity_places, load_non_residential, without_residents  # noqa: E402
 from core.city_config import load_city_config  # noqa: E402
 from core.osm_amenities import _other_tags_get  # noqa: E402
 from core.paths import city_data_proc, resolve_pbf_path  # noqa: E402
@@ -118,6 +118,7 @@ def build_cells(bounds, pbf: Path, url: str) -> gpd.GeoDataFrame:
     cell, inverse = np.unique(keys.astype(int), axis=0, return_inverse=True)
     grid = gpd.GeoDataFrame({"nufus": np.bincount(inverse.ravel()[:len(people)], weights=data[row, column], minlength=len(cell))},
                             geometry=gpd.points_from_xy(*((cell + 0.5) * CELL_M).T), crs=CRS)
+    grid["nufus"] = without_residents(grid, load_non_residential(pbf, bounds))
     grid["faaliyet"] = cell_activity(grid, places, CELL_M)
     return grid
 

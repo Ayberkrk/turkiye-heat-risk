@@ -28,15 +28,25 @@ if str(SRC_DIR) not in sys.path:
 import folium  # noqa: E402
 import geopandas as gpd  # noqa: E402
 import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 import requests  # noqa: E402
 import shapely  # noqa: E402
 
-from core.activity import load_activity_places  # noqa: E402
+from core.activity import load_activity_places, load_non_residential  # noqa: E402
 from core.cache import atomic_output_path  # noqa: E402
 from core.city_config import CityConfig, load_city_config  # noqa: E402
 from core.export import SITE_URL  # noqa: E402
 from core.map_builder import add_stop_map_link  # noqa: E402
 from core.paths import DOCS_DIR, city_data_proc, resolve_pbf_path  # noqa: E402
+from core.stop_access import (  # noqa: E402
+    FAR_M,
+    SUBURBAN_RAIL_CITIES,
+    cell_area,
+    load_rail_stops,
+    measure_access,
+    neighbourhood_table,
+    population_cells,
+)
 from core.transit_stops import (  # noqa: E402
     BUS_ROUTE_TYPE,
     GTFS_FEEDS,
@@ -61,6 +71,8 @@ LIMITATIONS = [
     "alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka "
     "şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine "
+    "konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir.",
@@ -112,8 +124,8 @@ def download_gtfs(config: CityConfig) -> Path:
 
 
 def build_map(stops: gpd.GeoDataFrame, chosen: gpd.GeoDataFrame, config: CityConfig, summary: dict,
-              settings: StopSettings, network: WalkNetwork) -> folium.Map:
-    """En riskli %10 durak, seçilen gölgelik yerleri ve onlara yürünebilen sokaklar."""
+              settings: StopSettings, network: WalkNetwork, access: gpd.GeoDataFrame | None = None) -> folium.Map:
+    """En riskli %10 durak, seçilen gölgelik yerleri, onlara yürünebilen sokaklar ve durağa uzak sıcak alanlar."""
     streets = gpd.GeoSeries(network.reached_streets(chosen.geometry, settings.walk_m), crs=chosen.crs)
     streets = gpd.GeoSeries([shapely.union_all(streets.simplify(2).to_numpy())], crs=chosen.crs).to_crs("EPSG:4326")
     top = stops.head(summary["ilk_yuzde10_durak"]).to_crs("EPSG:4326")
@@ -125,6 +137,14 @@ def build_map(stops: gpd.GeoDataFrame, chosen: gpd.GeoDataFrame, config: CityCon
         shapely.to_geojson(shapely.set_precision(streets.iloc[0], 1e-5)), name=f"Gölgeliğe {settings.walk_m:.0f} m yürüme",
         style_function=lambda _: {"color": "#1b4965", "weight": 4, "opacity": 0.45}, interactive=False,
     ).add_to(fmap)
+    problem = access[access["uzak"] & access["sicak"]] if access is not None else ()
+    if len(problem):
+        area = gpd.GeoSeries([cell_area(problem, settings.cell_m)], crs=access.crs).to_crs("EPSG:4326").iloc[0]
+        folium.GeoJson(
+            shapely.to_geojson(shapely.set_precision(area, 1e-5)), name=f"Sıcak ve sık durağa {FAR_M:.0f} m'den uzak",
+            style_function=lambda _: {"color": "#7b2d8b", "weight": 0, "fillColor": "#7b2d8b", "fillOpacity": 0.35},
+            interactive=False,
+        ).add_to(fmap)
     risky = folium.FeatureGroup(name=f"En riskli %10 durak ({len(top):,})".replace(",", ".")).add_to(fmap)
     for row in top.itertuples():
         folium.CircleMarker(
@@ -144,19 +164,42 @@ def build_map(stops: gpd.GeoDataFrame, chosen: gpd.GeoDataFrame, config: CityCon
                 f"<br>Yeni ulaşılan nüfus: ~{row.yeni_kapsanan_nufus:,}".replace(",", "."), max_width=280),
         ).add_to(shelters)
     folium.LayerControl(collapsed=False).add_to(fmap)
+    access_note, access_link = "", ""
+    if "erisim" in summary:
+        away = summary["erisim"]["uzak_ve_sicak_nufus_payi"] * 100
+        access_note = (f"<br>Mor alanlar: şehrin sıcak yarısında ve sık seferli durağa {FAR_M:.0f} m'den uzak; "
+                       f"nüfusun %{away:.0f} kadarı burada yaşıyor.")
+        access_link = ' · <a href="erisim.csv">Mahallelere göre erişim</a>'
     people = f"{round(summary['kapsanan_nufus'], -3):,}".replace(",", ".")
     fmap.get_root().html.add_child(folium.Element(
         '<div style="position:fixed;left:12px;bottom:28px;z-index:999;max-width:min(330px,70vw);background:#fffdf9;'
         'padding:10px 14px;border:1px solid #ccc;font:13px/1.45 system-ui,sans-serif">'
         f"<b>{escape(config.name)}: hangi {"tramvay durağına" if summary["durak_turu"] == "tramvay" else "durağa"} gölgelik?</b><br>{len(chosen)} gölgelik, {settings.walk_m:.0f} m yürüme "
         f"mesafesinde yaklaşık {people} sakine ve tahmini talebin %{summary['kapsanan_talep_payi'] * 100:.0f} kadarına ulaşır."
-        f"<br><small>Biniş verisi ve mevcut gölgelikler hesaba katılmadı; "
+        f"{access_note}<br><small>Biniş verisi ve mevcut gölgelikler hesaba katılmadı; "
         f"sahada doğrulanmalıdır. {escape(summary['kaynak'])} © OpenStreetMap katkıcıları.</small><br>"
         f'<a href="{SITE_URL}/{config.city_id}/">Isı haritası</a> · <a href="golgelik_onerisi.csv">Öneri listesi</a> · '
-        f'<a href="duraklar.csv">Tüm duraklar</a> · <a href="{SITE_URL}/">Şehirler</a></div>'))
+        f'<a href="duraklar.csv">Tüm duraklar</a>{access_link} · <a href="{SITE_URL}/">Şehirler</a></div>'))
     title = folium.Element(f"<title>{escape(config.name)} durak ısı riski</title>")
     fmap.get_root().header.add_child(title)
     return fmap
+
+
+def city_access(city_id: str, roads: gpd.GeoDataFrame, service: pd.DataFrame, year: str, settings: StopSettings,
+                pbf_path: Path) -> tuple[gpd.GeoDataFrame, dict]:
+    """Bütün analiz alanında sık seferli durağa yürüme mesafesi (bkz. core/stop_access.py)."""
+    west, south, east, north = roads.to_crs("EPSG:4326").total_bounds
+    bounds = (west - MARGIN_DEG, south - MARGIN_DEG, east + MARGIN_DEG, north + MARGIN_DEG)
+    cells = population_cells(roads, year, settings.cell_m, load_non_residential(pbf_path, bounds))
+    inside = service["boylam"].between(bounds[0], bounds[2]) & service["enlem"].between(bounds[1], bounds[3])
+    served = service[inside & (service["sefer_sayisi"] > 0)]
+    points = gpd.GeoSeries(gpd.points_from_xy(served["boylam"], served["enlem"]), crs="EPSG:4326").to_crs(roads.crs)
+    rail = load_rail_stops(pbf_path, bounds, city_id in SUBURBAN_RAIL_CITIES).geometry.to_crs(roads.crs)
+    often = points[(served["sefer_sayisi"] >= settings.min_trips).to_numpy()]
+    network = WalkNetwork.from_lines(load_walk_lines(pbf_path, bounds), roads.crs)
+    join = lambda bus: gpd.GeoSeries(pd.concat([bus, rail], ignore_index=True), crs=roads.crs)  # noqa: E731
+    cells, summary = measure_access(cells, join(often), join(points), network)
+    return cells, summary | {"rayli_durak": len(rail)}
 
 
 def run(city_id: str, count: int | None = None, gtfs: Path | None = None, year: str | None = None,
@@ -177,7 +220,8 @@ def run(city_id: str, count: int | None = None, gtfs: Path | None = None, year: 
     west, south, east, north = stops.to_crs("EPSG:4326").total_bounds
     bounds = (west - MARGIN_DEG, south - MARGIN_DEG, east + MARGIN_DEG, north + MARGIN_DEG)
     pbf_path = resolve_pbf_path(city_id)
-    cells = demand_cells(roads, stops, settings, load_activity_places(pbf_path, bounds))
+    cells = demand_cells(roads, stops, settings, load_activity_places(pbf_path, bounds),
+                         load_non_residential(pbf_path, bounds))
     network = WalkNetwork.from_lines(load_walk_lines(pbf_path, bounds), config.crs)
     count = count or default_count(len(candidate_stops(stops, settings)))
     chosen, summary = select_shelters(stops, cells, count, settings, network)
@@ -194,13 +238,20 @@ def run(city_id: str, count: int | None = None, gtfs: Path | None = None, year: 
         "resmi_tarife": feed.official if feed else None,
     }
 
+    # Yalnızca tramvay tarifesi olan şehirde otobüsle ulaşılan herkes "uzak" görünürdü.
+    access = None
+    if not tram:
+        access, summary["erisim"] = city_access(city_id, roads.to_crs(config.crs), service, year, settings, pbf_path)
+
     out_dir = out_dir or DOCS_DIR / city_id / "duraklar"
     out_dir.mkdir(parents=True, exist_ok=True)
     stops[COLUMNS].round(DIGITS).to_csv(out_dir / "duraklar.csv", index=False)
     chosen[["oncelik", *COLUMNS, "yeni_kapsanan_nufus", "fayda_payi"]].round(DIGITS).to_csv(
         out_dir / "golgelik_onerisi.csv", index=False)
     (out_dir / "ozet.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    build_map(stops, chosen, config, summary, settings, network).save(out_dir / "index.html")
+    if access is not None:
+        neighbourhood_table(access).to_csv(out_dir / "erisim.csv", index=False)
+    build_map(stops, chosen, config, summary, settings, network, access).save(out_dir / "index.html")
     if out_dir == DOCS_DIR / city_id / "duraklar":
         add_stop_map_link(city_id)
     return summary | {"klasor": str(out_dir)}
@@ -229,6 +280,10 @@ def main() -> None:
     for name, r in summary["karsilastirma"].items():
         print(f"  {name:26} {r['nufus']:>9,} kişi   fayda {r['fayda']:>9,}")
     print(f"  Seçim, olabilecek en iyinin en az %{summary['en_iyiye_gore_en_az_oran'] * 100:.0f}'i")
+    if "erisim" in summary:
+        e = summary["erisim"]
+        print(f"  Sık durağa {FAR_M:.0f} m'den uzak nüfus %{e['uzak_nufus_payi']['400'] * 100:.0f}, "
+              f"sıcak yarıda olanı %{e['uzak_ve_sicak_nufus_payi'] * 100:.0f}; uzak-yakın yüzey sıcaklığı farkı {e['lst_farki_uzak_yakin']} °C")
     print("  Varsayım değişince aynı kalan seçim: "
           + ", ".join(f"{name} %{share * 100:.0f}" for name, share in summary["ayni_kalan_secim"].items()))
     print(f"Çıktılar: {summary['klasor']}")

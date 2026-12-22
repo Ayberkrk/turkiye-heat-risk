@@ -2,25 +2,33 @@
   "golgelik_sayisi": 4,
   "aday_durak": 45,
   "kapsanan_nufus": 2405,
-  "kapsanan_talep_payi": 0.1403,
-  "erisim_alanindaki_nufus": 89492,
-  "en_iyiye_gore_en_az_oran": 0.914,
+  "kapsanan_talep_payi": 0.1408,
+  "erisim_alanindaki_nufus": 83590,
+  "en_iyiye_gore_en_az_oran": 0.918,
   "karsilastirma": {
     "secim": {
-      "fayda": 5004,
+      "fayda": 4691,
       "nufus": 2405,
-      "talep_payi": 0.1403
+      "talep_payi": 0.1408
     },
     "en_riskli_duraklar": {
-      "fayda": 685,
+      "fayda": 663,
       "nufus": 2370,
-      "talep_payi": 0.013
+      "talep_payi": 0.0135
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 1295,
+      "fayda": 1225,
       "nufus": 2487,
-      "talep_payi": 0.0411
+      "talep_payi": 0.0416
     }
+  },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.2441,
+      "25": 0.3582
+    },
+    "butun_adaylar": 0.4059,
+    "talebin_yarisi_icin": null
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.75,
@@ -54,6 +62,7 @@
     "Yalnızca tramvay durakları puanlanır; otobüs tarifesi olmadığı için sonuç şehrin toplu taşımasını temsil etmez.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."

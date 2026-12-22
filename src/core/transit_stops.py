@@ -32,13 +32,14 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from core.activity import cell_activity
+from core.activity import cell_activity, without_residents
 from core.hvi import COMPONENT_FLOOR
 from core.walk_network import WalkNetwork
 
 # GTFS route_type: 3 otobüs, 11 troleybüs, 7xx genişletilmiş otobüs türleri. Metro, tramvay,
 # tren ve vapurda yolcu istasyonda ya da iskelede bekler; gölgelik kararı durak için verilir.
 BUS_ROUTE_TYPE = re.compile(r"3|11|7\d\d")
+CURVE_COUNTS = (10, 25, 50, 100, 200, 400)
 TRAM_ROUTE_TYPE = re.compile(r"0|9\d\d")
 
 _KENTKART = ("Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye "
@@ -98,7 +99,7 @@ class StopSettings:
     # Günde birkaç otobüs geçen durakta bekleyen az olur, çevredekiler başka durağı kullanır.
     min_trips: int = 12
     # Talepte gündüz faaliyetinin payı; kalanı çevrede yaşayan nüfustur. İstanbul'da 185 raylı
-    # istasyonun 2025 yolcu sayıları 0,92-0,95'i en iyi bulur (%95 aralık 0,62-1,00); 0,75 görülmemiş
+    # istasyonun 2025 yolcu sayıları 0,92-0,98'i en iyi bulur (%95 aralık 0,67-1,00); 0,75 görülmemiş
     # ilçeleri neredeyse aynı doğrulukla tahmin eder. Otobüs durağı konuta daha bağlı ve OSM başka
     # şehirlerde daha eksik olduğu için aralığın alt yanı seçildi (tools/calibrate_activity.py).
     activity_share: float = 0.75
@@ -269,7 +270,8 @@ def mix_demand(cells: gpd.GeoDataFrame, activity_share: float) -> np.ndarray:
 
 
 def demand_cells(roads: gpd.GeoDataFrame, stops: gpd.GeoDataFrame, settings: StopSettings | None = None,
-                 places: gpd.GeoDataFrame | None = None) -> gpd.GeoDataFrame:
+                 places: gpd.GeoDataFrame | None = None,
+                 non_residential: gpd.GeoDataFrame | None = None) -> gpd.GeoDataFrame:
     """Durakların çevresindeki kare hücreler: yaşayan nüfus, faaliyet ve ikisinin karışımı `talep`.
 
     Yolların 150 m tamponları çakıştığı için yol nüfusları toplanamaz.
@@ -288,6 +290,7 @@ def demand_cells(roads: gpd.GeoDataFrame, stops: gpd.GeoDataFrame, settings: Sto
     joined = gpd.sjoin_nearest(grid, density, how="inner", max_distance=size)
     grid["nufus"] = joined.groupby(level=0)["nufus_yogunlugu"].mean() * (size / 1000) ** 2
     grid["nufus"] = grid["nufus"].fillna(0.0)
+    grid["nufus"] = without_residents(grid, non_residential)
     grid["faaliyet"] = cell_activity(grid, places, size) if places is not None else 0.0
     grid = grid[(grid["nufus"] > 0) | (grid["faaliyet"] > 0)].reset_index(drop=True)
     grid["talep"] = mix_demand(grid, settings.activity_share)
@@ -372,6 +375,20 @@ def _greedy(covered: list[np.ndarray], risk: np.ndarray, demand: np.ndarray, cou
     return selected, gains
 
 
+def coverage_curve(order: list[int], covered: list[np.ndarray], demand: np.ndarray) -> dict:
+    """Gölgelik sayısı arttıkça kapsanan talep payı ve talebin yarısı için gereken sayı."""
+    seen, reached = np.zeros(len(demand), dtype=bool), []
+    for s in order:
+        fresh = covered[s][~seen[covered[s]]]
+        seen[fresh] = True
+        reached.append(float(demand[fresh].sum()))
+    share = np.cumsum(reached) / demand.sum() if demand.sum() else np.zeros(len(order))
+    half = np.flatnonzero(share >= 0.5)
+    return {"talep_payi": {str(n): round(float(share[n - 1]), 4) for n in CURVE_COUNTS if n <= len(order)},
+            "butun_adaylar": round(float(share[-1]), 4),
+            "talebin_yarisi_icin": int(half[0]) + 1 if len(half) else None}
+
+
 def select_shelters(stops: gpd.GeoDataFrame, cells: gpd.GeoDataFrame, count: int,
                     settings: StopSettings | None = None, network: WalkNetwork | None = None) -> tuple[pd.DataFrame, dict]:
     """`count` gölgelik için durak seçer: Σ talep × (erişilen en yüksek durak riski) en büyük olsun.
@@ -392,7 +409,9 @@ def select_shelters(stops: gpd.GeoDataFrame, cells: gpd.GeoDataFrame, count: int
         covered = _coverage(stops, cells, settings.walk_m)
     else:
         covered = [index for index, _ in network.distances(stops.geometry, cells.geometry, settings.walk_m)]
-    selected, gains = _greedy(covered, risk, demand, count)
+    # Açgözlü seçim iç içedir: ilk `count` adım seçimin kendisi, devamı daha çok gölgeliğin getirisidir.
+    order, all_gains = _greedy(covered, risk, demand, len(stops))
+    selected, gains = order[:count], all_gains[:count]
 
     seen, new_people = np.zeros(len(people), dtype=bool), []
     for s in selected:
@@ -424,6 +443,7 @@ def select_shelters(stops: gpd.GeoDataFrame, cells: gpd.GeoDataFrame, count: int
         "erisim_alanindaki_nufus": int(round(people.sum())),
         "en_iyiye_gore_en_az_oran": round(total / _upper_bound(covered, risk, demand, count, total), 3) if total else None,
         "karsilastirma": comparison,
+        "getiri": coverage_curve(order, covered, demand),
     }
     return chosen, summary
 

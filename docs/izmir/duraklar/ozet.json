@@ -1,29 +1,41 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 4157,
-  "kapsanan_nufus": 144466,
-  "kapsanan_talep_payi": 0.1381,
-  "erisim_alanindaki_nufus": 3055547,
-  "en_iyiye_gore_en_az_oran": 0.775,
+  "kapsanan_nufus": 144196,
+  "kapsanan_talep_payi": 0.1384,
+  "erisim_alanindaki_nufus": 2968453,
+  "en_iyiye_gore_en_az_oran": 0.78,
   "karsilastirma": {
     "secim": {
-      "fayda": 268272,
-      "nufus": 144466,
-      "talep_payi": 0.1381
+      "fayda": 261301,
+      "nufus": 144196,
+      "talep_payi": 0.1384
     },
     "en_riskli_duraklar": {
-      "fayda": 27029,
+      "fayda": 26631,
       "nufus": 59034,
-      "talep_payi": 0.0101
+      "talep_payi": 0.0102
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 66171,
-      "nufus": 51451,
-      "talep_payi": 0.0362
+      "fayda": 64404,
+      "nufus": 50702,
+      "talep_payi": 0.0363
     }
   },
+  "getiri": {
+    "talep_payi": {
+      "10": 0.0437,
+      "25": 0.0872,
+      "50": 0.1384,
+      "100": 0.22,
+      "200": 0.3375,
+      "400": 0.4822
+    },
+    "butun_adaylar": 0.669,
+    "talebin_yarisi_icin": 437
+  },
   "ayni_kalan_secim": {
-    "yurume_200_m": 0.3,
+    "yurume_200_m": 0.32,
     "yurume_400_m": 0.34,
     "kus_ucusu_mesafe": 0.26,
     "bekleme_agirligi_0.25": 0.82,
@@ -54,11 +66,29 @@
     "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
     "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
     "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Nüfus uydudan görülen binalara dağıtılmıştır; OSM'de sanayi, liman ya da askeri alan olarak çizilmemiş iş yerlerine konut nüfusu düşebilir.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
     "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
   "durak_turu": "otobüs",
   "kaynak": "Tarife: ESHOT GTFS, İzmir Büyükşehir Belediyesi Açık Veri Portalı.",
-  "resmi_tarife": true
+  "resmi_tarife": true,
+  "erisim": {
+    "nufus": 3119299,
+    "sik_durak": 4759,
+    "ortanca_yurume_m": 237,
+    "uzak_nufus_payi": {
+      "300": 0.3593,
+      "400": 0.2095,
+      "500": 0.1304
+    },
+    "her_durak_uzak_nufus_payi": 0.1443,
+    "uzak_ve_sicak_nufus_payi": 0.1024,
+    "uzak_ve_sicak_nufus": 319413,
+    "uzaktakilerin_sicaktaki_payi": 0.489,
+    "lst_farki_uzak_yakin": -0.22,
+    "ortanca_lst": 43.3,
+    "rayli_durak": 182
+  }
 }

@@ -174,6 +174,31 @@ class WalkNetwork:
             result.append((found[inside], distance[inside]))
         return result
 
+    def nearest(self, origins: gpd.GeoSeries, targets: gpd.GeoSeries, limit: float) -> np.ndarray:
+        """Her hedefin en yakın başlangıca yürüme mesafesi; `limit` dışındakiler sonsuz.
+
+        Arama bütün başlangıçlardan aynı anda yayılır, maliyeti başlangıç sayısına bağlı değildir.
+        """
+        distance = np.full(len(self.xy), np.inf)
+        heap = [(float(gap), int(node)) for node, gap in zip(*self.snap(origins), strict=True)]
+        heapq.heapify(heap)
+        start, neighbour, length = self.start.tolist(), self.neighbour.tolist(), self.length.tolist()
+        done = bytearray(len(self.xy))
+        while heap:
+            at, u = heapq.heappop(heap)
+            if at > limit:
+                break
+            if done[u]:
+                continue
+            done[u] = 1
+            distance[u] = at
+            for k in range(start[u], start[u + 1]):
+                if not done[neighbour[k]]:
+                    heapq.heappush(heap, (at + length[k], neighbour[k]))
+        node, gap = self.snap(targets)
+        total = distance[node] + gap
+        return np.where(total <= limit, total, np.inf)
+
     def reached_streets(self, origin: gpd.GeoSeries, limit: float) -> list[shapely.Geometry]:
         """Her noktadan `limit` içinde yürünebilen sokak parçaları (harita çizimi için)."""
         nodes, gaps = self.snap(origin)

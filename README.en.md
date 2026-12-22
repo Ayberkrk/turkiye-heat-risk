@@ -713,9 +713,9 @@ districts it was not fitted on (600 m walking area):
 
 | Activity share | 0 | 0.25 | 0.50 | **0.75** | 1 |
 |---|---|---|---|---|---|
-| R² | 0.04 | 0.16 | 0.23 | **0.26** | 0.20 |
+| R² | 0.04 | 0.16 | 0.22 | **0.25** | 0.21 |
 
-The best fit is 0.92-0.95 (95% interval 0.62-1.00). Bus stops may depend more on housing than
+The best fit is 0.92-0.98 (95% interval 0.67-1.00). Bus stops may depend more on housing than
 rail stations do, and OSM may be less complete in other cities, so 0.75, on the lower side of
 the interval, is used. R² is low: residents and activity explain only a quarter of the
 variation between stations.
@@ -736,12 +736,32 @@ The network walk reaches about 40% of the area of a straight-line 300 m circle, 
 ~458,000 residents reported in the first version were too optimistic.
 
 **Robustness.** In İzmir 76-86% of the selection stays the same with a wait weight of
-0.25-0.75 or an activity share of 0.5-1. Only 30-34% does with a walking distance of 200 or
+0.25-0.75 or an activity share of 0.5-1. Only 32-34% does with a walking distance of 200 or
 400 m, and 12% when demand is residents only. Read the list as priority areas, not as exact
 stops (28 of the 50 proposals in İzmir are in Konak, Buca and Karabağlar). Every city's
 shares are in the `ayni_kalan_secim` field of `ozet.json`.
 
-**Limitations.** Bus boardings per stop are not open data; the activity share is carried over
+**How many shelters are enough?** The `getiri` field of `ozet.json` gives the demand covered as
+shelters are added. In İzmir 50 shelters cover 14% of demand and 200 cover 34%; half of it
+takes 437.
+
+**Access to stops.** A shelter improves an existing stop; `core/stop_access.py` shows where stops
+are missing. It measures the network distance from every populated 100 m cell to the nearest stop
+with at least two midday departures per hour, and reads it together with surface temperature.
+Metro and tram stops are added from OSM. Purple areas on the map are both beyond 400 m and in the
+hotter half of the city; the neighbourhood table is `erisim.csv`. Results are in metres and °C, so
+[14 cities can be set side by side](https://ayberkrk.github.io/turkiye-heat-risk/durak-karsilastirma/): the share living beyond 400 m is 21% in İzmir, 38% in
+Konya and 64% in Burdur. People far from stops live in hotter places in only 5 cities. Access is
+not computed for Eskişehir, which has no bus timetable.
+
+```bash
+python build_stop_comparison.py   # comparison page
+```
+
+**Limitations.** Shared taxis and minibuses are missing from the timetables, so real access may be
+better. The population grid spreads the census over buildings and so assigns residents to
+factories; the stop analysis sets industrial, port and military land in OSM to zero, but the HVI
+maps do not have this correction yet. Bus boardings per stop are not open data; the activity share is carried over
 from rail stations and untested outside İstanbul. Activity is understated where OSM is
 incomplete. Only bus stops are scored, except in Eskişehir. Existing shelters are unknown,
 so proposals need a field check. Waits are estimated from the timetable. Scores are scaled within each city and do not compare
@@ -1019,6 +1039,7 @@ turkiye-heat-risk/
 │   │   ├── osm_amenities.py   #   health/green space/building layers (from OSM)
 │   │   ├── walk_network.py    #   walking distance on the OSM network
 │   │   ├── activity.py        #   daytime activity from OSM
+│   │   ├── stop_access.py     #   walking distance to stops and heat
 │   │   ├── hvi.py             #   multi-component HVI computation
 │   │   ├── map_builder.py     #   interactive Folium map (offline + hosting version)
 │   │   ├── night_lst.py       #   optional: neighbourhood-scale MODIS night heat island layer

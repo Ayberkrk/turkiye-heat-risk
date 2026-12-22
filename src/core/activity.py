@@ -33,6 +33,8 @@ OFFICE_WEIGHTS = {"government": MEDIUM}
 RAILWAY_WEIGHTS = {"station": LARGE, "halt": MEDIUM}
 CLOSED_SHOPS = {"vacant", "no", "disused"}
 
+NON_RESIDENTIAL_LANDUSE = {"industrial", "port", "military", "quarry", "landfill", "railway"}
+
 
 def activity_weight(amenity: str | None, shop: str | None, office: str | None, railway: str | None) -> float:
     """Yerin göreli çekim ağırlığı; birden çok etikette en büyüğü geçerlidir."""
@@ -91,3 +93,23 @@ def cell_activity(grid: gpd.GeoDataFrame, places: gpd.GeoDataFrame, size: float)
     at = row.index.get_indexer(keys)
     np.add.at(total, at[at >= 0], small["agirlik"].to_numpy()[at >= 0])
     return np.minimum(total, LARGE)
+
+
+def load_non_residential(pbf_path: Path, bounds: tuple[float, float, float, float]) -> gpd.GeoDataFrame:
+    """Kimsenin oturmadığı kabul edilen alanlar (sanayi, liman, askeri alan, ocak)."""
+    kinds = ", ".join(f"'{kind}'" for kind in sorted(NON_RESIDENTIAL_LANDUSE))
+    areas = pyogrio.read_dataframe(pbf_path, layer="multipolygons", bbox=tuple(bounds), columns=["landuse"],
+                                   where=f"landuse IN ({kinds})", on_invalid="ignore")
+    return areas.loc[areas.geometry.notna(), ["geometry"]].reset_index(drop=True)
+
+
+def without_residents(cells: gpd.GeoDataFrame, areas: gpd.GeoDataFrame | None) -> np.ndarray:
+    """Hücre nüfusu; merkezi `areas` içinde kalan hücrede 0.
+
+    Nüfus ızgarası sayımı uydudan görülen binalara dağıtır ve fabrikayı konuttan
+    ayırmaz: Gaziantep'te nüfusun %12'si sanayi alanlarına düşüyordu.
+    """
+    people = cells["nufus"].to_numpy(dtype=float, copy=True)
+    if areas is not None and len(areas):
+        people[np.unique(cells.sindex.query(areas.to_crs(cells.crs).geometry, predicate="contains")[1])] = 0.0
+    return people

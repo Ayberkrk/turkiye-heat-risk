@@ -773,9 +773,9 @@ istasyonları ne kadar açıkladığı var (600 m yürüme alanı):
 
 | Faaliyetin payı | 0 | 0,25 | 0,50 | **0,75** | 1 |
 |---|---|---|---|---|---|
-| R² | 0,04 | 0,16 | 0,23 | **0,26** | 0,20 |
+| R² | 0,04 | 0,16 | 0,22 | **0,25** | 0,21 |
 
-En iyi uyum 0,92-0,95'tedir (%95 aralık 0,62-1,00). Otobüs durağı raylı istasyona göre konuta
+En iyi uyum 0,92-0,98'dedir (%95 aralık 0,67-1,00). Otobüs durağı raylı istasyona göre konuta
 daha bağlı ve OSM başka şehirlerde daha eksik olabileceği için aralığın alt yanındaki 0,75
 kullanılır. R² düşüktür: nüfus ve faaliyet, istasyonlar arasındaki farkın yalnızca dörtte
 birini açıklar.
@@ -797,11 +797,31 @@ sürümdeki ~458.000 kişi bu yüzden fazla iyimserdi.
 
 **Sonucun dayanıklılığı.** İzmir'de bekleme ağırlığı 0,25-0,75 ya da faaliyet payı 0,5-1
 olduğunda seçimin %76-86'sı aynı kalır. Yürüme mesafesi 200 ya da 400 m alınırsa
-%30-34'ü, talep yalnızca konut nüfusu olursa %12'si aynıdır. Liste kesin duraklar değil,
+%32-34'ü, talep yalnızca konut nüfusu olursa %12'si aynıdır. Liste kesin duraklar değil,
 öncelikli bölgeler olarak okunmalıdır (İzmir'de 50 önerinin 28'i Konak, Buca ve
 Karabağlar'da). Her şehrin oranları `ozet.json` içindeki `ayni_kalan_secim` alanındadır.
 
-**Sınırlamalar.** Otobüs durağı düzeyinde biniş verisi açık değildir; faaliyet payı raylı
+**Kaç gölgelik yeter?** `ozet.json` içindeki `getiri` alanı gölgelik sayısı arttıkça kapsanan
+talebi verir. İzmir'de 50 gölgelik talebin %14'ünü, 200 gölgelik %34'ünü kapsar; yarısı için
+437 gerekir.
+
+**Durağa erişim.** Gölgelik var olan durağı iyileştirir; `core/stop_access.py` durağın uzak
+kaldığı yeri gösterir. Nüfuslu her 100 m hücreden, öğle saatlerinde saatte en az iki sefer alan
+en yakın durağa yol ağı mesafesi ölçülür ve yüzey sıcaklığıyla birlikte okunur. Metro ve tramvay
+durakları OSM'den eklenir. Haritadaki mor alanlar hem 400 m'den uzak hem şehrin sıcak
+yarısındadır; mahalle tablosu `erisim.csv` dosyasındadır. Sonuçlar metre ve °C cinsinden olduğu
+için [14 şehir yan yana konabilir](https://ayberkrk.github.io/turkiye-heat-risk/durak-karsilastirma/): 400 m'den uzak yaşayanların payı İzmir'de %21, Konya'da
+%38, Burdur'da %64'tür. Uzak yaşayanlar yalnızca 5 şehirde daha sıcak yerdedir. Eskişehir'de
+otobüs tarifesi olmadığından erişim hesaplanmaz.
+
+```bash
+python build_stop_comparison.py   # karşılaştırma sayfası
+```
+
+**Sınırlamalar.** Dolmuş ve minibüs tarifelerde yoktur, gerçek erişim daha iyi olabilir. Nüfus
+ızgarası sayımı binalara dağıttığı için fabrikalara da nüfus yazar; durak analizinde OSM'deki
+sanayi, liman ve askeri alanların nüfusu sıfırlanır, HVI haritalarında ise bu düzeltme henüz yoktur.
+Otobüs durağı düzeyinde biniş verisi açık değildir; faaliyet payı raylı
 istasyonlardan taşınmıştır ve İstanbul dışında sınanmamıştır. OSM'nin eksik olduğu semtlerde
 faaliyet düşük çıkar. Eskişehir dışında yalnızca otobüs durakları puanlanır. Mevcut
 gölgelikler bilinmez, öneriler sahada doğrulanmalıdır. Bekleme tarifeden tahmindir.
@@ -1083,6 +1103,7 @@ turkiye-heat-risk/
 │   │   ├── osm_amenities.py   #   sağlık/yeşil alan/bina katmanları (OSM'den)
 │   │   ├── walk_network.py    #   OSM yol ağında yürüme mesafesi
 │   │   ├── activity.py        #   OSM'den gündüz faaliyeti
+│   │   ├── stop_access.py     #   nüfusun durağa yürüme mesafesi ve sıcaklık
 │   │   ├── hvi.py             #   çok bileşenli HVI hesaplama
 │   │   ├── map_builder.py     #   interaktif Folium haritası (çevrimdışı + barındırma sürümü)
 │   │   ├── night_lst.py       #   isteğe bağlı: mahalle ölçeğinde MODIS gece ısı adası katmanı
