@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 19744,
-  "avg_hvi_percentage": 51.1,
+  "avg_hvi_percentage": 51.3,
   "category_counts": {
-    "Orta": 6211,
-    "Yüksek": 4187,
-    "Aşırı Kritik": 3722,
-    "Kritik": 3303,
-    "Düşük": 2321
+    "Orta": 6239,
+    "Yüksek": 4190,
+    "Aşırı Kritik": 3705,
+    "Kritik": 3313,
+    "Düşük": 2297
   },
   "top_risk_mahalle": "Duaçınarı Mahallesi"
 }

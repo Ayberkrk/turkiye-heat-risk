@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 3041,
-  "avg_hvi_percentage": 36.8,
+  "avg_hvi_percentage": 36.1,
   "category_counts": {
-    "Yüksek": 1065,
-    "Orta": 1042,
-    "Düşük": 569,
-    "Kritik": 303,
-    "Aşırı Kritik": 62
+    "Orta": 1106,
+    "Yüksek": 1073,
+    "Düşük": 568,
+    "Kritik": 253,
+    "Aşırı Kritik": 41
   },
   "top_risk_mahalle": "İslice Mahallesi"
 }

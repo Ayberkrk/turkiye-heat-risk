@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 5779,
-  "avg_hvi_percentage": 49.5,
+  "avg_hvi_percentage": 52.1,
   "category_counts": {
-    "Yüksek": 1722,
-    "Orta": 1409,
-    "Kritik": 1222,
-    "Düşük": 749,
-    "Aşırı Kritik": 677
+    "Yüksek": 1653,
+    "Kritik": 1509,
+    "Orta": 1195,
+    "Aşırı Kritik": 924,
+    "Düşük": 498
   },
-  "top_risk_mahalle": "Zafer Mahallesi"
+  "top_risk_mahalle": "Saraylar Mahallesi"
 }

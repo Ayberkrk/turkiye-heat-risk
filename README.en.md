@@ -334,6 +334,13 @@ the two districts' 830 thousand people fall inside the bbox). A road's density i
 buffer used for building density, divided by the buffer area. Calibration factors
 per unit are written to `data/processed/<city>/nufus_izgarasi_kalibrasyon.csv`.
 
+The grid cannot tell a home from a factory, so it assigns residents to factories too.
+Since formula version 8, cells that OSM maps as industrial, port, military, quarry,
+landfill or railway land are emptied before calibration. The unit's official population
+does not change; it is spread over the remaining cells. The step is skipped in a unit
+that would keep less than 10% of its grid population. Garrison housing inside OSM military land is
+also treated as empty.
+
 In İzmir (45,874 roads) the rank correlation between grid density and the old
 neighbourhood density is 0.93: the same signal at finer grain. But 20% of the log
 variance of road density lies *within* neighbourhoods, which the old method erased,
@@ -657,19 +664,19 @@ institutions.
 
 | Buffer | Spearman | Top-10% overlap | Median absolute rank change | Roads moving more than 20 points |
 |---|---|---|---|---|
-| 30 m | 0.996 | 95.9% | 0.9 points | 0.11% |
-| 50 m | 0.994 | 94.9% | 1.1 points | 0.16% |
+| 30 m | 0.996 | 95.8% | 0.9 points | 0.12% |
+| 50 m | 0.994 | 94.8% | 1.1 points | 0.16% |
 
 Buffer width affects the ranking much less than the weighting choices in the
 uncertainty analysis. The change is systematic by road type: with a wider buffer,
-motorways (median -1.9 points), trunk roads (-1.3) and link roads lose rank because
+motorways (mean -2.2 points), trunk roads (-1.2) and link roads lose rank because
 the wider buffer also takes in cooler surfaces at the corridor edge; residential
 streets barely change. The 500 roads that change most are in
 `tampon_en_cok_degisen_yollar.geojson`.
 
 **3. Decomposing the 2020-2026 change.** The two years' scores differ only in surface
 temperature and NDVI; population, age structure, SEGE-2022 and OSM components are held
-fixed. In İzmir the mean HVI rose by **+1.72 points** from 2020 to 2026; by a two-factor
+fixed. In İzmir the mean HVI rose by **+1.73 points** from 2020 to 2026; by a two-factor
 Shapley decomposition **+1.11 points come from temperature and +0.62 from vegetation
 loss** (72% of the absolute change from temperature). District- and road-level
 contributions and the category transition table are in the folder. **Not measured:**
@@ -728,30 +735,30 @@ optimum. There are 50 shelters, or a tenth of the candidate stops in small citie
 
 | İzmir, 50 shelters | Demand covered | Residents within a 300 m walk |
 |---|---|---|
-| **Selection** (at least 78% of the optimum) | **13.8%** | **~144,000** |
-| 50 candidate stops with most departures | 3.6% | ~51,000 |
+| **Selection** (at least 78% of the optimum) | **13.8%** | **~148,000** |
+| 50 candidate stops with most departures | 3.6% | ~52,000 |
 | 50 candidate stops with highest risk | 1.0% | ~59,000 |
 
 The network walk reaches about 40% of the area of a straight-line 300 m circle, so the
 ~458,000 residents reported in the first version were too optimistic.
 
-**Robustness.** In İzmir 76-86% of the selection stays the same with a wait weight of
-0.25-0.75 or an activity share of 0.5-1. Only 32-34% does with a walking distance of 200 or
+**Robustness.** In İzmir 76-88% of the selection stays the same with a wait weight of
+0.25-0.75 or an activity share of 0.5-1. Only 30-32% does with a walking distance of 200 or
 400 m, and 12% when demand is residents only. Read the list as priority areas, not as exact
 stops (28 of the 50 proposals in İzmir are in Konak, Buca and Karabağlar). Every city's
 shares are in the `ayni_kalan_secim` field of `ozet.json`.
 
 **How many shelters are enough?** The `getiri` field of `ozet.json` gives the demand covered as
 shelters are added. In İzmir 50 shelters cover 14% of demand and 200 cover 34%; half of it
-takes 437.
+takes 439.
 
 **Access to stops.** A shelter improves an existing stop; `core/stop_access.py` shows where stops
 are missing. It measures the network distance from every populated 100 m cell to the nearest stop
 with at least two midday departures per hour, and reads it together with surface temperature.
 Metro and tram stops are added from OSM. Purple areas on the map are both beyond 400 m and in the
 hotter half of the city; the neighbourhood table is `erisim.csv`. Results are in metres and °C, so
-[14 cities can be set side by side](https://ayberkrk.github.io/turkiye-heat-risk/durak-karsilastirma/): the share living beyond 400 m is 21% in İzmir, 38% in
-Konya and 64% in Burdur. People far from stops live in hotter places in only 5 cities. Access is
+[14 cities can be set side by side](https://ayberkrk.github.io/turkiye-heat-risk/durak-karsilastirma/): the share living beyond 400 m is 21% in İzmir, 37% in
+Konya and 63% in Burdur. People far from stops live in hotter places in only 5 cities. Access is
 not computed for Eskişehir, which has no bus timetable.
 
 ```bash
@@ -760,8 +767,8 @@ python build_stop_comparison.py   # comparison page
 
 **Limitations.** Shared taxis and minibuses are missing from the timetables, so real access may be
 better. The population grid spreads the census over buildings and so assigns residents to
-factories; the stop analysis sets industrial, port and military land in OSM to zero, but the HVI
-maps do not have this correction yet. Bus boardings per stop are not open data; the activity share is carried over
+factories; industrial, port and military land in OSM is therefore set to zero, but industrial
+areas missing from OSM keep the error. Bus boardings per stop are not open data; the activity share is carried over
 from rail stations and untested outside İstanbul. Activity is understated where OSM is
 incomplete. Only bus stops are scored, except in Eskişehir. Existing shelters are unknown,
 so proposals need a field check. Waits are estimated from the timetable. Scores are scaled within each city and do not compare
@@ -792,28 +799,29 @@ from the same data set that also feeds the map:
 > same tile the difference falls to +0.47 °C. The lesson: a year-over-year
 > warming conclusion cannot be drawn from a single satellite overpass.
 
-**HVI - risk distribution (formula version 7: grouped index, road-level
+**HVI - risk distribution (formula version 8: grouped index, road-level
 population; 5 categories, with the two years' common Jenks breaks; 43,210 roads
 with matched demographics):**
 
 | Category | 2020 | 2026 | Change |
 |---|---|---|---|
-| Low | 7,476 | 5,709 | -1,767 |
-| Medium | 11,721 | 11,789 | +68 |
-| High | 9,769 | 10,830 | +1,061 |
-| Critical | 9,391 | 9,670 | +279 |
-| Extreme Critical | 4,853 | 5,212 | +359 |
+| Low | 7,529 | 5,762 | -1,767 |
+| Medium | 11,657 | 11,733 | +76 |
+| High | 9,777 | 10,820 | +1,043 |
+| Critical | 9,366 | 9,681 | +315 |
+| Extreme Critical | 4,881 | 5,214 | +333 |
 
 Because the category breaks are computed once from the two years' common
 distribution, "Critical" means the same threshold in both years. The shift is
 mainly at the lower end: roads leaving the Low category moved to Medium and High;
-the Critical and Extreme Critical total **increased by 4%** (from 14,244 to
-14,882). Since the demographic and OSM components are held fixed across the two
+the Critical and Extreme Critical total **increased by 4.5%** (from 14,247 to
+14,895). Since the demographic and OSM components are held fixed across the two
 years, all of this change comes from temperature and vegetation.
 
 > Note: these numbers cannot be compared with earlier versions. In v2.0.0 the index
 > moved to a grouped structure; in version 7 population density is measured around
-> each road instead of being a neighbourhood constant.
+> each road instead of being a neighbourhood constant, and in version 8 industrial and
+> military land no longer gets residents.
 
 **The 5 neighbourhoods with the highest mean HVI (2026, among the 416
 neighbourhoods with at least 20 road segments) and their probability of staying
@@ -823,22 +831,22 @@ in the top 20 in the uncertainty analysis:**
 2. Uğur Mumcu Mahallesi (Karabağlar): 86.8 (98%)
 3. Umut Mahallesi (Karabağlar): 86.3 (98%)
 4. İhsan Alyanak Mahallesi (Karabağlar): 84.7 (96%)
-5. Abdi İpekçi Mahallesi (Karabağlar): 84.0 (97%)
+5. Bozyaka Mahallesi (Karabağlar): 84.0 (86%)
 
-At district-average level Karabağlar (69.2) is far ahead; then come Buca (55.8),
+At district-average level Karabağlar (69.2) is far ahead; then come Buca (55.9),
 Bayraklı (54.5) and Karşıyaka (53.3). The top of the list is largely the same
 neighbourhoods as in v1.x and v2.0.
 
 **How robust is the result? (uncertainty analysis, 500 runs, 2026)** The
-neighbourhood ranking is robust to method choices: each of the top five stays in
-the top 20 in 96-98% of runs. **The road-level ranking is clearly more volatile:**
+neighbourhood ranking is robust to method choices: each of the top four stays in
+the top 20 in 96-98% of runs, the fifth in 86%. **The road-level ranking is clearly more volatile:**
 a run's rank correlation with the default index has a median of 0.87 (0.66 at the
-5th percentile), a median 76% of the top-10% road set is retained, and only **35%**
+5th percentile), a median 76% of the top-10% road set is retained, and only **36%**
 of the 4,321 roads in the default top 10% stay there in at least 90% of runs. The
-5-95% range of a road's rank percentile has a median width of 39 points. The two
+5-95% range of a road's rank percentile has a median width of 39 points. The
 decisions that move the ranking most are the exposure group weight (first-order
-sensitivity index 0.25) and whether groups are combined geometrically or
-arithmetically (0.14); the scaling method and individual component weights matter
+sensitivity index 0.41), the vulnerability group weight (0.24) and whether groups are
+combined geometrically or arithmetically (0.15); the scaling method and individual component weights matter
 less. In practice: **decide at neighbourhood level; use the road list as a second
 step to see where to look within a neighbourhood**, starting with roads that have
 a high `olasilik_ilk_yuzde10`.
@@ -852,7 +860,7 @@ crowded"; because the vulnerability components are at district level,
 within-neighbourhood discrimination is weak.
 
 **What can be done?**
-- The 14,882 road segments in the Critical/Extreme Critical category (~34% of the
+- The 14,895 road segments in the Critical/Extreme Critical category (~34% of the
   scored roads) can be prioritised for interventions such as afforestation,
   shading, light-coloured surfaces.
 - A road's HVI can be read from the map tooltip together with the "why" question -
@@ -908,6 +916,8 @@ python pipeline.py --city izmir --years 2020 2026 --main-year 2026 --open
   scale (optional, downloads an additional satellite source - see Methodology)
 - `--uncertainty-runs N`: number of uncertainty analysis runs (default 500, about
   15 s for İzmir); `0` skips it
+- `--from-roads`: skip the satellite steps and continue from the existing
+  `roads_timeseries.geojson` (enough when only the HVI formula changed)
 - `--no-export`: do not write the Excel/CSV/GeoPackage/figure data package
 
 Every step is skipped if its output is already on disk - even if the script is
@@ -1170,7 +1180,7 @@ turkiye-heat-risk/
   city's `adapter.py` docstring).
 - **The population grid is a model**: HRSL allocates census population to cells
   with detected buildings; detection errors, construction after 2020 and
-  non-residential buildings (industry, warehouses) can distort the within-unit
+  non-residential buildings not mapped as industrial land in OSM can distort the within-unit
   distribution. Because totals are calibrated to the official source, the error is
   limited to the within-unit split.
 

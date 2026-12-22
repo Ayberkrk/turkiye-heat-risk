@@ -7,12 +7,12 @@
   ],
   "default_year": "2026",
   "road_count": 698,
-  "avg_hvi_percentage": 53.7,
+  "avg_hvi_percentage": 53.4,
   "category_counts": {
-    "Kritik": 227,
-    "Yüksek": 186,
-    "Orta": 140,
-    "Aşırı Kritik": 87,
+    "Kritik": 230,
+    "Yüksek": 174,
+    "Orta": 139,
+    "Aşırı Kritik": 97,
     "Düşük": 58
   },
   "top_risk_mahalle": "Bahçelievler Mahallesi"

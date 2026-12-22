@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 7302,
-  "avg_hvi_percentage": 53.8,
+  "avg_hvi_percentage": 53.3,
   "category_counts": {
-    "Orta": 1737,
-    "Yüksek": 1647,
-    "Kritik": 1613,
-    "Aşırı Kritik": 1500,
-    "Düşük": 805
+    "Orta": 1748,
+    "Yüksek": 1682,
+    "Kritik": 1609,
+    "Aşırı Kritik": 1436,
+    "Düşük": 827
   },
   "top_risk_mahalle": "Güllük Mahallesi"
 }

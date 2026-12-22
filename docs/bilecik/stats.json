@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 717,
-  "avg_hvi_percentage": 59.8,
+  "avg_hvi_percentage": 59.3,
   "category_counts": {
-    "Yüksek": 202,
-    "Kritik": 179,
-    "Aşırı Kritik": 170,
-    "Orta": 119,
-    "Düşük": 47
+    "Kritik": 200,
+    "Yüksek": 186,
+    "Aşırı Kritik": 175,
+    "Orta": 115,
+    "Düşük": 41
   },
   "top_risk_mahalle": "İsmetpaşa Mahallesi"
 }

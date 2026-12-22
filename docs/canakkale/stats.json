@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 2026,
-  "avg_hvi_percentage": 58.3,
+  "avg_hvi_percentage": 58.0,
   "category_counts": {
-    "Kritik": 639,
-    "Yüksek": 521,
-    "Orta": 367,
-    "Aşırı Kritik": 340,
-    "Düşük": 159
+    "Kritik": 621,
+    "Yüksek": 491,
+    "Aşırı Kritik": 409,
+    "Orta": 356,
+    "Düşük": 149
   },
-  "top_risk_mahalle": "İsmetpaşa Mahallesi"
+  "top_risk_mahalle": "Namık Kemal Mahallesi"
 }

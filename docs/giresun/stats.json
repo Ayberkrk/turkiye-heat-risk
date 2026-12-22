@@ -7,12 +7,12 @@
   ],
   "default_year": "2026",
   "road_count": 364,
-  "avg_hvi_percentage": 63.4,
+  "avg_hvi_percentage": 63.3,
   "category_counts": {
     "Aşırı Kritik": 133,
     "Kritik": 117,
-    "Yüksek": 67,
-    "Orta": 38,
+    "Yüksek": 60,
+    "Orta": 45,
     "Düşük": 9
   },
   "top_risk_mahalle": "Osmaniye Mahallesi"

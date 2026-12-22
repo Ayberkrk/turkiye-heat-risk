@@ -1,7 +1,7 @@
 oncelik,durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,lst_ort,ndvi_ort,bekleme_dk,sefer_sayisi,hat_sayisi,yeni_kapsanan_nufus,fayda_payi
-1,37018,Çengeller1,Topçuoğlu Mahallesi,Kastamonu Merkez,41.380519,33.778425,53.0,0.0,54.1,39.3,0.223,7.1,197,11,399,0.4019
-2,37014,C.Meydanı2,Kırkçeşme Mahallesi,Kastamonu Merkez,41.376957,33.777212,42.0,0.0,33.7,36.5,0.273,6.7,205,12,376,0.1908
-3,37005,Anadolu1,Beyçelebi Mahallesi,Kastamonu Merkez,41.366916,33.769252,41.7,0.0,33.3,36.8,0.341,6.7,188,9,198,0.1319
-4,37013,Bld.Hiz.Bina2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427869,33.775892,59.7,0.0,71.5,41.2,0.177,6.9,52,2,318,0.096
-5,37064,Otogar1,Kuzeykent Mahallesi,Kastamonu Merkez,41.418501,33.793771,47.0,0.0,70.1,42.6,0.144,4.1,272,8,144,0.0915
-6,37051,Müftülük1,İsfendiyar Mahallesi,Kastamonu Merkez,41.376297,33.775992,34.0,0.0,20.5,36.8,0.419,6.7,189,9,218,0.088
+1,37018,Çengeller1,Topçuoğlu Mahallesi,Kastamonu Merkez,41.380519,33.778425,53.2,0.0,54.5,39.3,0.223,7.1,197,11,414,0.4013
+2,37014,C.Meydanı2,Kırkçeşme Mahallesi,Kastamonu Merkez,41.376957,33.777212,42.2,0.0,34.1,36.5,0.273,6.7,205,12,390,0.191
+3,37005,Anadolu1,Beyçelebi Mahallesi,Kastamonu Merkez,41.366916,33.769252,41.9,0.0,33.7,36.8,0.341,6.7,188,9,206,0.132
+4,37013,Bld.Hiz.Bina2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427869,33.775892,59.9,0.0,71.9,41.2,0.177,6.9,52,2,330,0.0961
+5,37064,Otogar1,Kuzeykent Mahallesi,Kastamonu Merkez,41.418501,33.793771,47.3,0.0,71.2,42.6,0.144,4.1,272,8,150,0.0917
+6,37051,Müftülük1,İsfendiyar Mahallesi,Kastamonu Merkez,41.376297,33.775992,34.1,0.0,20.7,36.8,0.419,6.7,189,9,226,0.0879

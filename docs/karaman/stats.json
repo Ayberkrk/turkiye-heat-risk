@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1378,
-  "avg_hvi_percentage": 54.8,
+  "avg_hvi_percentage": 54.6,
   "category_counts": {
-    "Kritik": 470,
-    "Yüksek": 413,
-    "Orta": 244,
+    "Kritik": 462,
+    "Yüksek": 410,
+    "Orta": 251,
     "Aşırı Kritik": 186,
-    "Düşük": 65
+    "Düşük": 69
   },
   "top_risk_mahalle": "Kırbağı Mahallesi"
 }

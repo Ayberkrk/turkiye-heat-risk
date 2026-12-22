@@ -7,12 +7,12 @@
   ],
   "default_year": "2026",
   "road_count": 2229,
-  "avg_hvi_percentage": 59.0,
+  "avg_hvi_percentage": 58.8,
   "category_counts": {
-    "Kritik": 781,
-    "Aşırı Kritik": 545,
-    "Yüksek": 494,
-    "Orta": 264,
+    "Kritik": 769,
+    "Aşırı Kritik": 527,
+    "Yüksek": 505,
+    "Orta": 283,
     "Düşük": 145
   },
   "top_risk_mahalle": "Kale Mahallesi"

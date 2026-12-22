@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 3254,
-  "avg_hvi_percentage": 58.1,
+  "avg_hvi_percentage": 56.5,
   "category_counts": {
-    "Kritik": 863,
-    "Yüksek": 853,
-    "Aşırı Kritik": 802,
-    "Orta": 538,
-    "Düşük": 198
+    "Yüksek": 866,
+    "Kritik": 854,
+    "Aşırı Kritik": 734,
+    "Orta": 605,
+    "Düşük": 195
   },
   "top_risk_mahalle": "Çarşıbaşı Mahallesi"
 }

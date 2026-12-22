@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 20288,
-  "avg_hvi_percentage": 34.5,
+  "avg_hvi_percentage": 33.7,
   "category_counts": {
-    "Orta": 6976,
-    "Yüksek": 4586,
-    "Düşük": 4568,
-    "Kritik": 2943,
-    "Aşırı Kritik": 1215
+    "Orta": 7052,
+    "Yüksek": 4723,
+    "Düşük": 4502,
+    "Kritik": 2848,
+    "Aşırı Kritik": 1163
   },
   "top_risk_mahalle": "Onur Mahallesi"
 }

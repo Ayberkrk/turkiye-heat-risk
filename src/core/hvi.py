@@ -113,7 +113,8 @@ COMPONENT_FLOOR = 0.05
 # Çıktı sürümü - bileşen sayısı/formülü, yapılaşma tamponu veya
 # `roads_with_hvi.geojson` sütun şeması değiştiğinde artırılır; eski önbellek
 # güncel çıktı gibi kullanılmamalıdır (bkz. core/cache.py).
-HVI_FORMULA_VERSION = 7
+# 8: sanayi, liman ve askeri alanlara nüfus dağıtılmıyor.
+HVI_FORMULA_VERSION = 8
 
 
 # Sağlam (aykırı değere dayanıklı) ölçeklemede kullanılan alt/üst yüzdelikler.
@@ -451,7 +452,7 @@ def compute_heat_vulnerability_index(config: CityConfig, years: list[str],
         # yoğunluğuyla aynı: dar tampon yolların çoğunda dolu hücre bulmazdı.
         print(f"Nüfus ızgarası yollara dağıtılıyor ({BUILDING_DENSITY_BUFFER_M} m tampon)...")
         grid_density, calibration = compute_road_population_density(
-            config, roads_utm, mahalle_gdf, BUILDING_DENSITY_BUFFER_M, force=force,
+            config, roads_utm, mahalle_gdf, BUILDING_DENSITY_BUFFER_M, force=force, pbf_path=pbf_path,
         )
         roads["nufus_yogunlugu_birim"] = roads["nufus_yogunlugu"]
         # Demografisi eşlenmemiş yol izgarada nüfus bulsa da NaN kalır;

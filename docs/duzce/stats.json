@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 658,
-  "avg_hvi_percentage": 57.4,
+  "avg_hvi_percentage": 57.3,
   "category_counts": {
     "Kritik": 200,
-    "Yüksek": 166,
+    "Yüksek": 164,
     "Aşırı Kritik": 161,
     "Orta": 91,
-    "Düşük": 40
+    "Düşük": 42
   },
   "top_risk_mahalle": "Şerefiye Mahallesi"
 }

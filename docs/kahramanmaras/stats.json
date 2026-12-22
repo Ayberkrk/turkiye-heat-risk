@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 3720,
-  "avg_hvi_percentage": 51.9,
+  "avg_hvi_percentage": 50.9,
   "category_counts": {
-    "Kritik": 1270,
-    "Yüksek": 1077,
-    "Aşırı Kritik": 700,
-    "Orta": 484,
-    "Düşük": 189
+    "Kritik": 1252,
+    "Yüksek": 1086,
+    "Aşırı Kritik": 657,
+    "Orta": 533,
+    "Düşük": 192
   },
   "top_risk_mahalle": "Piri Reis Mahallesi"
 }

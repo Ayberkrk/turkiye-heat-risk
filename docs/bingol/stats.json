@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 755,
-  "avg_hvi_percentage": 56.2,
+  "avg_hvi_percentage": 56.3,
   "category_counts": {
-    "Kritik": 218,
-    "Yüksek": 184,
-    "Aşırı Kritik": 133,
-    "Orta": 131,
-    "Düşük": 89
+    "Kritik": 216,
+    "Aşırı Kritik": 163,
+    "Yüksek": 162,
+    "Orta": 132,
+    "Düşük": 82
   },
   "top_risk_mahalle": "Yeşilyurt Mahallesi"
 }

@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1668,
-  "avg_hvi_percentage": 66.4,
+  "avg_hvi_percentage": 66.3,
   "category_counts": {
-    "Aşırı Kritik": 662,
-    "Kritik": 463,
-    "Yüksek": 307,
-    "Orta": 192,
-    "Düşük": 44
+    "Aşırı Kritik": 661,
+    "Kritik": 458,
+    "Yüksek": 297,
+    "Orta": 204,
+    "Düşük": 48
   },
   "top_risk_mahalle": "Muallim Rıfat Bilge Mahallesi"
 }

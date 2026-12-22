@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1362,
-  "avg_hvi_percentage": 55.1,
+  "avg_hvi_percentage": 53.1,
   "category_counts": {
-    "Kritik": 421,
-    "Aşırı Kritik": 332,
-    "Yüksek": 304,
-    "Orta": 191,
-    "Düşük": 114
+    "Kritik": 463,
+    "Yüksek": 323,
+    "Aşırı Kritik": 281,
+    "Orta": 211,
+    "Düşük": 84
   },
-  "top_risk_mahalle": "Fuatpaşa Mahallesi"
+  "top_risk_mahalle": "Meydan Mahallesi"
 }

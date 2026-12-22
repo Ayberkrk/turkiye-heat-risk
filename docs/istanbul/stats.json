@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 2986,
-  "avg_hvi_percentage": 58.6,
+  "avg_hvi_percentage": 59.0,
   "category_counts": {
     "Kritik": 928,
-    "Yüksek": 664,
-    "Aşırı Kritik": 661,
-    "Orta": 447,
-    "Düşük": 286
+    "Yüksek": 673,
+    "Aşırı Kritik": 671,
+    "Orta": 436,
+    "Düşük": 278
   },
   "top_risk_mahalle": "Saraç İshak Mahallesi"
 }

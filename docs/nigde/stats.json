@@ -7,12 +7,12 @@
   ],
   "default_year": "2026",
   "road_count": 1700,
-  "avg_hvi_percentage": 48.5,
+  "avg_hvi_percentage": 48.4,
   "category_counts": {
-    "Yüksek": 609,
-    "Kritik": 518,
-    "Orta": 315,
-    "Düşük": 176,
+    "Yüksek": 598,
+    "Kritik": 522,
+    "Orta": 323,
+    "Düşük": 175,
     "Aşırı Kritik": 82
   },
   "top_risk_mahalle": "Nar Mahallesi"

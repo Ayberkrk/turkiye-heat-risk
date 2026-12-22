@@ -384,6 +384,12 @@ bölümüdür. Birim başına kalibrasyon çarpanı
 `data/processed/<şehir>/nufus_izgarasi_kalibrasyon.csv` dosyasına yazılır;
 çarpanı 1'den çok uzak birimler ızgara ile resmi kaynağın ayrıştığı yerlerdir.
 
+Izgara bir binanın konut mu fabrika mı olduğunu bilmez, fabrikalara da nüfus yazar.
+Formül sürümü 8'den beri OSM'de sanayi, liman, askeri alan, ocak, çöp sahası ya da
+demiryolu alanı olan hücreler kalibrasyondan önce boşaltılır. Birimin resmi nüfusu
+değişmez, kalan hücrelere dağılır. Izgara nüfusunun %10'undan azı kalan birimde
+bu adım atlanır. OSM'de askeri alan içinde kalan lojmanlar da boş sayılır.
+
 İzmir'de (45.874 yol) ızgara yoğunluğu ile eski mahalle yoğunluğunun sıra
 korelasyonu 0,93: yeni ölçüm aynı sinyalin daha ince hâli. Ama yol
 yoğunluğunun logaritmik varyansının %20'si mahalle **içinde** ve eski yöntem
@@ -717,19 +723,19 @@ göre:
 
 | Tampon | Spearman | İlk %10 örtüşmesi | Medyan mutlak sıra değişimi | 20 puandan fazla değişen yol |
 |---|---|---|---|---|
-| 30 m | 0,996 | %95,9 | 0,9 puan | %0,11 |
-| 50 m | 0,994 | %94,9 | 1,1 puan | %0,16 |
+| 30 m | 0,996 | %95,8 | 0,9 puan | %0,12 |
+| 50 m | 0,994 | %94,8 | 1,1 puan | %0,16 |
 
 Tampon seçimi sıralamayı belirsizlik analizindeki ağırlık kararlarından çok daha
 az etkiliyor. Değişim yol tipine göre sistematik: tampon genişleyince otoyol
-(medyan -1,9 puan), ana arter (trunk, -1,3) ve bağlantı yolları sıra kaybediyor,
+(ortalama -2,2 puan), ana arter (trunk, -1,2) ve bağlantı yolları sıra kaybediyor,
 çünkü geniş tampon koridorun kenarındaki daha serin yüzeyleri de içine alıyor;
 konut sokakları neredeyse değişmiyor. En çok değişen 500 yol
 `tampon_en_cok_degisen_yollar.geojson` dosyasında.
 
 **3. 2020-2026 değişiminin ayrıştırılması.** İki yılın skorları yalnızca yüzey
 sıcaklığı ve NDVI'de farklıdır; nüfus, yaş yapısı, SEGE-2022 ve OSM bileşenleri
-iki yılda da aynı tutulur. İzmir'de ortalama HVI 2020'den 2026'ya **+1,72 puan**
+iki yılda da aynı tutulur. İzmir'de ortalama HVI 2020'den 2026'ya **+1,73 puan**
 arttı; iki etkenli Shapley ayrıştırmasına göre bunun **+1,11 puanı sıcaklıktan,
 +0,62 puanı bitki örtüsü kaybından** geliyor (mutlak değişimin %72'si sıcaklık).
 İlçe ve yol düzeyindeki katkılar ile kategori geçiş tablosu klasörde. **Ölçülemeyen:**
@@ -788,22 +794,22 @@ küçük şehirlerde aday durakların onda biri.
 
 | İzmir, 50 gölgelik | Kapsanan talep | 300 m yürümedeki nüfus |
 |---|---|---|
-| **Seçim** (en iyinin en az %78'i) | **%13,8** | **~144.000** |
-| En çok seferli 50 aday durak | %3,6 | ~51.000 |
+| **Seçim** (en iyinin en az %78'i) | **%13,8** | **~148.000** |
+| En çok seferli 50 aday durak | %3,6 | ~52.000 |
 | En riskli 50 aday durak | %1,0 | ~59.000 |
 
 Yol ağı mesafesi kuş uçuşu 300 m'lik dairenin ortalama %40'ı kadar alana ulaşır; ilk
 sürümdeki ~458.000 kişi bu yüzden fazla iyimserdi.
 
 **Sonucun dayanıklılığı.** İzmir'de bekleme ağırlığı 0,25-0,75 ya da faaliyet payı 0,5-1
-olduğunda seçimin %76-86'sı aynı kalır. Yürüme mesafesi 200 ya da 400 m alınırsa
-%32-34'ü, talep yalnızca konut nüfusu olursa %12'si aynıdır. Liste kesin duraklar değil,
+olduğunda seçimin %76-88'i aynı kalır. Yürüme mesafesi 200 ya da 400 m alınırsa
+%30-32'si, talep yalnızca konut nüfusu olursa %12'si aynıdır. Liste kesin duraklar değil,
 öncelikli bölgeler olarak okunmalıdır (İzmir'de 50 önerinin 28'i Konak, Buca ve
 Karabağlar'da). Her şehrin oranları `ozet.json` içindeki `ayni_kalan_secim` alanındadır.
 
 **Kaç gölgelik yeter?** `ozet.json` içindeki `getiri` alanı gölgelik sayısı arttıkça kapsanan
 talebi verir. İzmir'de 50 gölgelik talebin %14'ünü, 200 gölgelik %34'ünü kapsar; yarısı için
-437 gerekir.
+439 gerekir.
 
 **Durağa erişim.** Gölgelik var olan durağı iyileştirir; `core/stop_access.py` durağın uzak
 kaldığı yeri gösterir. Nüfuslu her 100 m hücreden, öğle saatlerinde saatte en az iki sefer alan
@@ -811,7 +817,7 @@ en yakın durağa yol ağı mesafesi ölçülür ve yüzey sıcaklığıyla birl
 durakları OSM'den eklenir. Haritadaki mor alanlar hem 400 m'den uzak hem şehrin sıcak
 yarısındadır; mahalle tablosu `erisim.csv` dosyasındadır. Sonuçlar metre ve °C cinsinden olduğu
 için [14 şehir yan yana konabilir](https://ayberkrk.github.io/turkiye-heat-risk/durak-karsilastirma/): 400 m'den uzak yaşayanların payı İzmir'de %21, Konya'da
-%38, Burdur'da %64'tür. Uzak yaşayanlar yalnızca 5 şehirde daha sıcak yerdedir. Eskişehir'de
+%37, Burdur'da %63'tür. Uzak yaşayanlar yalnızca 5 şehirde daha sıcak yerdedir. Eskişehir'de
 otobüs tarifesi olmadığından erişim hesaplanmaz.
 
 ```bash
@@ -819,8 +825,8 @@ python build_stop_comparison.py   # karşılaştırma sayfası
 ```
 
 **Sınırlamalar.** Dolmuş ve minibüs tarifelerde yoktur, gerçek erişim daha iyi olabilir. Nüfus
-ızgarası sayımı binalara dağıttığı için fabrikalara da nüfus yazar; durak analizinde OSM'deki
-sanayi, liman ve askeri alanların nüfusu sıfırlanır, HVI haritalarında ise bu düzeltme henüz yoktur.
+ızgarası sayımı binalara dağıttığı için fabrikalara da nüfus yazar; OSM'deki sanayi, liman ve
+askeri alanların nüfusu bu yüzden sıfırlanır, OSM'de çizilmemiş sanayi alanlarında hata kalır.
 Otobüs durağı düzeyinde biniş verisi açık değildir; faaliyet payı raylı
 istasyonlardan taşınmıştır ve İstanbul dışında sınanmamıştır. OSM'nin eksik olduğu semtlerde
 faaliyet düşük çıkar. Eskişehir dışında yalnızca otobüs durakları puanlanır. Mevcut
@@ -851,27 +857,27 @@ kullanıldığı `docs/izmir/manifest.json` içinde.)*
 > +0,47 °C'ye iniyor. Ders: tek bir uydu geçişinden yıllar arası ısınma
 > sonucu çıkarılmaz.
 
-**HVI - risk dağılımı (formül sürümü 7: gruplu endeks, yol ölçeğinde nüfus;
+**HVI - risk dağılımı (formül sürümü 8: gruplu endeks, yol ölçeğinde nüfus;
 5 kategori, iki yılın ortak Jenks sınırlarıyla; demografisi eşlenen 43.210 yol):**
 
 | Kategori | 2020 | 2026 | Değişim |
 |---|---|---|---|
-| Düşük | 7.476 | 5.709 | -1.767 |
-| Orta | 11.721 | 11.789 | +68 |
-| Yüksek | 9.769 | 10.830 | +1.061 |
-| Kritik | 9.391 | 9.670 | +279 |
-| Aşırı Kritik | 4.853 | 5.212 | +359 |
+| Düşük | 7.529 | 5.762 | -1.767 |
+| Orta | 11.657 | 11.733 | +76 |
+| Yüksek | 9.777 | 10.820 | +1.043 |
+| Kritik | 9.366 | 9.681 | +315 |
+| Aşırı Kritik | 4.881 | 5.214 | +333 |
 
 Kategori sınırları iki yılın ortak dağılımından bir kez hesaplandığı için
 "Kritik" her iki yılda aynı eşiği ifade eder. Kayma esas olarak alt uçta:
 Düşük kategorisinden çıkan yollar Orta ve Yüksek'e geçmiş; Kritik ve Aşırı
-Kritik toplamı **%4 artmış** (14.244'ten 14.882'ye). Demografi ve OSM
+Kritik toplamı **%4,5 artmış** (14.247'den 14.895'e). Demografi ve OSM
 bileşenleri iki yılda aynı tutulduğu için bu değişimin tamamı sıcaklık ve
 bitki örtüsünden gelir.
 
 > Not: bu sayılar önceki sürümlerle karşılaştırılamaz. v2.0.0'da endeks gruplu
 > yapıya geçti; sürüm 7'de nüfus yoğunluğu mahalle sabiti yerine yolun kendi
-> çevresinden ölçülüyor.
+> çevresinden ölçülüyor, sürüm 8'de sanayi ve askeri alanlara nüfus yazılmıyor.
 
 **En yüksek ortalama HVI'ye sahip 5 mahalle (2026, en az 20 yol segmenti
 olan 416 mahalle arasından) ve belirsizlik analizinde ilk 20 mahalle arasında
@@ -881,23 +887,23 @@ kalma olasılıkları:**
 2. Uğur Mumcu Mahallesi (Karabağlar): 86,8 (%98)
 3. Umut Mahallesi (Karabağlar): 86,3 (%98)
 4. İhsan Alyanak Mahallesi (Karabağlar): 84,7 (%96)
-5. Abdi İpekçi Mahallesi (Karabağlar): 84,0 (%97)
+5. Bozyaka Mahallesi (Karabağlar): 84,0 (%86)
 
-İlçe ortalamasında Karabağlar (69,2) açık ara önde; ardından Buca (55,8),
+İlçe ortalamasında Karabağlar (69,2) açık ara önde; ardından Buca (55,9),
 Bayraklı (54,5) ve Karşıyaka (53,3) geliyor. Listenin başı v1.x ve v2.0 ile
 büyük ölçüde aynı mahalleler.
 
 **Sonuç ne kadar sağlam? (belirsizlik analizi, 500 koşu, 2026)** Mahalle
-düzeyindeki sıralama yöntem kararlarına dayanıklı: ilk beş mahallenin her biri
-koşuların %96-98'inde ilk 20 içinde kalıyor. **Yol düzeyindeki sıralama ise
+düzeyindeki sıralama yöntem kararlarına dayanıklı: ilk dört
+mahallenin her biri koşuların %96-98'inde, beşincisi %86'sında ilk 20 içinde kalıyor. **Yol düzeyindeki sıralama ise
 belirgin biçimde daha oynak:** bir koşunun varsayılan endeksle sıra korelasyonu
 medyanda 0,87 (%5'te 0,66), en riskli %10'luk yol kümesinin medyanda %76'sı
-korunuyor, ve varsayılan ilk %10'daki 4.321 yolun yalnızca **%35'i** koşuların
+korunuyor, ve varsayılan ilk %10'daki 4.321 yolun yalnızca **%36'sı** koşuların
 en az %90'ında yine ilk %10'da kalıyor. Bir yolun sıra yüzdeliğinin %5-%95
-aralığı medyanda 39 puan genişliğinde. Sıralamayı en çok oynatan iki karar
-maruziyet grubunun ağırlığı (birinci derece duyarlılık indeksi 0,25) ve
-grupların geometrik mi aritmetik mi birleştirildiği (0,14); bileşen ölçekleme
-yöntemi ve tek tek bileşen ağırlıkları daha az etkili. Pratik sonuç:
+aralığı medyanda 39 puan genişliğinde. Sıralamayı en çok oynatan kararlar
+maruziyet grubunun ağırlığı (birinci derece duyarlılık indeksi 0,41), kırılganlık
+grubunun ağırlığı (0,24) ve grupların geometrik mi aritmetik mi birleştirildiği
+(0,15); bileşen ölçekleme yöntemi ve tek tek bileşen ağırlıkları daha az etkili. Pratik sonuç:
 **karar mahalle düzeyinde verilmeli; yol düzeyindeki liste, mahalle içinde
 nereye bakılacağını gösteren ikinci bir adım olarak kullanılmalı**, tercihen
 `olasilik_ilk_yuzde10` sütunu yüksek olan yollardan başlanarak.
@@ -910,7 +916,7 @@ ağırlıklı olarak "sıcak VE kalabalık" yerleri öne çıkarır; kırılganl
 bileşenleri ilçe düzeyinde olduğu için mahalle içi ayrımı zayıftır.
 
 **Ne yapılabilir?**
-- Kritik/Aşırı Kritik kategorisindeki 14.882 yol segmenti (skorlu yolların
+- Kritik/Aşırı Kritik kategorisindeki 14.895 yol segmenti (skorlu yolların
   ~%34'ü) ağaçlandırma, gölgelendirme, açık renk yüzey gibi müdahaleler için
   önceliklendirilebilir.
 - Bir yolun HVI'si haritadaki tooltip'ten "neden" sorusuyla birlikte
@@ -969,6 +975,8 @@ python pipeline.py --city izmir --years 2020 2026 --main-year 2026 --open
   (isteğe bağlı, ek bir uydu kaynağı indirir - bkz. Metodoloji)
 - `--uncertainty-runs N`: belirsizlik analizinin koşu sayısı (varsayılan 500,
   İzmir'de ~15 sn); `0` ile atlanır
+- `--from-roads`: uydu adımlarını atla, var olan `roads_timeseries.geojson`'dan
+  devam et (yalnızca HVI formülü değiştiğinde yeterlidir)
 - `--no-export`: Excel/CSV/GeoPackage/görsel veri paketini üretme
 
 Her adım, çıktısı zaten diskte varsa atlanır - script yarıda kesilse bile
@@ -1231,8 +1239,8 @@ turkiye-heat-risk/
   (bkz. `core/ilce_table_adapter.py` ve her şehrin `adapter.py`
   docstring'i).
 - **Nüfus ızgarası bir modeldir**: HRSL sayım nüfusunu bina tespit edilen
-  hücrelere dağıtır; tespit hatası, 2020 sonrası yapılaşma ve konut dışı
-  binalar (sanayi, depo) birim içi dağılımı bozabilir. Toplam resmi
+  hücrelere dağıtır; tespit hatası, 2020 sonrası yapılaşma ve OSM'de sanayi
+  alanı olarak çizilmemiş konut dışı binalar birim içi dağılımı bozabilir. Toplam resmi
   kaynağa kalibre edildiği için hata birim içi paylaşımla sınırlıdır.
 
 ## Katkıda bulunanlar

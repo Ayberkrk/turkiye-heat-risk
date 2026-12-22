@@ -17,7 +17,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_5923ef36fba5ee13ae65feb9a69d1420 {
+                #map_54b300c6c3773407c5d347e2411d41dc {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -174,7 +174,7 @@
             <option value='2026'>2026</option><option value='2020'>2020</option>
         </select>
         <hr style='border-color:#555; margin:8px 0'>
-        <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#3182bd;margin-right:6px;vertical-align:middle;"></span>Düşük (0.0-22.6)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fdae6b;margin-right:6px;vertical-align:middle;"></span>Orta (22.7-40.2)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fd8d3c;margin-right:6px;vertical-align:middle;"></span>Yüksek (40.2-53.5)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#de2d26;margin-right:6px;vertical-align:middle;"></span>Kritik (53.5-69.4)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#800026;margin-right:6px;vertical-align:middle;"></span>Aşırı Kritik (69.6-99.3)<br>
+        <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#3182bd;margin-right:6px;vertical-align:middle;"></span>Düşük (0.0-24.8)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fdae6b;margin-right:6px;vertical-align:middle;"></span>Orta (25.2-44.7)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fd8d3c;margin-right:6px;vertical-align:middle;"></span>Yüksek (44.8-58.7)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#de2d26;margin-right:6px;vertical-align:middle;"></span>Kritik (58.9-71.4)<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#800026;margin-right:6px;vertical-align:middle;"></span>Aşırı Kritik (71.6-97.2)<br>
         <hr style='border-color:#555; margin:8px 0'>
         <small>Açılışta yalnızca Kritik ve Aşırı Kritik yollar gösterilir; diğer
         kategoriler ve gece katmanı sağ üstteki katman düğmesinden açılır.
@@ -206,10 +206,10 @@
     
     <script>
     window.addEventListener('load', function() {
-        var harita = map_5923ef36fba5ee13ae65feb9a69d1420;
+        var harita = map_54b300c6c3773407c5d347e2411d41dc;
         var dosyaYollari = {"2020": {"Düşük": "data/dusuk_2020.geojson", "Orta": "data/orta_2020.geojson", "Yüksek": "data/yuksek_2020.geojson", "Kritik": "data/kritik_2020.geojson", "Aşırı Kritik": "data/asiri-kritik_2020.geojson"}, "2026": {"Düşük": "data/dusuk_2026.geojson", "Orta": "data/orta_2026.geojson", "Yüksek": "data/yuksek_2026.geojson", "Kritik": "data/kritik_2026.geojson", "Aşırı Kritik": "data/asiri-kritik_2026.geojson"}};
-        var geoJsonAdlari = {"D\u00fc\u015f\u00fck": "geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15", "Orta": "geo_json_55e1d204bbb516e891831293696edf60", "Y\u00fcksek": "geo_json_57ab42538108977966e5ccaa7d4a4d9d", "Kritik": "geo_json_6550e84c942e73f13d60e7a496bd2d3f", "A\u015f\u0131r\u0131 Kritik": "geo_json_f18ee16591cd828097009744d130f83f"};
-        var grupAdlari = {"D\u00fc\u015f\u00fck": "feature_group_5b2be529038be5723ee03a198bc706fd", "Orta": "feature_group_0a346684610b3d32755249117f76b987", "Y\u00fcksek": "feature_group_e3f8e339d569db710123145b0d930059", "Kritik": "feature_group_77d90113cd4f01ea7d88304a4756378d", "A\u015f\u0131r\u0131 Kritik": "feature_group_289b8ab726d5d1c89cafc83f0edfe434"};
+        var geoJsonAdlari = {"D\u00fc\u015f\u00fck": "geo_json_7cd4a95bd759b819f46ff3d125e31ff5", "Orta": "geo_json_401e1dc0600d93e3cb306a44c23e4991", "Y\u00fcksek": "geo_json_cdf401584f18bae69be0c5450ce1b3a1", "Kritik": "geo_json_8599f93e89a079a02d9004be431a55c5", "A\u015f\u0131r\u0131 Kritik": "geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d"};
+        var grupAdlari = {"D\u00fc\u015f\u00fck": "feature_group_e01f077da9980377a3c3488e7fb1e10e", "Orta": "feature_group_575d154bfed21036f89267570c037e0c", "Y\u00fcksek": "feature_group_3d46de543aeb96f3754c5332242833f2", "Kritik": "feature_group_98e9a24d21289307496b9f532eb8716f", "A\u015f\u0131r\u0131 Kritik": "feature_group_75b64c1799ac75ba4ac74ee6079a4e31"};
         var mevcutYil = '2026';
         var onbellek = {};  // "{yil}|{kategori}" -> zaten indirilmiş veri
 
@@ -298,16 +298,16 @@
     </script>
     
     
-            <div class="folium-map" id="map_5923ef36fba5ee13ae65feb9a69d1420" ></div>
+            <div class="folium-map" id="map_54b300c6c3773407c5d347e2411d41dc" ></div>
         
 </body>
 <script>
     
     
-            var map_5923ef36fba5ee13ae65feb9a69d1420 = L.map(
-                "map_5923ef36fba5ee13ae65feb9a69d1420",
+            var map_54b300c6c3773407c5d347e2411d41dc = L.map(
+                "map_54b300c6c3773407c5d347e2411d41dc",
                 {
-                    center: [38.67636020219721, 39.22691596420772],
+                    center: [38.67592758951238, 39.22581146652868],
                     crs: L.CRS.EPSG3857,
                     ...{
   "zoom": 12,
@@ -317,13 +317,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_5923ef36fba5ee13ae65feb9a69d1420);
+            L.control.scale().addTo(map_54b300c6c3773407c5d347e2411d41dc);
 
             
 
         
     
-            var tile_layer_da6c0f2bf7286153de8c0d619497fb09 = L.tileLayer(
+            var tile_layer_3bce6d3b20175d16caf627ff1d53411d = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -340,50 +340,50 @@
             );
         
     
-            tile_layer_da6c0f2bf7286153de8c0d619497fb09.addTo(map_5923ef36fba5ee13ae65feb9a69d1420);
+            tile_layer_3bce6d3b20175d16caf627ff1d53411d.addTo(map_54b300c6c3773407c5d347e2411d41dc);
         
     
-            map_5923ef36fba5ee13ae65feb9a69d1420.fitBounds(
-                [[38.66506839913069, 39.20583638766009], [38.68765200526373, 39.24799554075535]],
+            map_54b300c6c3773407c5d347e2411d41dc.fitBounds(
+                [[38.66435221307134, 39.2036394977488], [38.687502965953435, 39.24798343530856]],
                 {}
             );
         
     
-            var feature_group_5b2be529038be5723ee03a198bc706fd = L.featureGroup(
+            var feature_group_e01f077da9980377a3c3488e7fb1e10e = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_styler(feature) {
+        function geo_json_7cd4a95bd759b819f46ff3d125e31ff5_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#3182bd", "opacity": 0.85, "weight": 2.5};
             }
         }
 
-        function geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_onEachFeature(feature, layer) {
+        function geo_json_7cd4a95bd759b819f46ff3d125e31ff5_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15 = L.geoJson(null, {
-                onEachFeature: geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_onEachFeature,
+        var geo_json_7cd4a95bd759b819f46ff3d125e31ff5 = L.geoJson(null, {
+                onEachFeature: geo_json_7cd4a95bd759b819f46ff3d125e31ff5_onEachFeature,
             
-                style: geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_styler,
+                style: geo_json_7cd4a95bd759b819f46ff3d125e31ff5_styler,
             ...{
 }
         });
 
-        function geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_add (data) {
-            geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15
+        function geo_json_7cd4a95bd759b819f46ff3d125e31ff5_add (data) {
+            geo_json_7cd4a95bd759b819f46ff3d125e31ff5
                 .addData(data);
         }
-            geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15_add({"bbox": [39.2015395, 38.6737021, 39.2081865, 38.6750396], "features": [{"bbox": [39.2015395, 38.6737021, 39.2081865, 38.6750396], "geometry": {"coordinates": [[39.2081865, 38.6750396], [39.207985, 38.6749806], [39.2062236, 38.6746087], [39.2018817, 38.6737683], [39.2015395, 38.6737021]], "type": "LineString"}, "id": "0", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok y\u00fcksek\u003cbr\u003eHastaneye uzakl\u0131k: orta\u003cbr\u003eYe\u015fil alana uzakl\u0131k: \u00e7ok yak\u0131n\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: \u00e7ok seyrek\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok seyrek\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 653 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 377 m", "_hvi_str": "%1", "_mahalle_str": "\u00dcniversite Mahallesi", "name": "Gazi Caddesi"}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_7cd4a95bd759b819f46ff3d125e31ff5_add({"bbox": [39.2015395, 38.6737021, 39.2081865, 38.6750396], "features": [{"bbox": [39.2015395, 38.6737021, 39.2081865, 38.6750396], "geometry": {"coordinates": [[39.2081865, 38.6750396], [39.207985, 38.6749806], [39.2062236, 38.6746087], [39.2018817, 38.6737683], [39.2015395, 38.6737021]], "type": "LineString"}, "id": "0", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok y\u00fcksek\u003cbr\u003eHastaneye uzakl\u0131k: orta\u003cbr\u003eYe\u015fil alana uzakl\u0131k: \u00e7ok yak\u0131n\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: \u00e7ok seyrek\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: seyrek\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 653 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 377 m", "_hvi_str": "%1", "_mahalle_str": "\u00dcniversite Mahallesi", "name": "Gazi Caddesi"}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15.bindTooltip(
+    geo_json_7cd4a95bd759b819f46ff3d125e31ff5.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -418,44 +418,44 @@
 });
                      
     
-            geo_json_d2ce85e40bf5928b5f352b3ff0ed9b15.addTo(feature_group_5b2be529038be5723ee03a198bc706fd);
+            geo_json_7cd4a95bd759b819f46ff3d125e31ff5.addTo(feature_group_e01f077da9980377a3c3488e7fb1e10e);
         
     
-            var feature_group_0a346684610b3d32755249117f76b987 = L.featureGroup(
+            var feature_group_575d154bfed21036f89267570c037e0c = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_55e1d204bbb516e891831293696edf60_styler(feature) {
+        function geo_json_401e1dc0600d93e3cb306a44c23e4991_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#fdae6b", "opacity": 0.85, "weight": 2.5};
             }
         }
 
-        function geo_json_55e1d204bbb516e891831293696edf60_onEachFeature(feature, layer) {
+        function geo_json_401e1dc0600d93e3cb306a44c23e4991_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_55e1d204bbb516e891831293696edf60 = L.geoJson(null, {
-                onEachFeature: geo_json_55e1d204bbb516e891831293696edf60_onEachFeature,
+        var geo_json_401e1dc0600d93e3cb306a44c23e4991 = L.geoJson(null, {
+                onEachFeature: geo_json_401e1dc0600d93e3cb306a44c23e4991_onEachFeature,
             
-                style: geo_json_55e1d204bbb516e891831293696edf60_styler,
+                style: geo_json_401e1dc0600d93e3cb306a44c23e4991_styler,
             ...{
 }
         });
 
-        function geo_json_55e1d204bbb516e891831293696edf60_add (data) {
-            geo_json_55e1d204bbb516e891831293696edf60
+        function geo_json_401e1dc0600d93e3cb306a44c23e4991_add (data) {
+            geo_json_401e1dc0600d93e3cb306a44c23e4991
                 .addData(data);
         }
-            geo_json_55e1d204bbb516e891831293696edf60_add({"bbox": [39.2459025, 38.6468195, 39.2573117, 38.6634981], "features": [{"bbox": [39.2459025, 38.6468195, 39.2573117, 38.6634981], "geometry": {"coordinates": [[39.2459025, 38.6634981], [39.2469155, 38.6633115], [39.2481096, 38.6630643], [39.2485602, 38.662911], [39.2488969, 38.6627768], [39.2492002, 38.6626361], [39.2496488, 38.6623924], [39.2500771, 38.6621052], [39.2501258, 38.6620726], [39.2502336, 38.6619835], [39.2504139, 38.6618345], [39.2506451, 38.6615965], [39.2512741, 38.6609331], [39.2517299, 38.6603813], [39.2520766, 38.6599565], [39.2528494, 38.6590919], [39.2528404, 38.6590573], [39.2528444, 38.6590221], [39.2528609, 38.6589892], [39.2528853, 38.6589639], [39.2529172, 38.6589442], [39.2529544, 38.6589315], [39.2532314, 38.6585798], [39.2535434, 38.6580548], [39.2536369, 38.6578623], [39.2537304, 38.6576189], [39.2539255, 38.6570466], [39.2543646, 38.6556797], [39.25601, 38.6506319], [39.2560819, 38.6503787], [39.2561189, 38.6502482], [39.25632, 38.6497498], [39.2566981, 38.6488403], [39.2570399, 38.648042], [39.2572229, 38.6475026], [39.2573117, 38.6470451], [39.2573025, 38.6468195]], "type": "LineString"}, "id": "2", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok y\u00fcksek\u003cbr\u003eHastaneye uzakl\u0131k: yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: \u00e7ok uzak\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: orta\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok seyrek\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 3,333 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 168 m", "_hvi_str": "%38", "_mahalle_str": "K\u0131z\u0131lay Mahallesi", "name": "Cahit Dalokay Bulvar\u0131"}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_401e1dc0600d93e3cb306a44c23e4991_add({"bbox": [39.2042621, 38.6774575, 39.2074448, 38.6779494], "features": [{"bbox": [39.2042621, 38.6774575, 39.2074448, 38.6779494], "geometry": {"coordinates": [[39.2074448, 38.6777437], [39.205835, 38.6774575], [39.2053195, 38.6775998], [39.2042621, 38.6779494]], "type": "LineString"}, "id": "5", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: y\u00fcksek\u003cbr\u003eHastaneye uzakl\u0131k: \u00e7ok yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: orta\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: seyrek\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: seyrek\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 283 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 165 m", "_hvi_str": "%27", "_mahalle_str": "\u00dcniversite Mahallesi", "name": ""}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_55e1d204bbb516e891831293696edf60.bindTooltip(
+    geo_json_401e1dc0600d93e3cb306a44c23e4991.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -490,44 +490,44 @@
 });
                      
     
-            geo_json_55e1d204bbb516e891831293696edf60.addTo(feature_group_0a346684610b3d32755249117f76b987);
+            geo_json_401e1dc0600d93e3cb306a44c23e4991.addTo(feature_group_575d154bfed21036f89267570c037e0c);
         
     
-            var feature_group_e3f8e339d569db710123145b0d930059 = L.featureGroup(
+            var feature_group_3d46de543aeb96f3754c5332242833f2 = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_57ab42538108977966e5ccaa7d4a4d9d_styler(feature) {
+        function geo_json_cdf401584f18bae69be0c5450ce1b3a1_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#fd8d3c", "opacity": 0.85, "weight": 2.5};
             }
         }
 
-        function geo_json_57ab42538108977966e5ccaa7d4a4d9d_onEachFeature(feature, layer) {
+        function geo_json_cdf401584f18bae69be0c5450ce1b3a1_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_57ab42538108977966e5ccaa7d4a4d9d = L.geoJson(null, {
-                onEachFeature: geo_json_57ab42538108977966e5ccaa7d4a4d9d_onEachFeature,
+        var geo_json_cdf401584f18bae69be0c5450ce1b3a1 = L.geoJson(null, {
+                onEachFeature: geo_json_cdf401584f18bae69be0c5450ce1b3a1_onEachFeature,
             
-                style: geo_json_57ab42538108977966e5ccaa7d4a4d9d_styler,
+                style: geo_json_cdf401584f18bae69be0c5450ce1b3a1_styler,
             ...{
 }
         });
 
-        function geo_json_57ab42538108977966e5ccaa7d4a4d9d_add (data) {
-            geo_json_57ab42538108977966e5ccaa7d4a4d9d
+        function geo_json_cdf401584f18bae69be0c5450ce1b3a1_add (data) {
+            geo_json_cdf401584f18bae69be0c5450ce1b3a1
                 .addData(data);
         }
-            geo_json_57ab42538108977966e5ccaa7d4a4d9d_add({"bbox": [39.2071916, 38.6748892, 39.2082016, 38.6796401], "features": [{"bbox": [39.2071916, 38.6748892, 39.2082016, 38.6796401], "geometry": {"coordinates": [[39.2082016, 38.6748892], [39.2081865, 38.6750396], [39.2080785, 38.6758487], [39.2079322, 38.6765808], [39.2077948, 38.6771403], [39.2077779, 38.6772091], [39.2076867, 38.6775178], [39.2076622, 38.6776012], [39.207209, 38.6791421], [39.2071916, 38.6795464], [39.2072056, 38.6796401]], "type": "LineString"}, "id": "6", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: d\u00fc\u015f\u00fck\u003cbr\u003eHastaneye uzakl\u0131k: \u00e7ok yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: orta\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: seyrek\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: orta\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 338 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 57 m", "_hvi_str": "%43", "_mahalle_str": "\u00dcniversite Mahallesi", "name": "Yahya Kemal Caddesi"}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_cdf401584f18bae69be0c5450ce1b3a1_add({"bbox": [39.2459025, 38.6468195, 39.2573117, 38.6634981], "features": [{"bbox": [39.2459025, 38.6468195, 39.2573117, 38.6634981], "geometry": {"coordinates": [[39.2459025, 38.6634981], [39.2469155, 38.6633115], [39.2481096, 38.6630643], [39.2485602, 38.662911], [39.2488969, 38.6627768], [39.2492002, 38.6626361], [39.2496488, 38.6623924], [39.2500771, 38.6621052], [39.2501258, 38.6620726], [39.2502336, 38.6619835], [39.2504139, 38.6618345], [39.2506451, 38.6615965], [39.2512741, 38.6609331], [39.2517299, 38.6603813], [39.2520766, 38.6599565], [39.2528494, 38.6590919], [39.2528404, 38.6590573], [39.2528444, 38.6590221], [39.2528609, 38.6589892], [39.2528853, 38.6589639], [39.2529172, 38.6589442], [39.2529544, 38.6589315], [39.2532314, 38.6585798], [39.2535434, 38.6580548], [39.2536369, 38.6578623], [39.2537304, 38.6576189], [39.2539255, 38.6570466], [39.2543646, 38.6556797], [39.25601, 38.6506319], [39.2560819, 38.6503787], [39.2561189, 38.6502482], [39.25632, 38.6497498], [39.2566981, 38.6488403], [39.2570399, 38.648042], [39.2572229, 38.6475026], [39.2573117, 38.6470451], [39.2573025, 38.6468195]], "type": "LineString"}, "id": "2", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok y\u00fcksek\u003cbr\u003eHastaneye uzakl\u0131k: yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: \u00e7ok uzak\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: orta\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok seyrek\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 3,333 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 168 m", "_hvi_str": "%45", "_mahalle_str": "K\u0131z\u0131lay Mahallesi", "name": "Cahit Dalokay Bulvar\u0131"}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_57ab42538108977966e5ccaa7d4a4d9d.bindTooltip(
+    geo_json_cdf401584f18bae69be0c5450ce1b3a1.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -562,44 +562,44 @@
 });
                      
     
-            geo_json_57ab42538108977966e5ccaa7d4a4d9d.addTo(feature_group_e3f8e339d569db710123145b0d930059);
+            geo_json_cdf401584f18bae69be0c5450ce1b3a1.addTo(feature_group_3d46de543aeb96f3754c5332242833f2);
         
     
-            var feature_group_77d90113cd4f01ea7d88304a4756378d = L.featureGroup(
+            var feature_group_98e9a24d21289307496b9f532eb8716f = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_6550e84c942e73f13d60e7a496bd2d3f_styler(feature) {
+        function geo_json_8599f93e89a079a02d9004be431a55c5_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#de2d26", "opacity": 0.85, "weight": 2.5};
             }
         }
 
-        function geo_json_6550e84c942e73f13d60e7a496bd2d3f_onEachFeature(feature, layer) {
+        function geo_json_8599f93e89a079a02d9004be431a55c5_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_6550e84c942e73f13d60e7a496bd2d3f = L.geoJson(null, {
-                onEachFeature: geo_json_6550e84c942e73f13d60e7a496bd2d3f_onEachFeature,
+        var geo_json_8599f93e89a079a02d9004be431a55c5 = L.geoJson(null, {
+                onEachFeature: geo_json_8599f93e89a079a02d9004be431a55c5_onEachFeature,
             
-                style: geo_json_6550e84c942e73f13d60e7a496bd2d3f_styler,
+                style: geo_json_8599f93e89a079a02d9004be431a55c5_styler,
             ...{
 }
         });
 
-        function geo_json_6550e84c942e73f13d60e7a496bd2d3f_add (data) {
-            geo_json_6550e84c942e73f13d60e7a496bd2d3f
+        function geo_json_8599f93e89a079a02d9004be431a55c5_add (data) {
+            geo_json_8599f93e89a079a02d9004be431a55c5
                 .addData(data);
         }
-            geo_json_6550e84c942e73f13d60e7a496bd2d3f_add({"bbox": [39.2226217, 38.6656352, 39.2228526, 38.6660952], "features": [{"bbox": [39.2226217, 38.6656352, 39.2228526, 38.6660952], "geometry": {"coordinates": [[39.2226217, 38.6656352], [39.2227172, 38.665648], [39.2227659, 38.6656624], [39.2228011, 38.6656807], [39.2228215, 38.6657064], [39.2228289, 38.6657514], [39.2228215, 38.6658257], [39.2228148, 38.6658865], [39.2228168, 38.6659456], [39.2228302, 38.6660079], [39.2228526, 38.6660952]], "type": "LineString"}, "id": "9", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: d\u00fc\u015f\u00fck\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: d\u00fc\u015f\u00fck\u003cbr\u003eHastaneye uzakl\u0131k: orta\u003cbr\u003eYe\u015fil alana uzakl\u0131k: orta\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: yo\u011fun\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok yo\u011fun\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 482 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 356 m", "_hvi_str": "%56", "_mahalle_str": "Sarayatik Mahallesi", "name": ""}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_8599f93e89a079a02d9004be431a55c5_add({"bbox": [39.2223783, 38.6697205, 39.2225419, 38.6748574], "features": [{"bbox": [39.2223783, 38.6697205, 39.2225419, 38.6748574], "geometry": {"coordinates": [[39.2224039, 38.6748574], [39.2224275, 38.6744434], [39.2224538, 38.6740283], [39.2224594, 38.6732689], [39.2224317, 38.6730348], [39.2224298, 38.672989], [39.2224319, 38.6729308], [39.2224326, 38.6725125], [39.2223783, 38.6717884], [39.2223857, 38.6714487], [39.2224172, 38.6712937], [39.2224386, 38.6709372], [39.2224715, 38.6704943], [39.2224981, 38.6702003], [39.2225419, 38.6697205]], "type": "LineString"}, "id": "10", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok y\u00fcksek\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok d\u00fc\u015f\u00fck\u003cbr\u003eHastaneye uzakl\u0131k: yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: yak\u0131n\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: orta\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: yo\u011fun\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 744 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 226 m", "_hvi_str": "%67", "_mahalle_str": "Akp\u0131nar Mahallesi", "name": ""}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_6550e84c942e73f13d60e7a496bd2d3f.bindTooltip(
+    geo_json_8599f93e89a079a02d9004be431a55c5.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -634,44 +634,44 @@
 });
                      
     
-            geo_json_6550e84c942e73f13d60e7a496bd2d3f.addTo(feature_group_77d90113cd4f01ea7d88304a4756378d);
+            geo_json_8599f93e89a079a02d9004be431a55c5.addTo(feature_group_98e9a24d21289307496b9f532eb8716f);
         
     
-            var feature_group_289b8ab726d5d1c89cafc83f0edfe434 = L.featureGroup(
+            var feature_group_75b64c1799ac75ba4ac74ee6079a4e31 = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_f18ee16591cd828097009744d130f83f_styler(feature) {
+        function geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#800026", "opacity": 0.85, "weight": 2.5};
             }
         }
 
-        function geo_json_f18ee16591cd828097009744d130f83f_onEachFeature(feature, layer) {
+        function geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_onEachFeature(feature, layer) {
 
             layer.on({
             });
         };
-        var geo_json_f18ee16591cd828097009744d130f83f = L.geoJson(null, {
-                onEachFeature: geo_json_f18ee16591cd828097009744d130f83f_onEachFeature,
+        var geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d = L.geoJson(null, {
+                onEachFeature: geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_onEachFeature,
             
-                style: geo_json_f18ee16591cd828097009744d130f83f_styler,
+                style: geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_styler,
             ...{
 }
         });
 
-        function geo_json_f18ee16591cd828097009744d130f83f_add (data) {
-            geo_json_f18ee16591cd828097009744d130f83f
+        function geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_add (data) {
+            geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d
                 .addData(data);
         }
-            geo_json_f18ee16591cd828097009744d130f83f_add({"bbox": [39.2420469, 38.6662453, 39.245798, 38.6728041], "features": [{"bbox": [39.2420469, 38.6662453, 39.245798, 38.6728041], "geometry": {"coordinates": [[39.242063, 38.6728041], [39.2420496, 38.6727454], [39.2420469, 38.6726815], [39.2420657, 38.672603], [39.2421179, 38.6725332], [39.2424392, 38.6722826], [39.2427255, 38.6720261], [39.2432734, 38.6714837], [39.2433639, 38.6713738], [39.243445, 38.6712691], [39.2438259, 38.6706874], [39.2440566, 38.670334], [39.2443416, 38.6698786], [39.244534, 38.6695739], [39.2449269, 38.6689215], [39.2449933, 38.6687744], [39.2453668, 38.6678394], [39.2454325, 38.6676598], [39.2454869, 38.6674629], [39.2455195, 38.6672472], [39.2455451, 38.6668967], [39.2455438, 38.6668044], [39.2455742, 38.6667239], [39.2456217, 38.6666404], [39.2456583, 38.6665916], [39.2456948, 38.6664907], [39.245798, 38.6662453]], "type": "LineString"}, "id": "43", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok y\u00fcksek\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: d\u00fc\u015f\u00fck\u003cbr\u003eHastaneye uzakl\u0131k: uzak\u003cbr\u003eYe\u015fil alana uzakl\u0131k: uzak\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: \u00e7ok yo\u011fun\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok yo\u011fun\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 1,964 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 471 m", "_hvi_str": "%77", "_mahalle_str": "Sanayi Mahallesi", "name": ""}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d_add({"bbox": [39.2336166, 38.6738729, 39.2358349, 38.6752822], "features": [{"bbox": [39.2336166, 38.6738729, 39.2358349, 38.6752822], "geometry": {"coordinates": [[39.2336166, 38.6738729], [39.2344679, 38.6743686], [39.2346805, 38.6744969], [39.2347535, 38.674541], [39.2349003, 38.6746296], [39.2356132, 38.6751405], [39.2358349, 38.6752822]], "type": "LineString"}, "id": "22", "properties": {"_aciklama_str": "S\u0131cakl\u0131k: \u00e7ok y\u00fcksek\u003cbr\u003eA\u011fa\u00e7 \u00f6rt\u00fcs\u00fc: \u00e7ok d\u00fc\u015f\u00fck\u003cbr\u003eHastaneye uzakl\u0131k: \u00e7ok yak\u0131n\u003cbr\u003eYe\u015fil alana uzakl\u0131k: uzak\u003cbr\u003eYap\u0131la\u015fma yo\u011funlu\u011fu: yo\u011fun\u003cbr\u003eN\u00fcfus yo\u011funlu\u011fu: \u00e7ok yo\u011fun\u003cbr\u003eYa\u015fl\u0131 n\u00fcfus oran\u0131: orta\u003cbr\u003e\u00c7ocuk n\u00fcfus oran\u0131: orta\u003cbr\u003eSosyoekonomik geli\u015fmi\u015flik: orta\u003cbr\u003eEn yak\u0131n harital\u0131 hastane: 994 m\u003cbr\u003eEn yak\u0131n harital\u0131 klinik: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 doktor: OSM verisi yok\u003cbr\u003eEn yak\u0131n harital\u0131 eczane: 14 m", "_hvi_str": "%73", "_mahalle_str": "Mustafa Pa\u015fa Mahallesi", "name": ""}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_f18ee16591cd828097009744d130f83f.bindTooltip(
+    geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -706,30 +706,30 @@
 });
                      
     
-            geo_json_f18ee16591cd828097009744d130f83f.addTo(feature_group_289b8ab726d5d1c89cafc83f0edfe434);
+            geo_json_d6bd4b62e4c1d42172e2b5fa4c48e50d.addTo(feature_group_75b64c1799ac75ba4ac74ee6079a4e31);
         
     
-            var layer_control_045221429671e1744b11678dd3f8336a_layers = {
+            var layer_control_ae1032e597acd4cd063f8d2b9bc62924_layers = {
                 base_layers : {
-                    "openstreetmap" : tile_layer_da6c0f2bf7286153de8c0d619497fb09,
+                    "openstreetmap" : tile_layer_3bce6d3b20175d16caf627ff1d53411d,
                 },
                 overlays :  {
-                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#3182bd;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eD\u00fc\u015f\u00fck (0.0-22.6)" : feature_group_5b2be529038be5723ee03a198bc706fd,
-                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#fdae6b;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eOrta (22.7-40.2)" : feature_group_0a346684610b3d32755249117f76b987,
-                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#fd8d3c;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eY\u00fcksek (40.2-53.5)" : feature_group_e3f8e339d569db710123145b0d930059,
-                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#de2d26;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eKritik (53.5-69.4)" : feature_group_77d90113cd4f01ea7d88304a4756378d,
-                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#800026;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eA\u015f\u0131r\u0131 Kritik (69.6-99.3)" : feature_group_289b8ab726d5d1c89cafc83f0edfe434,
+                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#3182bd;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eD\u00fc\u015f\u00fck (0.0-24.8)" : feature_group_e01f077da9980377a3c3488e7fb1e10e,
+                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#fdae6b;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eOrta (25.2-44.7)" : feature_group_575d154bfed21036f89267570c037e0c,
+                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#fd8d3c;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eY\u00fcksek (44.8-58.7)" : feature_group_3d46de543aeb96f3754c5332242833f2,
+                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#de2d26;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eKritik (58.9-71.4)" : feature_group_98e9a24d21289307496b9f532eb8716f,
+                    "\u003cspan style=\"display:inline-block;width:10px;height:10px;border-radius:2px;background:#800026;margin-right:6px;vertical-align:middle;\"\u003e\u003c/span\u003eA\u015f\u0131r\u0131 Kritik (71.6-97.2)" : feature_group_75b64c1799ac75ba4ac74ee6079a4e31,
                 },
             };
-            let layer_control_045221429671e1744b11678dd3f8336a = L.control.layers(
-                layer_control_045221429671e1744b11678dd3f8336a_layers.base_layers,
-                layer_control_045221429671e1744b11678dd3f8336a_layers.overlays,
+            let layer_control_ae1032e597acd4cd063f8d2b9bc62924 = L.control.layers(
+                layer_control_ae1032e597acd4cd063f8d2b9bc62924_layers.base_layers,
+                layer_control_ae1032e597acd4cd063f8d2b9bc62924_layers.overlays,
                 {
   "position": "topright",
   "collapsed": true,
   "autoZIndex": true,
 }
-            ).addTo(map_5923ef36fba5ee13ae65feb9a69d1420);
+            ).addTo(map_54b300c6c3773407c5d347e2411d41dc);
 
         
 </script>

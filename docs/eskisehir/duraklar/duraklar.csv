@@ -1,50 +1,50 @@
 durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,lst_ort,ndvi_ort,bekleme_dk,sefer_sayisi,hat_sayisi
-D043,Mamure,Mamure Mahallesi,Tepebaşı,39.779293,30.524874,92.6,1.0,84.9,42.5,0.13,15.0,1,1
-D036,İsmail Gaspıralı,Şeker Mahallesi,Tepebaşı,39.780222,30.53201,78.9,1.0,60.2,40.6,0.246,15.0,1,1
-D072,Çamlıca,Çamlıca Mahallesi,Tepebaşı,39.776062,30.457433,71.5,1.0,73.6,41.0,0.128,10.0,18,1
-D040,Kentpark,Şeker Mahallesi,Tepebaşı,39.774743,30.551299,69.4,0.82,45.4,39.8,0.295,15.0,1,1
-D013,Batıkent,Batıkent Mahallesi,Tepebaşı,39.791809,30.443121,57.2,0.18,45.2,39.3,0.242,10.0,18,1
-D015,Behçet Necatigil,Çamlıca Mahallesi,Tepebaşı,39.780879,30.458881,55.7,0.45,83.9,41.7,0.124,5.0,36,1
-D077,Şeker,Şeker Mahallesi,Tepebaşı,39.776689,30.542007,54.6,0.36,26.1,37.3,0.408,15.0,1,1
-D017,Birlik,Çamlıca Mahallesi,Tepebaşı,39.77495,30.461318,53.5,0.18,76.8,40.9,0.119,5.0,36,1
-D012,Baksan,Uluönder Mahallesi,Tepebaşı,39.782974,30.471793,53.2,0.0,76.1,41.6,0.118,5.0,72,2
-D062,Ulusal Egemenlik,Uluönder Mahallesi,Tepebaşı,39.781364,30.466486,53.2,0.0,76.1,41.6,0.118,5.0,72,2
-D041,Kumlubel,Kumlubel Mahallesi,Tepebaşı,39.795134,30.518181,50.9,0.0,69.1,41.9,0.156,5.0,36,1
-D055,SSK,Uluönder Mahallesi,Tepebaşı,39.787219,30.488187,50.5,0.0,51.7,39.6,0.195,6.7,108,4
-D042,Köprü,Çamlıca Mahallesi,Tepebaşı,39.775711,30.46598,50.2,0.0,67.2,40.8,0.164,5.0,36,1
-D060,Tombakzade,Çamlıca Mahallesi,Tepebaşı,39.780199,30.452167,49.7,0.0,65.6,40.4,0.129,5.0,36,1
-D064,Vega Outlet,Çamlıca Mahallesi,Tepebaşı,39.780095,30.479126,49.6,0.0,65.4,42.1,0.156,5.0,72,2
-D050,Otogar,Şeker Mahallesi,Tepebaşı,39.77537,30.552159,48.2,0.0,45.4,39.8,0.295,6.8,55,3
-D025,Erzurum Kongresi,Uluönder Mahallesi,Tepebaşı,39.787072,30.480298,47.0,0.0,58.0,41.3,0.166,5.0,72,2
-D067,Yenidoğan,Yenidoğan Mahallesi,Odunpazarı,39.760378,30.554505,45.9,0.0,66.0,42.8,0.095,4.1,91,3
-D021,Cumhuriyet,Batıkent Mahallesi,Tepebaşı,39.785492,30.447415,45.5,0.0,54.2,39.7,0.193,5.0,36,1
-D073,Çankaya,Çankaya Mahallesi,Odunpazarı,39.752545,30.534303,45.4,0.0,26.5,38.4,0.277,10.0,18,1
-D034,Halk,Yıldıztepe Mahallesi,Odunpazarı,39.754727,30.509528,45.3,0.0,53.7,42.9,0.141,5.0,36,1
+D043,Mamure,Mamure Mahallesi,Tepebaşı,39.779293,30.524874,92.4,1.0,84.7,42.5,0.13,15.0,1,1
+D036,İsmail Gaspıralı,Şeker Mahallesi,Tepebaşı,39.780222,30.53201,78.2,1.0,59.1,40.6,0.246,15.0,1,1
+D072,Çamlıca,Çamlıca Mahallesi,Tepebaşı,39.776062,30.457433,71.4,1.0,73.2,41.0,0.128,10.0,18,1
+D040,Kentpark,Şeker Mahallesi,Tepebaşı,39.774743,30.551299,65.6,0.73,40.0,39.8,0.295,15.0,1,1
+D013,Batıkent,Batıkent Mahallesi,Tepebaşı,39.791809,30.443121,56.9,0.27,44.6,39.3,0.242,10.0,18,1
+D015,Behçet Necatigil,Çamlıca Mahallesi,Tepebaşı,39.780879,30.458881,55.7,0.45,83.8,41.7,0.124,5.0,36,1
+D017,Birlik,Çamlıca Mahallesi,Tepebaşı,39.77495,30.461318,53.3,0.27,76.4,40.9,0.119,5.0,36,1
+D041,Kumlubel,Kumlubel Mahallesi,Tepebaşı,39.795134,30.518181,50.7,0.0,68.4,41.9,0.156,5.0,36,1
+D055,SSK,Uluönder Mahallesi,Tepebaşı,39.787219,30.488187,50.2,0.0,50.9,39.6,0.195,6.7,108,4
+D077,Şeker,Şeker Mahallesi,Tepebaşı,39.776689,30.542007,50.1,0.27,21.2,37.3,0.408,15.0,1,1
+D042,Köprü,Çamlıca Mahallesi,Tepebaşı,39.775711,30.46598,49.8,0.0,65.9,40.8,0.164,5.0,36,1
+D060,Tombakzade,Çamlıca Mahallesi,Tepebaşı,39.780199,30.452167,49.6,0.0,65.3,40.4,0.129,5.0,36,1
+D064,Vega Outlet,Çamlıca Mahallesi,Tepebaşı,39.780095,30.479126,49.4,0.0,64.7,42.1,0.156,5.0,72,2
+D012,Baksan,Uluönder Mahallesi,Tepebaşı,39.782974,30.471793,48.3,0.0,61.7,41.6,0.118,5.0,72,2
+D062,Ulusal Egemenlik,Uluönder Mahallesi,Tepebaşı,39.781364,30.466486,48.3,0.0,61.7,41.6,0.118,5.0,72,2
+D025,Erzurum Kongresi,Uluönder Mahallesi,Tepebaşı,39.787072,30.480298,46.7,0.0,57.4,41.3,0.166,5.0,72,2
+D034,Halk,Yıldıztepe Mahallesi,Odunpazarı,39.754727,30.509528,45.8,0.0,54.8,42.9,0.141,5.0,36,1
+D073,Çankaya,Çankaya Mahallesi,Odunpazarı,39.752545,30.534303,45.7,0.0,26.9,38.4,0.277,10.0,18,1
+D050,Otogar,Şeker Mahallesi,Tepebaşı,39.77537,30.552159,45.5,0.0,40.0,39.8,0.295,6.8,55,3
+D021,Cumhuriyet,Batıkent Mahallesi,Tepebaşı,39.785492,30.447415,45.3,0.0,53.6,39.7,0.193,5.0,36,1
 D071,Yıldız,Mustafa Kemal Paşa Mahallesi,Tepebaşı,39.775821,30.521416,45.2,0.0,88.2,43.1,0.158,2.8,74,2
-D063,Uluönder,Uluönder Mahallesi,Tepebaşı,39.789554,30.485092,42.3,0.0,66.9,40.8,0.202,3.3,216,4
-D029,Gaffar Okkan,Tunalı Mahallesi,Tepebaşı,39.78818,30.52113,41.7,0.0,82.5,42.4,0.159,2.5,72,1
-D005,Ali Fuat Cebesoy,Uluönder Mahallesi,Tepebaşı,39.783407,30.481458,41.4,0.0,44.0,38.9,0.268,5.0,72,2
-D037,İsmet İnönü,Hoşnudiye Mahallesi,Tepebaşı,39.778626,30.514938,40.8,0.0,78.8,42.2,0.127,2.5,144,2
-D057,Sıhhiye,Fatih Mahallesi,Tepebaşı,39.789881,30.517918,39.2,0.0,72.4,41.5,0.191,2.5,72,1
-D014,Bağlar,Yenibağlar Mahallesi,Tepebaşı,39.784163,30.510358,39.2,0.0,72.3,41.8,0.165,2.5,144,2
-D069,Yunusemre,Yenidoğan Mahallesi,Odunpazarı,39.764198,30.553124,38.4,0.0,44.6,40.1,0.268,4.1,91,3
-D047,Opera,Şeker Mahallesi,Tepebaşı,39.781668,30.525528,38.4,0.0,65.4,40.8,0.231,2.7,73,2
-D068,Yenikent,Dede Mahallesi,Odunpazarı,39.74582,30.522352,38.3,0.0,36.8,40.5,0.213,5.0,36,1
-D046,Odunpazarı Belediyesi,Yenidoğan Mahallesi,Odunpazarı,39.76727,30.543029,37.9,0.0,48.7,40.7,0.189,3.6,198,4
-D018,Borsa,Gökmeydan Mahallesi,Odunpazarı,39.76826,30.556254,36.0,0.0,45.7,39.5,0.184,3.4,109,3
-D030,Gökmeydan,Yenidoğan Mahallesi,Odunpazarı,39.767618,30.535492,35.0,0.0,40.9,40.8,0.252,3.6,198,4
-D070,Yunuskent,Yenidoğan Mahallesi,Odunpazarı,39.76445,30.555674,34.7,0.0,42.1,40.7,0.236,3.4,109,3
-D004,Alanönü,Kurtuluş Mahallesi,Odunpazarı,39.766792,30.530769,34.6,0.0,39.7,40.3,0.178,3.6,198,4
-D065,Vişnelik,Vişnelik Mahallesi,Odunpazarı,39.767548,30.505779,34.4,0.0,32.3,40.6,0.241,4.5,128,4
-D022,Eczacılık Fakültesi,Uluönder Mahallesi,Tepebaşı,39.788985,30.49259,33.8,0.0,52.5,39.7,0.204,2.5,144,2
-D006,Anadolu Üniversitesi,Yenibağlar Mahallesi,Tepebaşı,39.787751,30.507456,33.5,0.0,51.5,39.9,0.219,2.5,144,2
-D061,Ulus Anıtı (Gar),Eskibağlar Mahallesi,Tepebaşı,39.781139,30.510867,32.8,0.0,49.1,39.9,0.344,2.5,144,2
-D019,Büyük Park,Şarhöyük Mahallesi,Tepebaşı,39.787051,30.52882,32.6,0.0,48.6,38.9,0.251,2.5,72,1
-D035,Hava Müzesi,Yenibağlar Mahallesi,Tepebaşı,39.78668,30.500746,32.1,0.0,46.8,38.9,0.142,2.5,144,2
-D016,Belediye,Arifiye Mahallesi,Odunpazarı,39.77117,30.518859,31.8,0.0,32.7,42.4,0.252,3.6,198,4
-D026,ES-ES (Çarşı),İstiklal Mahallesi,Odunpazarı,39.774958,30.517869,30.6,0.0,40.4,41.0,0.155,2.6,218,4
-D010,Atatürk Lisesi,Deliklitaş Mahallesi,Odunpazarı,39.767012,30.524976,28.6,0.0,25.4,40.9,0.264,3.6,198,4
-D031,Göztepe,Akarbaşı Mahallesi,Odunpazarı,39.759188,30.503175,27.8,0.0,19.3,38.5,0.289,4.5,128,4
-D045,Nasrettin Hoca,Çankaya Mahallesi,Odunpazarı,39.751557,30.529068,26.7,0.0,15.3,38.2,0.434,5.0,36,1
-D009,Atatürk Bulvarı,Vişnelik Mahallesi,Odunpazarı,39.764904,30.500883,26.3,0.0,16.6,38.8,0.313,4.5,128,4
-D076,Şehitlik,Vişnelik Mahallesi,Odunpazarı,39.769485,30.513125,25.3,0.0,14.9,38.8,0.321,4.5,128,4
+D063,Uluönder,Uluönder Mahallesi,Tepebaşı,39.789554,30.485092,42.2,0.0,66.7,40.8,0.202,3.3,216,4
+D067,Yenidoğan,Yenidoğan Mahallesi,Odunpazarı,39.760378,30.554505,41.8,0.0,53.8,42.8,0.095,4.1,91,3
+D029,Gaffar Okkan,Tunalı Mahallesi,Tepebaşı,39.78818,30.52113,41.6,0.0,82.3,42.4,0.159,2.5,72,1
+D005,Ali Fuat Cebesoy,Uluönder Mahallesi,Tepebaşı,39.783407,30.481458,41.1,0.0,43.2,38.9,0.268,5.0,72,2
+D037,İsmet İnönü,Hoşnudiye Mahallesi,Tepebaşı,39.778626,30.514938,40.8,0.0,78.9,42.2,0.127,2.5,144,2
+D057,Sıhhiye,Fatih Mahallesi,Tepebaşı,39.789881,30.517918,39.1,0.0,72.1,41.5,0.191,2.5,72,1
+D014,Bağlar,Yenibağlar Mahallesi,Tepebaşı,39.784163,30.510358,39.1,0.0,72.1,41.8,0.165,2.5,144,2
+D069,Yunusemre,Yenidoğan Mahallesi,Odunpazarı,39.764198,30.553124,38.7,0.0,45.4,40.1,0.268,4.1,91,3
+D068,Yenikent,Dede Mahallesi,Odunpazarı,39.74582,30.522352,38.7,0.0,37.6,40.5,0.213,5.0,36,1
+D047,Opera,Şeker Mahallesi,Tepebaşı,39.781668,30.525528,38.2,0.0,64.8,40.8,0.231,2.7,73,2
+D046,Odunpazarı Belediyesi,Yenidoğan Mahallesi,Odunpazarı,39.76727,30.543029,38.1,0.0,49.4,40.7,0.189,3.6,198,4
+D018,Borsa,Gökmeydan Mahallesi,Odunpazarı,39.76826,30.556254,36.3,0.0,46.4,39.5,0.184,3.4,109,3
+D030,Gökmeydan,Yenidoğan Mahallesi,Odunpazarı,39.767618,30.535492,35.1,0.0,41.1,40.8,0.252,3.6,198,4
+D004,Alanönü,Kurtuluş Mahallesi,Odunpazarı,39.766792,30.530769,34.9,0.0,40.5,40.3,0.178,3.6,198,4
+D070,Yunuskent,Yenidoğan Mahallesi,Odunpazarı,39.76445,30.555674,34.8,0.0,42.4,40.7,0.236,3.4,109,3
+D065,Vişnelik,Vişnelik Mahallesi,Odunpazarı,39.767548,30.505779,34.8,0.0,33.0,40.6,0.241,4.5,128,4
+D022,Eczacılık Fakültesi,Uluönder Mahallesi,Tepebaşı,39.788985,30.49259,33.6,0.0,51.9,39.7,0.204,2.5,144,2
+D006,Anadolu Üniversitesi,Yenibağlar Mahallesi,Tepebaşı,39.787751,30.507456,33.3,0.0,50.9,39.9,0.219,2.5,144,2
+D061,Ulus Anıtı (Gar),Eskibağlar Mahallesi,Tepebaşı,39.781139,30.510867,32.6,0.0,48.4,39.9,0.344,2.5,144,2
+D019,Büyük Park,Şarhöyük Mahallesi,Tepebaşı,39.787051,30.52882,32.5,0.0,48.2,38.9,0.251,2.5,72,1
+D016,Belediye,Arifiye Mahallesi,Odunpazarı,39.77117,30.518859,32.1,0.0,33.5,42.4,0.252,3.6,198,4
+D035,Hava Müzesi,Yenibağlar Mahallesi,Tepebaşı,39.78668,30.500746,31.8,0.0,46.0,38.9,0.142,2.5,144,2
+D026,ES-ES (Çarşı),İstiklal Mahallesi,Odunpazarı,39.774958,30.517869,30.7,0.0,40.7,41.0,0.155,2.6,218,4
+D010,Atatürk Lisesi,Deliklitaş Mahallesi,Odunpazarı,39.767012,30.524976,28.8,0.0,26.0,40.9,0.264,3.6,198,4
+D031,Göztepe,Akarbaşı Mahallesi,Odunpazarı,39.759188,30.503175,28.0,0.0,19.6,38.5,0.289,4.5,128,4
+D045,Nasrettin Hoca,Çankaya Mahallesi,Odunpazarı,39.751557,30.529068,26.8,0.0,15.4,38.2,0.434,5.0,36,1
+D009,Atatürk Bulvarı,Vişnelik Mahallesi,Odunpazarı,39.764904,30.500883,26.4,0.0,16.9,38.8,0.313,4.5,128,4
+D076,Şehitlik,Vişnelik Mahallesi,Odunpazarı,39.769485,30.513125,25.4,0.0,15.3,38.8,0.321,4.5,128,4

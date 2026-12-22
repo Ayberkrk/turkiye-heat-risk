@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 2465,
-  "avg_hvi_percentage": 45.9,
+  "avg_hvi_percentage": 45.7,
   "category_counts": {
-    "Yüksek": 1059,
-    "Orta": 534,
-    "Kritik": 396,
-    "Aşırı Kritik": 295,
-    "Düşük": 181
+    "Yüksek": 994,
+    "Kritik": 579,
+    "Orta": 467,
+    "Aşırı Kritik": 280,
+    "Düşük": 145
   },
   "top_risk_mahalle": "Hızırtepe Mahallesi"
 }

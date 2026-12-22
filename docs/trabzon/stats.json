@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 522,
-  "avg_hvi_percentage": 54.1,
+  "avg_hvi_percentage": 53.6,
   "category_counts": {
-    "Kritik": 145,
-    "Aşırı Kritik": 113,
-    "Yüksek": 108,
-    "Orta": 89,
-    "Düşük": 67
+    "Kritik": 148,
+    "Yüksek": 111,
+    "Aşırı Kritik": 104,
+    "Orta": 94,
+    "Düşük": 65
   },
   "top_risk_mahalle": "Kaymaklı Mahallesi"
 }

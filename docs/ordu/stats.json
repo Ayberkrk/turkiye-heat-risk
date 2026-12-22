@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 3575,
-  "avg_hvi_percentage": 50.2,
+  "avg_hvi_percentage": 49.7,
   "category_counts": {
-    "Orta": 887,
-    "Kritik": 766,
-    "Yüksek": 693,
-    "Aşırı Kritik": 651,
-    "Düşük": 578
+    "Orta": 922,
+    "Kritik": 771,
+    "Yüksek": 679,
+    "Aşırı Kritik": 624,
+    "Düşük": 579
   },
   "top_risk_mahalle": "Yeni Mahallesi"
 }

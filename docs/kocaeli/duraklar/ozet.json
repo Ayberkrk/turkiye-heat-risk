@@ -1,46 +1,46 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 3543,
-  "kapsanan_nufus": 40564,
-  "kapsanan_talep_payi": 0.2862,
-  "erisim_alanindaki_nufus": 753301,
+  "kapsanan_nufus": 42699,
+  "kapsanan_talep_payi": 0.2851,
+  "erisim_alanindaki_nufus": 804338,
   "en_iyiye_gore_en_az_oran": 0.876,
   "karsilastirma": {
     "secim": {
-      "fayda": 142479,
-      "nufus": 40564,
-      "talep_payi": 0.2862
+      "fayda": 152082,
+      "nufus": 42699,
+      "talep_payi": 0.2851
     },
     "en_riskli_duraklar": {
-      "fayda": 19770,
-      "nufus": 23428,
+      "fayda": 21204,
+      "nufus": 26506,
       "talep_payi": 0.0302
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 47794,
-      "nufus": 17364,
-      "talep_payi": 0.1
+      "fayda": 50936,
+      "nufus": 18285,
+      "talep_payi": 0.0999
     }
   },
   "getiri": {
     "talep_payi": {
       "10": 0.1151,
-      "25": 0.1963,
-      "50": 0.2862,
+      "25": 0.1962,
+      "50": 0.2851,
       "100": 0.4044,
-      "200": 0.5481,
-      "400": 0.6766
+      "200": 0.5478,
+      "400": 0.6767
     },
-    "butun_adaylar": 0.7795,
+    "butun_adaylar": 0.78,
     "talebin_yarisi_icin": 159
   },
   "ayni_kalan_secim": {
-    "yurume_200_m": 0.34,
+    "yurume_200_m": 0.36,
     "yurume_400_m": 0.36,
     "kus_ucusu_mesafe": 0.22,
-    "bekleme_agirligi_0.25": 0.88,
+    "bekleme_agirligi_0.25": 0.86,
     "bekleme_agirligi_0.75": 0.82,
-    "faaliyet_payi_0.0": 0.04,
+    "faaliyet_payi_0.0": 0.06,
     "faaliyet_payi_0.5": 0.92,
     "faaliyet_payi_1.0": 0.94
   },
@@ -50,7 +50,7 @@
   "tarifedeki_durak": 8683,
   "puanlanan_durak": 4659,
   "ilk_yuzde10_durak": 466,
-  "ilk_yuzde10_kararli_pay": 0.352,
+  "ilk_yuzde10_kararli_pay": 0.369,
   "ayarlar": {
     "start_hour": 11,
     "end_hour": 17,
@@ -75,20 +75,20 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 863916,
+    "nufus": 920974,
     "sik_durak": 3896,
-    "ortanca_yurume_m": 264,
+    "ortanca_yurume_m": 262,
     "uzak_nufus_payi": {
-      "300": 0.4473,
-      "400": 0.3465,
-      "500": 0.2914
+      "300": 0.4448,
+      "400": 0.3438,
+      "500": 0.2891
     },
-    "her_durak_uzak_nufus_payi": 0.2433,
-    "uzak_ve_sicak_nufus_payi": 0.0886,
-    "uzak_ve_sicak_nufus": 76520,
-    "uzaktakilerin_sicaktaki_payi": 0.256,
-    "lst_farki_uzak_yakin": -2.85,
-    "ortanca_lst": 41.1,
+    "her_durak_uzak_nufus_payi": 0.2399,
+    "uzak_ve_sicak_nufus_payi": 0.0845,
+    "uzak_ve_sicak_nufus": 77867,
+    "uzaktakilerin_sicaktaki_payi": 0.246,
+    "lst_farki_uzak_yakin": -2.92,
+    "ortanca_lst": 41.0,
     "rayli_durak": 58
   }
 }

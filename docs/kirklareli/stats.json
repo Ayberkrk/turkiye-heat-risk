@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1876,
-  "avg_hvi_percentage": 50.7,
+  "avg_hvi_percentage": 50.2,
   "category_counts": {
-    "Kritik": 713,
-    "Yüksek": 505,
-    "Aşırı Kritik": 386,
-    "Orta": 214,
-    "Düşük": 58
+    "Kritik": 714,
+    "Yüksek": 501,
+    "Aşırı Kritik": 379,
+    "Orta": 221,
+    "Düşük": 61
   },
-  "top_risk_mahalle": "Karacaibrahim Mahallesi"
+  "top_risk_mahalle": "Eriklice"
 }

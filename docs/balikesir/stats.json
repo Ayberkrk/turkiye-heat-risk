@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 2366,
-  "avg_hvi_percentage": 55.0,
+  "avg_hvi_percentage": 55.3,
   "category_counts": {
-    "Aşırı Kritik": 671,
-    "Orta": 588,
-    "Kritik": 478,
-    "Düşük": 337,
-    "Yüksek": 292
+    "Aşırı Kritik": 670,
+    "Orta": 567,
+    "Kritik": 480,
+    "Düşük": 329,
+    "Yüksek": 320
   },
   "top_risk_mahalle": "Yıldırım Mahallesi"
 }

@@ -375,6 +375,8 @@ def test_population_grid_gives_exposure_spread_inside_one_neighbourhood(monkeypa
                        crs="EPSG:4326", transform=transform, nodata=np.nan) as dst:
         dst.write(grid, 1)
     monkeypatch.setattr("core.population_grid.city_data_raw", lambda city_id: tmp_path / "raw")
+    monkeypatch.setattr("core.population_grid.load_non_residential",
+                        lambda pbf_path, bounds: gpd.GeoDataFrame(geometry=[], crs="EPSG:4326"))
 
     mahalle = _mahalle([{
         "mahalle_adi": "A", "ilce_adi": "Merkez", "nufus_yogunlugu": 5000.0,

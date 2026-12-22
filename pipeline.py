@@ -59,17 +59,27 @@ from core.uncertainty import UncertaintySettings, run_uncertainty, write_uncerta
 def run(city_id: str, years: list[str], main_year: str, open_browser: bool,
         force: bool = False, night_lst: bool = False, refresh_osm: bool = False,
         refresh_population: bool = False, uncertainty_runs: int = UncertaintySettings.runs,
-        export: bool = True) -> Path:
+        export: bool = True, from_roads: bool = False) -> Path:
     config = load_city_config(city_id)
     print(f"Şehir: {config.name} ({city_id}) | bbox={config.bbox} | yıllar={years}")
 
-    for year in years:
-        fetch_landsat_scenes(config, year, main_year, force=force)
-        build_lst_ndvi_mosaic(config, year, main_year, force=force)
-
-    roads = compute_road_risk_timeseries(
-        config, years, main_year, force=force, refresh_osm=refresh_osm,
-    )
+    if from_roads:
+        # Yalnızca HVI formülü değiştiğinde uydu adımları gereksizdir; ham sahneler
+        # silinmişse önbellek denetimi onları yeniden indirmeye kalkardı.
+        roads_path = city_data_proc(city_id) / "roads_timeseries.geojson"
+        if not roads_path.exists():
+            raise SystemExit(f"{roads_path} yok; --from-roads için pipeline en az bir kez tam çalışmış olmalı.")
+        roads = gpd.read_file(roads_path)
+        missing = [year for year in years if f"lst_mean_{year}" not in roads.columns]
+        if missing:
+            raise SystemExit(f"{roads_path.name} şu yılları içermiyor: {', '.join(missing)}")
+    else:
+        for year in years:
+            fetch_landsat_scenes(config, year, main_year, force=force)
+            build_lst_ndvi_mosaic(config, year, main_year, force=force)
+        roads = compute_road_risk_timeseries(
+            config, years, main_year, force=force, refresh_osm=refresh_osm,
+        )
     compute_heat_vulnerability_index(
         config, years, roads, force=force, refresh_population=refresh_population,
     )
@@ -119,14 +129,18 @@ def main() -> None:
                         help="Adapter destekliyorsa önbelleğe alınmış nüfus/demografi tablolarını yenile")
     parser.add_argument("--uncertainty-runs", type=int, default=UncertaintySettings.runs,
                         help="Belirsizlik analizinin Monte Carlo koşu sayısı; 0 ile atlanır")
+    parser.add_argument("--from-roads", action="store_true",
+                        help="Uydu adımlarını atla, var olan roads_timeseries.geojson'dan devam et")
     parser.add_argument("--no-export", action="store_true",
                         help="Excel/CSV/GeoPackage/görsel veri paketini üretme")
     args = parser.parse_args()
+    if args.from_roads and args.refresh_osm:
+        parser.error("--from-roads yol ağını yeniden okumaz, --refresh-osm ile birlikte kullanılamaz")
 
     run(args.city, args.years, args.main_year, args.open, force=args.force,
         night_lst=args.night_lst, refresh_osm=args.refresh_osm,
         refresh_population=args.refresh_population, uncertainty_runs=args.uncertainty_runs,
-        export=not args.no_export)
+        export=not args.no_export, from_roads=args.from_roads)
 
 
 if __name__ == "__main__":

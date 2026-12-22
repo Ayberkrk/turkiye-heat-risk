@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 13260,
-  "avg_hvi_percentage": 39.3,
+  "avg_hvi_percentage": 40.8,
   "category_counts": {
-    "Orta": 3827,
-    "Yüksek": 3749,
-    "Kritik": 2511,
-    "Düşük": 1799,
-    "Aşırı Kritik": 1374
+    "Yüksek": 4103,
+    "Orta": 3760,
+    "Kritik": 2551,
+    "Düşük": 1721,
+    "Aşırı Kritik": 1125
   },
   "top_risk_mahalle": "Hadimi Mahallesi"
 }

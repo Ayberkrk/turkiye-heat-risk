@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 472,
-  "avg_hvi_percentage": 60.5,
+  "avg_hvi_percentage": 60.7,
   "category_counts": {
     "Aşırı Kritik": 162,
-    "Kritik": 135,
+    "Kritik": 134,
     "Yüksek": 100,
     "Orta": 44,
-    "Düşük": 31
+    "Düşük": 32
   },
   "top_risk_mahalle": "Ülkü Mahallesi"
 }

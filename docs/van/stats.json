@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1644,
-  "avg_hvi_percentage": 57.9,
+  "avg_hvi_percentage": 57.8,
   "category_counts": {
-    "Kritik": 597,
-    "Yüksek": 443,
-    "Aşırı Kritik": 334,
+    "Kritik": 593,
+    "Yüksek": 446,
+    "Aşırı Kritik": 332,
     "Orta": 205,
-    "Düşük": 65
+    "Düşük": 68
   },
   "top_risk_mahalle": "Bahçıvan Mahallesi"
 }

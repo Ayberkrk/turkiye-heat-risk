@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 438,
-  "avg_hvi_percentage": 53.6,
+  "avg_hvi_percentage": 53.1,
   "category_counts": {
-    "Kritik": 132,
-    "Aşırı Kritik": 111,
-    "Yüksek": 97,
-    "Orta": 69,
-    "Düşük": 29
+    "Kritik": 133,
+    "Aşırı Kritik": 110,
+    "Yüksek": 95,
+    "Orta": 68,
+    "Düşük": 32
   },
-  "top_risk_mahalle": "Hürriyet Mahallesi"
+  "top_risk_mahalle": "Kültür Mahallesi"
 }

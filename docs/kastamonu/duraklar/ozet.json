@@ -1,34 +1,34 @@
 {
   "golgelik_sayisi": 6,
   "aday_durak": 65,
-  "kapsanan_nufus": 1653,
-  "kapsanan_talep_payi": 0.2457,
-  "erisim_alanindaki_nufus": 29560,
-  "en_iyiye_gore_en_az_oran": 0.928,
+  "kapsanan_nufus": 1717,
+  "kapsanan_talep_payi": 0.2461,
+  "erisim_alanindaki_nufus": 29929,
+  "en_iyiye_gore_en_az_oran": 0.929,
   "karsilastirma": {
     "secim": {
-      "fayda": 3389,
-      "nufus": 1653,
-      "talep_payi": 0.2457
+      "fayda": 3451,
+      "nufus": 1717,
+      "talep_payi": 0.2461
     },
     "en_riskli_duraklar": {
-      "fayda": 386,
-      "nufus": 960,
-      "talep_payi": 0.0205
+      "fayda": 380,
+      "nufus": 1106,
+      "talep_payi": 0.0199
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 2813,
-      "nufus": 1488,
-      "talep_payi": 0.2024
+      "fayda": 2858,
+      "nufus": 1494,
+      "talep_payi": 0.2023
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.3199,
-      "25": 0.4332,
-      "50": 0.4661
+      "10": 0.32,
+      "25": 0.4341,
+      "50": 0.466
     },
-    "butun_adaylar": 0.4679,
+    "butun_adaylar": 0.4678,
     "talebin_yarisi_icin": null
   },
   "ayni_kalan_secim": {
@@ -72,19 +72,19 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 43414,
+    "nufus": 43890,
     "sik_durak": 73,
-    "ortanca_yurume_m": 494,
+    "ortanca_yurume_m": 496,
     "uzak_nufus_payi": {
-      "300": 0.7727,
-      "400": 0.6381,
-      "500": 0.4952
+      "300": 0.7726,
+      "400": 0.6392,
+      "500": 0.4969
     },
-    "her_durak_uzak_nufus_payi": 0.5762,
-    "uzak_ve_sicak_nufus_payi": 0.2722,
-    "uzak_ve_sicak_nufus": 11815,
-    "uzaktakilerin_sicaktaki_payi": 0.427,
-    "lst_farki_uzak_yakin": -0.54,
+    "her_durak_uzak_nufus_payi": 0.5756,
+    "uzak_ve_sicak_nufus_payi": 0.2724,
+    "uzak_ve_sicak_nufus": 11957,
+    "uzaktakilerin_sicaktaki_payi": 0.426,
+    "lst_farki_uzak_yakin": -0.53,
     "ortanca_lst": 39.9,
     "rayli_durak": 0
   }

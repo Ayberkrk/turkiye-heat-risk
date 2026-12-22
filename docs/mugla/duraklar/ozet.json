@@ -1,34 +1,34 @@
 {
   "golgelik_sayisi": 7,
   "aday_durak": 77,
-  "kapsanan_nufus": 2323,
-  "kapsanan_talep_payi": 0.4557,
-  "erisim_alanindaki_nufus": 10653,
+  "kapsanan_nufus": 2347,
+  "kapsanan_talep_payi": 0.4568,
+  "erisim_alanindaki_nufus": 10550,
   "en_iyiye_gore_en_az_oran": 0.973,
   "karsilastirma": {
     "secim": {
-      "fayda": 3456,
-      "nufus": 2323,
-      "talep_payi": 0.4557
+      "fayda": 3430,
+      "nufus": 2347,
+      "talep_payi": 0.4568
     },
     "en_riskli_duraklar": {
-      "fayda": 1051,
-      "nufus": 1059,
-      "talep_payi": 0.1145
+      "fayda": 1037,
+      "nufus": 1039,
+      "talep_payi": 0.1143
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 682,
-      "nufus": 835,
+      "fayda": 669,
+      "nufus": 826,
       "talep_payi": 0.0929
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.5472,
-      "25": 0.7058,
-      "50": 0.7561
+      "10": 0.5489,
+      "25": 0.7071,
+      "50": 0.7568
     },
-    "butun_adaylar": 0.7585,
+    "butun_adaylar": 0.7591,
     "talebin_yarisi_icin": 9
   },
   "ayni_kalan_secim": {
@@ -47,7 +47,7 @@
   "tarifedeki_durak": 3470,
   "puanlanan_durak": 81,
   "ilk_yuzde10_durak": 9,
-  "ilk_yuzde10_kararli_pay": 0.778,
+  "ilk_yuzde10_kararli_pay": 0.556,
   "ayarlar": {
     "start_hour": 11,
     "end_hour": 17,
@@ -72,19 +72,19 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 11976,
+    "nufus": 11865,
     "sik_durak": 129,
     "ortanca_yurume_m": 252,
     "uzak_nufus_payi": {
-      "300": 0.3908,
-      "400": 0.2612,
-      "500": 0.1974
+      "300": 0.389,
+      "400": 0.2602,
+      "500": 0.197
     },
-    "her_durak_uzak_nufus_payi": 0.2331,
-    "uzak_ve_sicak_nufus_payi": 0.1808,
-    "uzak_ve_sicak_nufus": 2165,
-    "uzaktakilerin_sicaktaki_payi": 0.692,
-    "lst_farki_uzak_yakin": 0.69,
+    "her_durak_uzak_nufus_payi": 0.2313,
+    "uzak_ve_sicak_nufus_payi": 0.1924,
+    "uzak_ve_sicak_nufus": 2283,
+    "uzaktakilerin_sicaktaki_payi": 0.739,
+    "lst_farki_uzak_yakin": 0.67,
     "ortanca_lst": 43.2,
     "rayli_durak": 0
   }

@@ -1,48 +1,48 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 1280,
-  "kapsanan_nufus": 25628,
-  "kapsanan_talep_payi": 0.2079,
-  "erisim_alanindaki_nufus": 549679,
+  "kapsanan_nufus": 29475,
+  "kapsanan_talep_payi": 0.2092,
+  "erisim_alanindaki_nufus": 616925,
   "en_iyiye_gore_en_az_oran": 0.881,
   "karsilastirma": {
     "secim": {
-      "fayda": 70667,
-      "nufus": 25628,
-      "talep_payi": 0.2079
+      "fayda": 81910,
+      "nufus": 29475,
+      "talep_payi": 0.2092
     },
     "en_riskli_duraklar": {
-      "fayda": 16474,
-      "nufus": 10497,
-      "talep_payi": 0.0376
+      "fayda": 18117,
+      "nufus": 11094,
+      "talep_payi": 0.0355
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 31210,
-      "nufus": 14726,
-      "talep_payi": 0.0914
+      "fayda": 36213,
+      "nufus": 16772,
+      "talep_payi": 0.0915
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.0677,
+      "10": 0.0689,
       "25": 0.1328,
-      "50": 0.2079,
-      "100": 0.3069,
-      "200": 0.4192,
-      "400": 0.5108
+      "50": 0.2092,
+      "100": 0.3077,
+      "200": 0.4204,
+      "400": 0.5122
     },
-    "butun_adaylar": 0.5594,
-    "talebin_yarisi_icin": 361
+    "butun_adaylar": 0.5605,
+    "talebin_yarisi_icin": 355
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.56,
-    "yurume_400_m": 0.6,
-    "kus_ucusu_mesafe": 0.32,
-    "bekleme_agirligi_0.25": 0.86,
-    "bekleme_agirligi_0.75": 0.92,
-    "faaliyet_payi_0.0": 0.18,
-    "faaliyet_payi_0.5": 0.86,
-    "faaliyet_payi_1.0": 0.92
+    "yurume_400_m": 0.58,
+    "kus_ucusu_mesafe": 0.3,
+    "bekleme_agirligi_0.25": 0.88,
+    "bekleme_agirligi_0.75": 0.94,
+    "faaliyet_payi_0.0": 0.16,
+    "faaliyet_payi_0.5": 0.84,
+    "faaliyet_payi_1.0": 0.96
   },
   "sehir": "Konya",
   "yil": "2026",
@@ -50,7 +50,7 @@
   "tarifedeki_durak": 4494,
   "puanlanan_durak": 2346,
   "ilk_yuzde10_durak": 235,
-  "ilk_yuzde10_kararli_pay": 0.945,
+  "ilk_yuzde10_kararli_pay": 0.94,
   "ayarlar": {
     "start_hour": 11,
     "end_hour": 17,
@@ -75,19 +75,19 @@
   "kaynak": "Tarife: Konya Büyükşehir Belediyesi Açık Veri Portalı (CC BY 4.0).",
   "resmi_tarife": true,
   "erisim": {
-    "nufus": 571140,
+    "nufus": 639174,
     "sik_durak": 1720,
-    "ortanca_yurume_m": 329,
+    "ortanca_yurume_m": 326,
     "uzak_nufus_payi": {
-      "300": 0.5552,
-      "400": 0.3781,
-      "500": 0.258
+      "300": 0.5495,
+      "400": 0.3699,
+      "500": 0.2489
     },
-    "her_durak_uzak_nufus_payi": 0.1838,
-    "uzak_ve_sicak_nufus_payi": 0.2108,
-    "uzak_ve_sicak_nufus": 120382,
-    "uzaktakilerin_sicaktaki_payi": 0.558,
-    "lst_farki_uzak_yakin": 0.44,
+    "her_durak_uzak_nufus_payi": 0.1778,
+    "uzak_ve_sicak_nufus_payi": 0.205,
+    "uzak_ve_sicak_nufus": 131010,
+    "uzaktakilerin_sicaktaki_payi": 0.554,
+    "lst_farki_uzak_yakin": 0.38,
     "ortanca_lst": 41.4,
     "rayli_durak": 62
   }

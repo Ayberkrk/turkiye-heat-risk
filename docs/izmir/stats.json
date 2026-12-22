@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 43210,
-  "avg_hvi_percentage": 43.6,
+  "avg_hvi_percentage": 43.7,
   "category_counts": {
-    "Orta": 11789,
-    "Yüksek": 10830,
-    "Kritik": 9670,
-    "Düşük": 5709,
-    "Aşırı Kritik": 5212
+    "Orta": 11733,
+    "Yüksek": 10820,
+    "Kritik": 9681,
+    "Düşük": 5762,
+    "Aşırı Kritik": 5214
   },
   "top_risk_mahalle": "Sarıyer Mahallesi"
 }

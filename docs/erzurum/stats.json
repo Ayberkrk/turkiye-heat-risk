@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1846,
-  "avg_hvi_percentage": 59.9,
+  "avg_hvi_percentage": 58.2,
   "category_counts": {
-    "Kritik": 495,
-    "Yüksek": 476,
-    "Aşırı Kritik": 461,
-    "Orta": 288,
-    "Düşük": 126
+    "Kritik": 527,
+    "Yüksek": 492,
+    "Aşırı Kritik": 429,
+    "Orta": 305,
+    "Düşük": 93
   },
   "top_risk_mahalle": "Yunusemre Mahallesi"
 }

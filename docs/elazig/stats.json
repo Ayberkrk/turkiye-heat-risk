@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1555,
-  "avg_hvi_percentage": 45.3,
+  "avg_hvi_percentage": 52.0,
   "category_counts": {
-    "Yüksek": 545,
-    "Kritik": 427,
-    "Orta": 356,
-    "Düşük": 160,
-    "Aşırı Kritik": 67
+    "Yüksek": 466,
+    "Kritik": 447,
+    "Orta": 317,
+    "Aşırı Kritik": 175,
+    "Düşük": 150
   },
-  "top_risk_mahalle": "Sanayi Mahallesi"
+  "top_risk_mahalle": "Çarşı Mahallesi"
 }

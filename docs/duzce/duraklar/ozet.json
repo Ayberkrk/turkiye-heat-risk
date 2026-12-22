@@ -1,35 +1,35 @@
 {
   "golgelik_sayisi": 7,
   "aday_durak": 73,
-  "kapsanan_nufus": 5005,
-  "kapsanan_talep_payi": 0.3146,
-  "erisim_alanindaki_nufus": 33886,
-  "en_iyiye_gore_en_az_oran": 0.958,
+  "kapsanan_nufus": 5173,
+  "kapsanan_talep_payi": 0.3145,
+  "erisim_alanindaki_nufus": 35081,
+  "en_iyiye_gore_en_az_oran": 0.957,
   "karsilastirma": {
     "secim": {
-      "fayda": 7399,
-      "nufus": 5005,
-      "talep_payi": 0.3146
+      "fayda": 7655,
+      "nufus": 5173,
+      "talep_payi": 0.3145
     },
     "en_riskli_duraklar": {
-      "fayda": 694,
-      "nufus": 2240,
-      "talep_payi": 0.0229
+      "fayda": 718,
+      "nufus": 2317,
+      "talep_payi": 0.0228
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 1920,
-      "nufus": 2548,
+      "fayda": 1989,
+      "nufus": 2642,
       "talep_payi": 0.0807
     }
   },
   "getiri": {
     "talep_payi": {
       "10": 0.3951,
-      "25": 0.5581,
+      "25": 0.558,
       "50": 0.5922
     },
     "butun_adaylar": 0.5922,
-    "talebin_yarisi_icin": 16
+    "talebin_yarisi_icin": 17
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.57,
@@ -72,17 +72,17 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 34174,
+    "nufus": 35379,
     "sik_durak": 352,
     "ortanca_yurume_m": 297,
     "uzak_nufus_payi": {
-      "300": 0.4892,
-      "400": 0.332,
-      "500": 0.1839
+      "300": 0.4893,
+      "400": 0.3321,
+      "500": 0.1841
     },
-    "her_durak_uzak_nufus_payi": 0.0973,
+    "her_durak_uzak_nufus_payi": 0.0974,
     "uzak_ve_sicak_nufus_payi": 0.1203,
-    "uzak_ve_sicak_nufus": 4110,
+    "uzak_ve_sicak_nufus": 4255,
     "uzaktakilerin_sicaktaki_payi": 0.362,
     "lst_farki_uzak_yakin": -0.98,
     "ortanca_lst": 42.2,

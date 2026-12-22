@@ -1,7 +1,7 @@
 {
   "city_id": "denizli",
   "city_name": "Denizli",
-  "generated_at": "2026-11-06T20:37:09+00:00",
+  "generated_at": "2026-12-22T12:56:12+00:00",
   "years": [
     "2020",
     "2026"
@@ -66,7 +66,7 @@
     ]
   },
   "versions": {
-    "hvi_formula_version": 7,
+    "hvi_formula_version": 8,
     "risk_timeseries_version": 2,
     "mosaic_version": 3,
     "scene_fetch_version": 3

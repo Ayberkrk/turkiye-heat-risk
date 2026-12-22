@@ -19,7 +19,11 @@ değişiklikleri sürüm sürüm listeler.
   (`core/stop_access.py`, `erisim.csv`); 14 şehrin karşılaştırma sayfası
   (`build_stop_comparison.py`, `docs/durak-karsilastirma/`).
 - `ozet.json` gölgelik sayısı arttıkça kapsanan talebi veriyor (`getiri`).
-- Durak analizinde OSM'deki sanayi, liman ve askeri alanlara konut nüfusu yazılmıyor.
+- **HVI formül sürümü 8**: OSM'deki sanayi, liman ve askeri alanlara konut nüfusu
+  yazılmıyor; birimin resmi nüfusu konut hücrelerine dağılıyor. Fabrika bölgeleri
+  olduğundan riskli çıkıyordu. 70 şehrin tamamı yeniden üretildi, skorlar 2.1.2 ile
+  karşılaştırılamaz.
+- `pipeline.py --from-roads`: uydu adımlarını atlayıp yalnızca HVI ve sonrasını üretir.
 - Durak haritalarına ana sayfadan, şehir kartlarından ve şehir haritalarından
   bağlantı var.
 

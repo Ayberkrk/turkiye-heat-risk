@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 9007,
-  "avg_hvi_percentage": 46.5,
+  "avg_hvi_percentage": 47.1,
   "category_counts": {
-    "Orta": 2490,
-    "Yüksek": 2409,
-    "Kritik": 1665,
-    "Aşırı Kritik": 1534,
-    "Düşük": 909
+    "Yüksek": 2489,
+    "Orta": 2398,
+    "Kritik": 1696,
+    "Aşırı Kritik": 1547,
+    "Düşük": 877
   },
   "top_risk_mahalle": "19 Mayıs Mahallesi"
 }

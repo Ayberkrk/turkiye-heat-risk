@@ -1,7 +1,7 @@
 sehir,sehir_kimligi,mahalle_sayisi,ilce_sayisi,yol_sayisi,toplam_yol_km,lst_ort_2026,ndvi_ort_2026,lst_degisim,karo_basina_en_az_sahne,en_riskli_mahalle,demografi_ilce_ici_sabit
-Adana,adana,163,4,20288,4061.9,42.021,0.227,-2.005,3,Onur Mahallesi (Seyhan),False
-Adıyaman,adiyaman,16,1,568,194.4,49.502,0.184,-2.772,2,Yunus Emre Mahallesi (Adıyaman Merkez),True
-Afyonkarahisar,afyonkarahisar,17,1,934,212.8,39.593,0.21,-0.631,3,Güvenevler Mahallesi (Afyonkarahisar Merkez),True
+Adana,adana,163,4,20288,4061.9,42.021,0.227,-2.005,3,Esentepe Mahallesi (Sarıçam),False
+Adıyaman,adiyaman,16,1,568,194.4,49.502,0.184,-2.772,2,Fatih Mahallesi (Adıyaman Merkez),True
+Afyonkarahisar,afyonkarahisar,17,1,934,212.8,39.593,0.21,-0.631,3,Cumhuriyet Mahallesi (Afyonkarahisar Merkez),True
 Ağrı,agri,18,1,932,275.0,44.842,0.28,5.238,2,Alpaslan Mahallesi (Ağrı Merkez),True
 Aksaray,aksaray,18,1,912,188.8,42.338,0.21,-0.12,2,Hasas Mahallesi (Aksaray Merkez),True
 Amasya,amasya,32,1,1236,307.8,39.442,0.277,-2.677,2,Üçler Mahallesi (Amasya Merkez),True
@@ -9,7 +9,7 @@ Ankara,ankara,177,3,9007,2018.5,42.506,0.214,1.629,3,19 Mayıs Mahallesi (Keçi�
 Antalya,antalya,146,4,14355,3755.6,47.598,0.233,2.81,3,Erenköy Mahallesi (Kepez),False
 Aydın,aydin,14,1,1057,209.0,44.896,0.197,0.015,3,Cuma Mahallesi (Efeler),True
 Balıkesir,balikesir,32,2,2366,412.0,41.926,0.206,1.41,2,1. Oruçgazi Mahallesi (Karesi),False
-Batman,batman,54,1,3841,1013.6,47.461,0.22,1.834,3,Çarşı Mahallesi (Batman Merkez),True
+Batman,batman,54,1,3841,1013.6,47.461,0.22,1.834,3,Yeni Mahallesi (Batman Merkez),True
 Bayburt,bayburt,15,1,703,200.5,37.644,0.248,,1,Tuzcuzade Mahallesi (Bayburt Merkez),True
 Bilecik,bilecik,14,1,717,201.7,40.732,0.259,0.905,3,İsmetpaşa Mahallesi (Bilecik Merkez),True
 Bingöl,bingol,13,1,755,214.2,47.019,0.272,0.621,3,Yeşilyurt Mahallesi (Bingöl Merkez),True
@@ -17,13 +17,13 @@ Bitlis,bitlis,12,1,214,106.8,39.985,0.345,0.527,3,Hersan Mahallesi (Bitlis Merke
 Bolu,bolu,56,1,4267,989.2,39.462,0.333,,1,Karamanlı Mahallesi (Bolu Merkez),True
 Burdur,burdur,35,1,1608,398.7,38.826,0.243,2.225,3,Emek Mahallesi (Burdur Merkez),True
 Bursa,bursa,196,3,19744,3383.0,43.371,0.206,2.122,3,Duaçınarı Mahallesi (Yıldırım),False
-Çanakkale,canakkale,11,1,2026,408.8,41.079,0.214,0.797,2,İsmetpaşa Mahallesi (Çanakkale Merkez),True
+Çanakkale,canakkale,11,1,2026,408.8,41.079,0.214,0.797,2,Namık Kemal Mahallesi (Çanakkale Merkez),True
 Çorum,corum,13,1,3319,784.8,39.459,0.226,-1.613,3,Yeniyol Mahallesi (Çorum Merkez),True
-Denizli,denizli,42,1,5779,1163.1,43.374,0.226,-0.153,3,Zafer Mahallesi (Merkezefendi),True
+Denizli,denizli,42,1,5779,1163.1,43.374,0.226,-0.153,3,Saraylar Mahallesi (Merkezefendi),True
 Diyarbakır,diyarbakir,49,4,4339,1080.0,48.74,0.205,1.387,3,Mevlana Halit Mahallesi (Bağlar),False
 Düzce,duzce,11,1,658,126.3,42.529,0.273,3.618,3,Şerefiye Mahallesi (Düzce Merkez),True
 Edirne,edirne,28,1,2338,397.7,43.124,0.266,0.0,2,Yıldırım Hacı Sarraf Mahallesi (Edirne Merkez),True
-Elazığ,elazig,20,1,1555,349.8,44.79,0.221,-0.739,3,Sanayi Mahallesi (Elâzığ Merkez),True
+Elazığ,elazig,20,1,1555,349.8,44.79,0.221,-0.739,3,Çarşı Mahallesi (Elâzığ Merkez),True
 Erzincan,erzincan,31,1,1352,423.3,41.49,0.246,,1,Karaağaç Mahallesi (Erzincan Merkez),True
 Erzurum,erzurum,13,2,1846,444.3,39.678,0.248,2.081,3,Yunusemre Mahallesi (Palandöken),False
 Eskişehir,eskisehir,78,2,7302,1837.9,40.738,0.247,0.354,3,Güllük Mahallesi (Tepebaşı),False
@@ -40,15 +40,15 @@ Karabük,karabuk,19,1,903,247.8,41.781,0.269,-2.602,3,Bayır Mahallesi (Karabük
 Karaman,karaman,40,1,1378,311.9,41.937,0.184,0.527,3,Yenimahalle Mahallesi (Karaman Merkez),True
 Kars,kars,21,1,797,263.0,37.139,0.348,1.117,2,Merkez Mahallesi (Kars Merkez),True
 Kastamonu,kastamonu,19,1,1426,317.2,40.033,0.254,0.84,3,Hepkebirler Mahallesi (Kastamonu Merkez),True
-Kayseri,kayseri,129,3,14212,3324.4,44.149,0.235,1.496,3,Sanayi Mahallesi (Kocasinan),False
+Kayseri,kayseri,129,3,14212,3324.4,44.149,0.235,1.496,3,Uğurevler Mahallesi (Kocasinan),False
 Kilis,kilis,76,1,1668,540.3,48.184,0.169,2.844,3,Fatih Sultan Mehmet Mahallesi (Kilis Merkez),True
 Kırıkkale,kirikkale,23,1,3313,681.7,43.863,0.238,,1,Ovacık Mahallesi (Kırıkkale Merkez),True
-Kırklareli,kirklareli,19,1,1876,430.0,42.24,0.269,1.868,2,Karacaibrahim Mahallesi (Kırklareli Merkez),True
+Kırklareli,kirklareli,19,1,1876,430.0,42.24,0.269,1.868,2,Eriklice (Kırklareli Merkez),True
 Kocaeli,kocaeli,234,6,16185,4505.8,40.276,0.357,1.215,3,Çenedağ Mahallesi (Derince),False
 Konya,konya,92,3,13260,3187.4,41.853,0.2,-0.331,3,Hadimi Mahallesi (Meram),False
-Kütahya,kutahya,23,1,1362,293.2,39.485,0.213,0.062,3,Fuatpaşa Mahallesi (Kütahya Merkez),True
+Kütahya,kutahya,23,1,1362,293.2,39.485,0.213,0.062,3,Meydan Mahallesi (Kütahya Merkez),True
 Malatya,malatya,35,1,2372,595.9,44.995,0.203,-0.081,3,Çavuşoğlu Mahallesi (Yeşilyurt),True
-Manisa,manisa,29,1,2470,516.5,42.411,0.228,-0.431,3,Muradiye Mahallesi (Yunusemre),True
+Manisa,manisa,29,1,2470,516.5,42.411,0.228,-0.431,3,Cumhuriyet Mahallesi (Yunusemre),True
 Mersin,mersin,82,4,9538,1945.0,40.028,0.205,-1.338,3,Kiremithane Mahallesi (Akdeniz),False
 Muğla,mugla,9,1,408,112.1,43.272,0.249,1.479,3,Karamehmet Mahallesi (Menteşe),True
 Muş,mus,11,1,438,109.4,43.248,0.243,1.465,3,Kültür Mahallesi (Muş Merkez),True

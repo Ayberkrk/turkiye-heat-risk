@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 934,
-  "avg_hvi_percentage": 49.3,
+  "avg_hvi_percentage": 52.2,
   "category_counts": {
-    "Yüksek": 306,
-    "Orta": 245,
-    "Kritik": 210,
-    "Düşük": 110,
-    "Aşırı Kritik": 63
+    "Yüksek": 290,
+    "Orta": 224,
+    "Kritik": 219,
+    "Düşük": 101,
+    "Aşırı Kritik": 100
   },
   "top_risk_mahalle": "Marulcu Mahallesi"
 }

@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 4339,
-  "avg_hvi_percentage": 52.3,
+  "avg_hvi_percentage": 51.7,
   "category_counts": {
-    "Orta": 1196,
-    "Kritik": 996,
+    "Orta": 1209,
+    "Kritik": 1001,
     "Aşırı Kritik": 913,
-    "Yüksek": 816,
-    "Düşük": 418
+    "Yüksek": 808,
+    "Düşük": 408
   },
   "top_risk_mahalle": "Mevlana Halit Mahallesi"
 }

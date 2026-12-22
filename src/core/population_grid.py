@@ -28,6 +28,11 @@ ilçeden ilçeye farklı oranda (Eskişehir'de 2-8 kat) eksik gösterirdi.
 Verilmezse (İzmir: mahalle düzeyi nüfus) birim mahallenin kendisidir ve
 resmi nüfus yoğunluk × mahalle alanıyla geri kazanılır.
 
+HRSL binanın konut olup olmadığını bilmez; fabrikalara da nüfus yazar
+(Gaziantep'te %12, Konya'da %9). OSM'de sanayi, liman ya da askeri alan olan
+hücreler bu yüzden kalibrasyondan ÖNCE boşaltılır: birimin resmi nüfusu
+değişmez, konut alanlarına dağılır.
+
 HRSL'nin yaş katmanları (60+, 0-5) kullanılmaz: İzmir bbox'ında 282 bin
 dolu hücrede 60+/toplam oranı yalnızca 19 farklı değer alıyor, yani yaş
 payı idari birim içinde sabit dağıtılmış. Bu katman ilçe düzeyindeki
@@ -47,6 +52,7 @@ import rasterstats
 from rasterio.features import rasterize
 from rasterio.windows import Window, from_bounds
 
+from core.activity import load_non_residential
 from core.cache import atomic_output_path, is_cache_valid, write_cache_meta
 from core.city_config import CityConfig
 from core.paths import city_data_raw
@@ -55,14 +61,16 @@ POPULATION_GRID_ATTRIBUTION = (
     "Nüfus ızgarası: Meta & CIESIN, High Resolution Settlement Layer (CC BY 4.0)."
 )
 
-# Pencere okuma ya da kalibrasyon mantığı değişince artırılır (bkz. core/cache.py);
-# HVI önbelleği de bu sürümü parmak izinde taşır. 2: TÜİK şablonlu şehirlerde
+# Pencere okuma mantığı değişince artırılır (bkz. core/cache.py); HVI önbelleği de
+# bu sürümü parmak izinde taşır. Kalibrasyon değişikliği indirilen pencereyi
+# etkilemez, onun için HVI_FORMULA_VERSION artırılır. 2: TÜİK şablonlu şehirlerde
 # kalibrasyon birimi ilçenin tamamı.
 POPULATION_GRID_VERSION = 2
 
 # Birim sınırındaki yolların tamponu pencerenin dışına taşmasın diye bbox'a
 # eklenen pay (derece, ~2 km).
 WINDOW_MARGIN_DEG = 0.02
+MIN_RESIDENTIAL_SHARE = 0.10
 
 _GDAL_HTTP_ENV = {
     # VRT 237 karoya işaret ediyor; GDAL'ın her açılışta dizin listesi
@@ -150,13 +158,18 @@ def calibration_units(mahalle_gdf: gpd.GeoDataFrame, crs: str) -> gpd.GeoDataFra
     )
 
 
-def calibrate_grid(grid: np.ndarray, transform, grid_crs, units: gpd.GeoDataFrame) -> tuple[np.ndarray, pd.DataFrame]:
+def calibrate_grid(grid: np.ndarray, transform, grid_crs, units: gpd.GeoDataFrame,
+                   non_residential: gpd.GeoDataFrame | None = None) -> tuple[np.ndarray, pd.DataFrame]:
     """Izgara hücrelerini birim toplamları resmi nüfusa eşit olacak şekilde ölçekler.
 
     Bir birime düşmeyen hücreler NaN olur: oradaki yolların demografisi zaten
     yoktur ve skor almazlar (bkz. hvi.py eksiklik denetimi). İçinde hiç dolu
     hücre olmayan bir birimin nüfusu dağıtılamaz; hücreleri 0 kalır ve
     raporda `izgara_toplami == 0` olarak görünür.
+
+    `non_residential` içindeki hücreler boş sayılır. Izgara nüfusunun
+    `MIN_RESIDENTIAL_SHARE`'den azı kalan birimde bu uygulanmaz: resmi nüfus
+    birkaç hücreye yığılırdı, yani çizim o birimdeki konutları da kapsıyordur.
     """
     units = units.to_crs(grid_crs).reset_index(drop=True)
     unit_ids = rasterize(
@@ -164,7 +177,15 @@ def calibrate_grid(grid: np.ndarray, transform, grid_crs, units: gpd.GeoDataFram
         out_shape=grid.shape, transform=transform, fill=0, dtype="int32",
     )
     filled = np.where(np.isfinite(grid), grid, 0.0)
-    grid_sums = np.bincount(unit_ids.ravel(), weights=filled.ravel(), minlength=len(units) + 1)
+    raw_sums = np.bincount(unit_ids.ravel(), weights=filled.ravel(), minlength=len(units) + 1)
+    grid_sums = raw_sums
+    if non_residential is not None and len(non_residential):
+        closed = rasterize(((geom, 1) for geom in non_residential.to_crs(grid_crs).geometry if not geom.is_empty),
+                           out_shape=grid.shape, transform=transform, fill=0, dtype="uint8").astype(bool)
+        lived_in = np.bincount(unit_ids.ravel(), weights=np.where(closed, 0.0, filled).ravel(), minlength=len(units) + 1)
+        applies = lived_in >= MIN_RESIDENTIAL_SHARE * raw_sums
+        filled = np.where(closed & applies[unit_ids], 0.0, filled)
+        grid_sums = np.where(applies, lived_in, raw_sums)
     targets = np.concatenate([[np.nan], units["resmi_nufus"].to_numpy(dtype=float)])
     with np.errstate(invalid="ignore", divide="ignore"):
         factors = np.where(grid_sums > 0, targets / grid_sums, 0.0)
@@ -173,6 +194,7 @@ def calibrate_grid(grid: np.ndarray, transform, grid_crs, units: gpd.GeoDataFram
 
     report = units.drop(columns="geometry").assign(
         izgara_toplami=grid_sums[1:], kalibrasyon_carpani=factors[1:],
+        konut_disi_izgara=raw_sums[1:] - grid_sums[1:],
     )
     return calibrated, report
 
@@ -205,7 +227,8 @@ def road_population_density(roads_utm: gpd.GeoDataFrame, calibrated: np.ndarray,
 
 def compute_road_population_density(config: CityConfig, roads_utm: gpd.GeoDataFrame,
                                     mahalle_gdf: gpd.GeoDataFrame, buffer_m: float,
-                                    force: bool = False) -> tuple[pd.Series, pd.DataFrame]:
+                                    force: bool = False,
+                                    pbf_path: Path | None = None) -> tuple[pd.Series, pd.DataFrame]:
     """Uçtan uca: pencereyi oku, resmi nüfusa kalibre et, yollara örnekle."""
     units = calibration_units(mahalle_gdf, config.crs)
     bounds = units.to_crs("EPSG:4326").total_bounds
@@ -213,8 +236,11 @@ def compute_road_population_density(config: CityConfig, roads_utm: gpd.GeoDataFr
     with rasterio.open(grid_path) as src:
         grid = src.read(1)
         transform, grid_crs = src.transform, src.crs
-    calibrated, report = calibrate_grid(grid, transform, grid_crs, units)
-    del grid
+    non_residential = load_non_residential(pbf_path, tuple(bounds)) if pbf_path is not None else None
+    calibrated, report = calibrate_grid(grid, transform, grid_crs, units, non_residential)
+    del grid, non_residential
+    share = report["konut_disi_izgara"].sum() / (report["izgara_toplami"] + report["konut_disi_izgara"]).sum()
+    print(f"  Izgara nüfusunun %{share * 100:.1f}'i sanayi, liman ve askeri alanlardan konutlara taşındı")
 
     empty_units = int((report["izgara_toplami"] <= 0).sum())
     factors = report.loc[report["izgara_toplami"] > 0, "kalibrasyon_carpani"]

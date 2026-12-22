@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 4267,
-  "avg_hvi_percentage": 54.9,
+  "avg_hvi_percentage": 54.8,
   "category_counts": {
-    "Kritik": 1266,
-    "Yüksek": 1237,
-    "Orta": 871,
-    "Aşırı Kritik": 552,
-    "Düşük": 341
+    "Yüksek": 1260,
+    "Kritik": 1243,
+    "Orta": 885,
+    "Aşırı Kritik": 539,
+    "Düşük": 340
   },
   "top_risk_mahalle": "Büyükcami Mahallesi"
 }

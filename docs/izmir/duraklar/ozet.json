@@ -1,48 +1,48 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 4157,
-  "kapsanan_nufus": 144196,
-  "kapsanan_talep_payi": 0.1384,
-  "erisim_alanindaki_nufus": 2968453,
+  "kapsanan_nufus": 148487,
+  "kapsanan_talep_payi": 0.1381,
+  "erisim_alanindaki_nufus": 3029143,
   "en_iyiye_gore_en_az_oran": 0.78,
   "karsilastirma": {
     "secim": {
-      "fayda": 261301,
-      "nufus": 144196,
-      "talep_payi": 0.1384
+      "fayda": 266366,
+      "nufus": 148487,
+      "talep_payi": 0.1381
     },
     "en_riskli_duraklar": {
-      "fayda": 26631,
-      "nufus": 59034,
-      "talep_payi": 0.0102
+      "fayda": 26909,
+      "nufus": 59044,
+      "talep_payi": 0.0101
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 64404,
-      "nufus": 50702,
+      "fayda": 66021,
+      "nufus": 52008,
       "talep_payi": 0.0363
     }
   },
   "getiri": {
     "talep_payi": {
       "10": 0.0437,
-      "25": 0.0872,
-      "50": 0.1384,
-      "100": 0.22,
-      "200": 0.3375,
-      "400": 0.4822
+      "25": 0.0871,
+      "50": 0.1381,
+      "100": 0.2194,
+      "200": 0.3374,
+      "400": 0.4817
     },
-    "butun_adaylar": 0.669,
-    "talebin_yarisi_icin": 437
+    "butun_adaylar": 0.6687,
+    "talebin_yarisi_icin": 439
   },
   "ayni_kalan_secim": {
-    "yurume_200_m": 0.32,
-    "yurume_400_m": 0.34,
-    "kus_ucusu_mesafe": 0.26,
-    "bekleme_agirligi_0.25": 0.82,
-    "bekleme_agirligi_0.75": 0.86,
+    "yurume_200_m": 0.3,
+    "yurume_400_m": 0.32,
+    "kus_ucusu_mesafe": 0.24,
+    "bekleme_agirligi_0.25": 0.8,
+    "bekleme_agirligi_0.75": 0.88,
     "faaliyet_payi_0.0": 0.12,
     "faaliyet_payi_0.5": 0.76,
-    "faaliyet_payi_1.0": 0.84
+    "faaliyet_payi_1.0": 0.82
   },
   "sehir": "İzmir",
   "yil": "2026",
@@ -75,18 +75,18 @@
   "kaynak": "Tarife: ESHOT GTFS, İzmir Büyükşehir Belediyesi Açık Veri Portalı.",
   "resmi_tarife": true,
   "erisim": {
-    "nufus": 3119299,
+    "nufus": 3182399,
     "sik_durak": 4759,
-    "ortanca_yurume_m": 237,
+    "ortanca_yurume_m": 238,
     "uzak_nufus_payi": {
-      "300": 0.3593,
-      "400": 0.2095,
-      "500": 0.1304
+      "300": 0.3606,
+      "400": 0.2105,
+      "500": 0.1311
     },
-    "her_durak_uzak_nufus_payi": 0.1443,
-    "uzak_ve_sicak_nufus_payi": 0.1024,
-    "uzak_ve_sicak_nufus": 319413,
-    "uzaktakilerin_sicaktaki_payi": 0.489,
+    "her_durak_uzak_nufus_payi": 0.145,
+    "uzak_ve_sicak_nufus_payi": 0.1031,
+    "uzak_ve_sicak_nufus": 328227,
+    "uzaktakilerin_sicaktaki_payi": 0.49,
     "lst_farki_uzak_yakin": -0.22,
     "ortanca_lst": 43.3,
     "rayli_durak": 182

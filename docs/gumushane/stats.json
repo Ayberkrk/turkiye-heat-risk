@@ -7,12 +7,12 @@
   ],
   "default_year": "2026",
   "road_count": 280,
-  "avg_hvi_percentage": 40.5,
+  "avg_hvi_percentage": 40.4,
   "category_counts": {
-    "Orta": 92,
-    "Yüksek": 75,
-    "Kritik": 56,
-    "Düşük": 55,
+    "Orta": 91,
+    "Yüksek": 76,
+    "Düşük": 56,
+    "Kritik": 55,
     "Aşırı Kritik": 2
   },
   "top_risk_mahalle": "İnönü Mahallesi"

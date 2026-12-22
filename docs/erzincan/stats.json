@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 1352,
-  "avg_hvi_percentage": 39.4,
+  "avg_hvi_percentage": 39.2,
   "category_counts": {
-    "Orta": 528,
-    "Yüksek": 427,
-    "Düşük": 227,
-    "Kritik": 152,
-    "Aşırı Kritik": 18
+    "Orta": 535,
+    "Yüksek": 430,
+    "Düşük": 222,
+    "Kritik": 148,
+    "Aşırı Kritik": 17
   },
   "top_risk_mahalle": "Karaağaç Mahallesi"
 }

@@ -101,6 +101,26 @@ def test_cells_outside_every_unit_are_nan_and_empty_unit_is_reported():
     assert np.nansum(calibrated[:, 100:166]) == 0
 
 
+def test_factories_get_no_residents_and_the_official_total_is_kept():
+    transform, shape = _grid()
+    grid = np.ones(shape)
+    units = gpd.GeoDataFrame(
+        {"birim": ["karma", "tamami_sanayi"], "resmi_nufus": [9000.0, 60.0]},
+        geometry=[box(27.0, 38.0, 27.03, 38.03), box(27.03, 38.0, 27.06, 38.03)], crs="EPSG:4326",
+    )
+    # Birinci birimin doğu yarısı ve ikinci birimin tamamı sanayi.
+    factory = gpd.GeoDataFrame(geometry=[box(27.015, 37.9, 27.07, 38.1)], crs="EPSG:4326").to_crs(CRS)
+    calibrated, report = pg.calibrate_grid(grid, transform, "EPSG:4326", units, factory)
+    report = report.set_index("birim")
+
+    assert calibrated[:, 55:95].sum() == 0
+    assert np.nansum(calibrated[:, :50]) == pytest.approx(9000.0, rel=1e-3)
+    assert report.loc["karma", "konut_disi_izgara"] == pytest.approx(report.loc["karma", "izgara_toplami"], rel=0.05)
+    # Konutu kalmayan birimde nüfus kaybolmaz, ızgaranın kendi dağılımı kalır.
+    assert np.nansum(calibrated[:, 101:]) == pytest.approx(60.0, rel=0.02)
+    assert report.loc["tamami_sanayi", "konut_disi_izgara"] == 0
+
+
 # --- yol örneklemesi ----------------------------------------------------------
 
 def _roads_utm(xs: list[float], y: float = 38.015) -> gpd.GeoDataFrame:

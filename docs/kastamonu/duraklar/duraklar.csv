@@ -1,74 +1,74 @@
 durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,lst_ort,ndvi_ort,bekleme_dk,sefer_sayisi,hat_sayisi
-37058,Rehabilitasyon,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.385362,33.782763,80.9,1.0,63.7,39.7,0.194,15.0,9,2
-37096,Devlet Hastanesi,Kuzeykent Mahallesi,Kastamonu Merkez,41.418093,33.790088,78.2,1.0,59.1,41.3,0.151,15.0,2,1
-37029,Esentepe,Esentepe Mahallesi,Kastamonu Merkez,41.383458,33.800615,76.7,0.91,56.6,40.0,0.293,15.0,10,3
-37094,Nazarkent,Saraçlar Mahallesi,Kastamonu Merkez,41.362904,33.761852,73.9,0.82,52.2,39.2,0.246,15.0,3,1
-37068,Sarıkaya,Aktekke Mahallesi,Kastamonu Merkez,41.381466,33.786518,73.4,0.73,51.5,38.6,0.231,15.0,10,3
-37074,Tokiüç,Esentepe Mahallesi,Kastamonu Merkez,41.38469,33.790584,72.3,0.73,49.7,38.0,0.271,15.0,9,2
-37098,Sec Market,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.402909,33.81166,70.6,0.64,47.2,40.1,0.183,15.0,6,2
-37023,Divan2,Kuzeykent Mahallesi,Kastamonu Merkez,41.421715,33.790785,65.7,0.73,86.1,43.0,0.273,7.1,51,2
-37080,Yenişehir2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427179,33.77714,63.8,0.36,79.5,41.4,0.193,7.2,50,2
-37022,Divan1,Kuzeykent Mahallesi,Kastamonu Merkez,41.421882,33.790248,63.4,0.27,81.4,42.6,0.267,6.9,52,2
-37016,Cezaevi1,Candaroğulları Mahallesi,Kastamonu Merkez,41.412812,33.784104,63.2,0.09,74.8,40.4,0.243,7.5,28,2
-37027,Eski Sanayi1,İnönü Mahallesi,Kastamonu Merkez,41.394759,33.779435,62.8,0.27,79.7,40.6,0.138,6.9,26,1
-37017,Cezaevi2,Kuzeykent Mahallesi,Kastamonu Merkez,41.412665,33.784345,62.3,0.18,78.4,40.3,0.204,6.9,26,1
-37020,Değirmen1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428703,33.798647,61.8,0.0,72.4,40.8,0.254,7.4,65,4
-37079,Yenişehir1,Kuzeykent Mahallesi,Kastamonu Merkez,41.427292,33.776898,61.3,0.0,75.7,40.7,0.188,6.9,52,2
-37052,Myo1,Kuzeykent Mahallesi,Kastamonu Merkez,41.424853,33.772886,60.2,0.0,67.4,41.6,0.199,7.5,28,2
-37013,Bld.Hiz.Bina2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427869,33.775892,59.7,0.0,71.5,41.2,0.177,6.9,52,2
-37028,Eski Sanayi2,İnönü Mahallesi,Kastamonu Merkez,41.394665,33.779554,59.5,0.0,71.0,40.6,0.174,6.9,26,1
+37058,Rehabilitasyon,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.385362,33.782763,81.1,1.0,63.9,39.7,0.194,15.0,9,2
+37096,Devlet Hastanesi,Kuzeykent Mahallesi,Kastamonu Merkez,41.418093,33.790088,79.3,1.0,60.9,41.3,0.151,15.0,2,1
+37029,Esentepe,Esentepe Mahallesi,Kastamonu Merkez,41.383458,33.800615,79.1,1.0,60.6,40.0,0.293,15.0,10,3
+37094,Nazarkent,Saraçlar Mahallesi,Kastamonu Merkez,41.362904,33.761852,74.4,0.82,52.9,39.2,0.246,15.0,3,1
+37068,Sarıkaya,Aktekke Mahallesi,Kastamonu Merkez,41.381466,33.786518,74.2,0.82,52.6,38.6,0.231,15.0,10,3
+37098,Sec Market,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.402909,33.81166,73.5,0.73,51.6,40.1,0.183,15.0,6,2
+37074,Tokiüç,Esentepe Mahallesi,Kastamonu Merkez,41.38469,33.790584,73.1,0.73,51.0,38.0,0.271,15.0,9,2
+37023,Divan2,Kuzeykent Mahallesi,Kastamonu Merkez,41.421715,33.790785,65.7,0.73,86.2,43.0,0.273,7.1,51,2
+37080,Yenişehir2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427179,33.77714,63.9,0.27,79.7,41.4,0.193,7.2,50,2
+37022,Divan1,Kuzeykent Mahallesi,Kastamonu Merkez,41.421882,33.790248,63.5,0.27,81.6,42.6,0.267,6.9,52,2
+37016,Cezaevi1,Candaroğulları Mahallesi,Kastamonu Merkez,41.412812,33.784104,63.3,0.18,75.1,40.4,0.243,7.5,28,2
+37017,Cezaevi2,Kuzeykent Mahallesi,Kastamonu Merkez,41.412665,33.784345,62.4,0.18,78.6,40.3,0.204,6.9,26,1
+37020,Değirmen1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428703,33.798647,62.0,0.0,72.8,40.8,0.254,7.4,65,4
+37079,Yenişehir1,Kuzeykent Mahallesi,Kastamonu Merkez,41.427292,33.776898,61.4,0.0,75.9,40.7,0.188,6.9,52,2
+37013,Bld.Hiz.Bina2,Kuzeykent Mahallesi,Kastamonu Merkez,41.427869,33.775892,59.9,0.0,71.9,41.2,0.177,6.9,52,2
+37052,Myo1,Kuzeykent Mahallesi,Kastamonu Merkez,41.424853,33.772886,59.5,0.0,65.8,41.6,0.199,7.5,28,2
 37045,Süper Lise1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428532,33.778144,58.3,0.0,75.3,41.5,0.128,6.2,111,6
-37054,Pırlaklar1,Saraçlar Mahallesi,Kastamonu Merkez,41.357402,33.768002,57.9,0.0,59.3,38.1,0.177,7.8,65,4
-37075,Tosya Kvş1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.406703,33.795929,57.9,0.0,74.7,41.4,0.183,6.2,107,6
-37081,Yüzüncüyıl1,İnönü Mahallesi,Kastamonu Merkez,41.394318,33.781768,57.8,0.0,66.8,40.4,0.297,6.9,52,2
-37066,Süt1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.39767,33.785468,57.6,0.0,74.7,41.4,0.183,6.1,108,6
-37082,Yüzüncüyıl2,İnönü Mahallesi,Kastamonu Merkez,41.39425,33.782035,57.6,0.0,63.6,39.4,0.285,7.2,54,3
-37021,Değirmen2,Kuzeykent Mahallesi,Kastamonu Merkez,41.428711,33.799306,57.5,0.0,72.6,40.9,0.253,6.3,43,3
-37078,Süt+1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.396247,33.785189,56.9,0.0,74.7,41.4,0.183,5.9,106,5
-37065,Sunta Kvş2,Kuzeykent Mahallesi,Kastamonu Merkez,41.41649,33.797195,56.5,0.0,80.6,43.7,0.086,5.4,200,7
-37076,Tosya Kvş2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.406942,33.797998,56.5,0.0,82.9,42.0,0.109,5.2,86,4
-37033,Hacıbey Kvş1,İnönü Mahallesi,Kastamonu Merkez,41.411344,33.804978,56.3,0.0,58.3,40.7,0.133,7.5,64,4
-37012,Bld.Hiz.Bina1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428515,33.776354,55.7,0.0,59.1,40.4,0.149,7.2,79,4
-37030,Göl Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.429589,33.793284,54.5,0.0,65.2,40.5,0.267,6.2,111,6
-37034,Hacıbey Kvş2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.410916,33.805052,54.0,0.0,67.6,40.7,0.133,5.9,41,2
-37031,Göl Kvş2,Kuzeykent Mahallesi,Kastamonu Merkez,41.429445,33.793883,53.3,0.0,72.4,40.8,0.254,5.3,85,4
-37018,Çengeller1,Topçuoğlu Mahallesi,Kastamonu Merkez,41.380519,33.778425,53.0,0.0,54.1,39.3,0.223,7.1,197,11
-37025,Efekent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.432538,33.768916,52.0,0.0,51.0,39.4,0.228,7.2,144,7
+37075,Tosya Kvş1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.406703,33.795929,58.0,0.0,75.2,41.4,0.183,6.2,107,6
+37033,Hacıbey Kvş1,İnönü Mahallesi,Kastamonu Merkez,41.411344,33.804978,58.0,0.0,62.2,40.7,0.133,7.5,64,4
+37054,Pırlaklar1,Saraçlar Mahallesi,Kastamonu Merkez,41.357402,33.768002,58.0,0.0,59.4,38.1,0.177,7.8,65,4
+37066,Süt1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.39767,33.785468,57.8,0.0,75.2,41.4,0.183,6.1,108,6
+37021,Değirmen2,Kuzeykent Mahallesi,Kastamonu Merkez,41.428711,33.799306,57.7,0.0,73.1,40.9,0.253,6.3,43,3
+37078,Süt+1,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.396247,33.785189,57.1,0.0,75.2,41.4,0.183,5.9,106,5
+37076,Tosya Kvş2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.406942,33.797998,56.7,0.0,83.3,42.0,0.109,5.2,86,4
+37012,Bld.Hiz.Bina1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428515,33.776354,56.0,0.0,59.9,40.4,0.149,7.2,79,4
+37030,Göl Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.429589,33.793284,54.6,0.0,65.4,40.5,0.267,6.2,111,6
+37065,Sunta Kvş2,Kuzeykent Mahallesi,Kastamonu Merkez,41.41649,33.797195,54.6,0.0,74.7,43.7,0.086,5.4,200,7
+37034,Hacıbey Kvş2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.410916,33.805052,54.5,0.0,69.1,40.7,0.133,5.9,41,2
+37082,Yüzüncüyıl2,İnönü Mahallesi,Kastamonu Merkez,41.39425,33.782035,54.5,0.0,56.4,39.4,0.285,7.2,54,3
+37081,Yüzüncüyıl1,İnönü Mahallesi,Kastamonu Merkez,41.394318,33.781768,54.1,0.0,57.9,40.4,0.297,6.9,52,2
+37031,Göl Kvş2,Kuzeykent Mahallesi,Kastamonu Merkez,41.429445,33.793883,53.5,0.0,72.8,40.8,0.254,5.3,85,4
+37018,Çengeller1,Topçuoğlu Mahallesi,Kastamonu Merkez,41.380519,33.778425,53.2,0.0,54.5,39.3,0.223,7.1,197,11
+37025,Efekent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.432538,33.768916,52.6,0.0,52.3,39.4,0.228,7.2,144,7
+37043,Kredi Yurdu1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428546,33.770173,52.4,0.0,52.3,39.4,0.228,7.1,145,7
 37046,Süper Lise2,Kuzeykent Mahallesi,Kastamonu Merkez,41.428739,33.778169,51.9,0.0,68.4,41.3,0.184,5.3,85,4
-37043,Kredi Yurdu1,Kuzeykent Mahallesi,Kastamonu Merkez,41.428546,33.770173,51.8,0.0,51.0,39.4,0.228,7.1,145,7
-37047,Küçükkent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.420854,33.79452,51.0,0.0,75.5,41.4,0.235,4.6,46,2
-37010,Ataçkent2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.403652,33.79104,50.9,0.0,73.5,41.1,0.182,4.7,45,2
-37015,Cevizli Park1,İsmailbey Mahallesi,Kastamonu Merkez,41.383539,33.778989,50.6,0.27,21.7,37.7,0.452,15.0,9,2
-37004,Adliye2,Candaroğulları Mahallesi,Kastamonu Merkez,41.417231,33.781269,50.5,0.0,49.7,41.3,0.219,6.9,26,1
-37026,Efekent2,Kuzeykent Mahallesi,Kastamonu Merkez,41.432069,33.769807,50.2,0.0,51.4,39.0,0.195,6.6,118,5
-37044,Kredi Yurdu2,Kuzeykent Mahallesi,Kastamonu Merkez,41.428523,33.770379,50.2,0.0,51.4,39.0,0.195,6.6,118,5
-37067,Süt2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.395605,33.785272,50.1,0.0,73.5,41.1,0.182,4.5,80,2
-37053,Myo2,Kuzeykent Mahallesi,Kastamonu Merkez,41.424486,33.773477,49.6,0.0,47.7,40.4,0.314,6.9,26,1
-37070,Ş.Bacı Hast1,Candaroğulları Mahallesi,Kastamonu Merkez,41.403802,33.783714,49.6,0.0,47.7,39.6,0.226,6.9,78,3
-37003,Adliye1,Candaroğulları Mahallesi,Kastamonu Merkez,41.417379,33.780054,49.4,0.0,43.7,41.1,0.271,7.5,28,2
-37048,Küçükkent2,Kuzeykent Mahallesi,Kastamonu Merkez,41.420869,33.794522,49.2,0.0,75.5,41.4,0.235,4.2,43,1
-37086,Bayrak2,Kuzeykent Mahallesi,Kastamonu Merkez,41.426716,33.771878,48.7,0.0,50.7,38.8,0.232,6.3,115,4
-37071,Ş.Bacı Hast2,İnönü Mahallesi,Kastamonu Merkez,41.403692,33.78393,48.1,0.0,44.5,39.4,0.282,6.9,78,3
-37064,Otogar1,Kuzeykent Mahallesi,Kastamonu Merkez,41.418501,33.793771,47.0,0.0,70.1,42.6,0.144,4.1,272,8
-37039,Karayolları Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.41053,33.790737,46.6,0.0,49.3,39.1,0.289,5.8,98,4
-37035,Huzurkent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.431855,33.790449,46.2,0.0,60.3,40.5,0.296,4.6,91,3
-37049,Milenyum Kvş1,Saraçlar Mahallesi,Kastamonu Merkez,41.362711,33.762099,45.5,0.0,57.9,39.1,0.179,4.7,45,2
-37061,Sfc Önü,Saraçlar Mahallesi,Kastamonu Merkez,41.353439,33.762159,43.8,0.0,57.1,40.4,0.248,4.3,45,2
-37001,Anadurak,Kuzeykent Mahallesi,Kastamonu Merkez,41.431207,33.776534,43.6,0.0,53.7,39.5,0.185,4.6,46,2
-37055,Pırlaklar2,Saraçlar Mahallesi,Kastamonu Merkez,41.357363,33.768385,43.3,0.0,52.5,37.4,0.168,4.6,39,1
-37007,Acil Kvş1,Saraçlar Mahallesi,Kastamonu Merkez,41.368522,33.766984,42.9,0.0,34.3,38.4,0.312,6.9,52,2
-37009,Ataçkent1,İnönü Mahallesi,Kastamonu Merkez,41.403656,33.790241,42.5,0.0,37.9,38.4,0.216,6.2,107,6
-37014,C.Meydanı2,Kırkçeşme Mahallesi,Kastamonu Merkez,41.376957,33.777212,42.0,0.0,33.7,36.5,0.273,6.7,205,12
-37005,Anadolu1,Beyçelebi Mahallesi,Kastamonu Merkez,41.366916,33.769252,41.7,0.0,33.3,36.8,0.341,6.7,188,9
-37040,Karayolları Kvş2,İnönü Mahallesi,Kastamonu Merkez,41.41045,33.790961,41.3,0.0,36.8,38.7,0.302,5.9,96,4
-37077,Uğurlu Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.420489,33.784625,40.7,0.0,51.0,41.5,0.2,4.1,271,8
-37050,Milenyum Kvş2,Saraçlar Mahallesi,Kastamonu Merkez,41.362594,33.762646,40.4,0.0,50.2,39.0,0.242,4.1,44,1
-37006,Anadolu2,Beyçelebi Mahallesi,Kastamonu Merkez,41.36595,33.770006,40.2,0.0,33.3,36.8,0.341,6.2,194,8
-37032,Hastane Üstü,Hisarardı Mahallesi,Kastamonu Merkez,41.372492,33.763891,40.1,0.0,29.8,37.2,0.294,6.9,105,4
-37041,Kışla Parkı1,İsmailbey Mahallesi,Kastamonu Merkez,41.388778,33.780003,39.2,0.0,28.8,38.1,0.352,6.7,188,9
-37063,Sinanbey2,Beyçelebi Mahallesi,Kastamonu Merkez,41.371832,33.775551,39.1,0.0,33.3,36.8,0.341,5.8,186,6
-37008,Acil Kvş2,Saraçlar Mahallesi,Kastamonu Merkez,41.368587,33.767,38.7,0.0,34.3,38.4,0.312,5.5,131,4
-37019,Çengeller2,Aktekke Mahallesi,Kastamonu Merkez,41.380483,33.779216,35.5,0.0,25.7,38.8,0.504,6.0,186,7
-37042,Kışla Parkı2,Aktekke Mahallesi,Kastamonu Merkez,41.388041,33.780322,34.7,0.0,24.0,38.5,0.529,6.0,186,8
-37062,Sinanbey1,İsfendiyar Mahallesi,Kastamonu Merkez,41.372252,33.775403,34.1,0.0,20.5,36.8,0.419,6.7,188,9
-37051,Müftülük1,İsfendiyar Mahallesi,Kastamonu Merkez,41.376297,33.775992,34.0,0.0,20.5,36.8,0.419,6.7,189,9
+37010,Ataçkent2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.403652,33.79104,51.0,0.0,74.1,41.1,0.182,4.7,45,2
+37047,Küçükkent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.420854,33.79452,51.0,0.0,75.6,41.4,0.235,4.6,46,2
+37015,Cevizli Park1,İsmailbey Mahallesi,Kastamonu Merkez,41.383539,33.778989,50.8,0.27,21.9,37.7,0.452,15.0,9,2
+37026,Efekent2,Kuzeykent Mahallesi,Kastamonu Merkez,41.432069,33.769807,50.8,0.0,52.7,39.0,0.195,6.6,118,5
+37044,Kredi Yurdu2,Kuzeykent Mahallesi,Kastamonu Merkez,41.428523,33.770379,50.8,0.0,52.7,39.0,0.195,6.6,118,5
+37067,Süt2,Mehmet Akif Ersoy Mahallesi,Kastamonu Merkez,41.395605,33.785272,50.3,0.0,74.1,41.1,0.182,4.5,80,2
+37070,Ş.Bacı Hast1,Candaroğulları Mahallesi,Kastamonu Merkez,41.403802,33.783714,50.0,0.0,48.6,39.6,0.226,6.9,78,3
+37053,Myo2,Kuzeykent Mahallesi,Kastamonu Merkez,41.424486,33.773477,49.9,0.0,48.3,40.4,0.314,6.9,26,1
+37048,Küçükkent2,Kuzeykent Mahallesi,Kastamonu Merkez,41.420869,33.794522,49.2,0.0,75.6,41.4,0.235,4.2,43,1
+37086,Bayrak2,Kuzeykent Mahallesi,Kastamonu Merkez,41.426716,33.771878,49.0,0.0,51.4,38.8,0.232,6.3,115,4
+37004,Adliye2,Candaroğulları Mahallesi,Kastamonu Merkez,41.417231,33.781269,48.6,0.0,45.7,41.3,0.219,6.9,26,1
+37071,Ş.Bacı Hast2,İnönü Mahallesi,Kastamonu Merkez,41.403692,33.78393,47.9,0.0,44.1,39.4,0.282,6.9,78,3
+37028,Eski Sanayi2,İnönü Mahallesi,Kastamonu Merkez,41.394665,33.779554,47.7,0.0,43.8,40.6,0.174,6.9,26,1
+37003,Adliye1,Candaroğulları Mahallesi,Kastamonu Merkez,41.417379,33.780054,47.4,0.0,39.7,41.1,0.271,7.5,28,2
+37064,Otogar1,Kuzeykent Mahallesi,Kastamonu Merkez,41.418501,33.793771,47.3,0.0,71.2,42.6,0.144,4.1,272,8
+37039,Karayolları Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.41053,33.790737,47.2,0.0,50.7,39.1,0.289,5.8,98,4
+37035,Huzurkent1,Kuzeykent Mahallesi,Kastamonu Merkez,41.431855,33.790449,46.2,0.0,60.4,40.5,0.296,4.6,91,3
+37049,Milenyum Kvş1,Saraçlar Mahallesi,Kastamonu Merkez,41.362711,33.762099,45.6,0.0,58.0,39.1,0.179,4.7,45,2
+37001,Anadurak,Kuzeykent Mahallesi,Kastamonu Merkez,41.431207,33.776534,43.9,0.0,54.7,39.5,0.185,4.6,46,2
+37055,Pırlaklar2,Saraçlar Mahallesi,Kastamonu Merkez,41.357363,33.768385,43.5,0.0,52.9,37.4,0.168,4.6,39,1
+37061,Sfc Önü,Saraçlar Mahallesi,Kastamonu Merkez,41.353439,33.762159,43.4,0.0,55.8,40.4,0.248,4.3,45,2
+37007,Acil Kvş1,Saraçlar Mahallesi,Kastamonu Merkez,41.368522,33.766984,43.3,0.0,35.2,38.4,0.312,6.9,52,2
+37009,Ataçkent1,İnönü Mahallesi,Kastamonu Merkez,41.403656,33.790241,43.3,0.0,39.6,38.4,0.216,6.2,107,6
+37027,Eski Sanayi1,İnönü Mahallesi,Kastamonu Merkez,41.394759,33.779435,42.8,0.0,34.2,40.6,0.138,6.9,26,1
+37014,C.Meydanı2,Kırkçeşme Mahallesi,Kastamonu Merkez,41.376957,33.777212,42.2,0.0,34.1,36.5,0.273,6.7,205,12
+37005,Anadolu1,Beyçelebi Mahallesi,Kastamonu Merkez,41.366916,33.769252,41.9,0.0,33.7,36.8,0.341,6.7,188,9
+37040,Karayolları Kvş2,İnönü Mahallesi,Kastamonu Merkez,41.41045,33.790961,41.8,0.0,37.9,38.7,0.302,5.9,96,4
+37032,Hastane Üstü,Hisarardı Mahallesi,Kastamonu Merkez,41.372492,33.763891,41.2,0.0,31.7,37.2,0.294,6.9,105,4
+37077,Uğurlu Kvş1,Kuzeykent Mahallesi,Kastamonu Merkez,41.420489,33.784625,41.1,0.0,52.2,41.5,0.2,4.1,271,8
+37006,Anadolu2,Beyçelebi Mahallesi,Kastamonu Merkez,41.36595,33.770006,40.4,0.0,33.7,36.8,0.341,6.2,194,8
+37050,Milenyum Kvş2,Saraçlar Mahallesi,Kastamonu Merkez,41.362594,33.762646,40.4,0.0,50.4,39.0,0.242,4.1,44,1
+37041,Kışla Parkı1,İsmailbey Mahallesi,Kastamonu Merkez,41.388778,33.780003,39.3,0.0,29.0,38.1,0.352,6.7,188,9
+37063,Sinanbey2,Beyçelebi Mahallesi,Kastamonu Merkez,41.371832,33.775551,39.3,0.0,33.7,36.8,0.341,5.8,186,6
+37008,Acil Kvş2,Saraçlar Mahallesi,Kastamonu Merkez,41.368587,33.767,39.1,0.0,35.2,38.4,0.312,5.5,131,4
+37019,Çengeller2,Aktekke Mahallesi,Kastamonu Merkez,41.380483,33.779216,35.6,0.0,25.9,38.8,0.504,6.0,186,7
+37042,Kışla Parkı2,Aktekke Mahallesi,Kastamonu Merkez,41.388041,33.780322,34.8,0.0,24.2,38.5,0.529,6.0,186,8
+37062,Sinanbey1,İsfendiyar Mahallesi,Kastamonu Merkez,41.372252,33.775403,34.2,0.0,20.7,36.8,0.419,6.7,188,9
+37051,Müftülük1,İsfendiyar Mahallesi,Kastamonu Merkez,41.376297,33.775992,34.1,0.0,20.7,36.8,0.419,6.7,189,9

@@ -1,35 +1,35 @@
 {
   "golgelik_sayisi": 11,
   "aday_durak": 111,
-  "kapsanan_nufus": 3193,
-  "kapsanan_talep_payi": 0.4213,
-  "erisim_alanindaki_nufus": 27698,
+  "kapsanan_nufus": 3292,
+  "kapsanan_talep_payi": 0.4216,
+  "erisim_alanindaki_nufus": 28277,
   "en_iyiye_gore_en_az_oran": 0.941,
   "karsilastirma": {
     "secim": {
-      "fayda": 7791,
-      "nufus": 3193,
-      "talep_payi": 0.4213
+      "fayda": 7976,
+      "nufus": 3292,
+      "talep_payi": 0.4216
     },
     "en_riskli_duraklar": {
-      "fayda": 766,
-      "nufus": 1281,
-      "talep_payi": 0.0322
+      "fayda": 1858,
+      "nufus": 2063,
+      "talep_payi": 0.0786
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 4057,
-      "nufus": 2040,
-      "talep_payi": 0.2282
+      "fayda": 4156,
+      "nufus": 2099,
+      "talep_payi": 0.2283
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.4102,
-      "25": 0.54,
-      "50": 0.5961,
-      "100": 0.6093
+      "10": 0.4104,
+      "25": 0.5425,
+      "50": 0.5968,
+      "100": 0.6099
     },
-    "butun_adaylar": 0.6093,
+    "butun_adaylar": 0.6099,
     "talebin_yarisi_icin": 20
   },
   "ayni_kalan_secim": {
@@ -73,19 +73,19 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 38870,
+    "nufus": 39618,
     "sik_durak": 129,
-    "ortanca_yurume_m": 627,
+    "ortanca_yurume_m": 624,
     "uzak_nufus_payi": {
-      "300": 0.7217,
-      "400": 0.6375,
-      "500": 0.565
+      "300": 0.7194,
+      "400": 0.6348,
+      "500": 0.5624
     },
-    "her_durak_uzak_nufus_payi": 0.3948,
-    "uzak_ve_sicak_nufus_payi": 0.2717,
-    "uzak_ve_sicak_nufus": 10560,
+    "her_durak_uzak_nufus_payi": 0.3923,
+    "uzak_ve_sicak_nufus_payi": 0.2702,
+    "uzak_ve_sicak_nufus": 10703,
     "uzaktakilerin_sicaktaki_payi": 0.426,
-    "lst_farki_uzak_yakin": -0.37,
+    "lst_farki_uzak_yakin": -0.36,
     "ortanca_lst": 38.9,
     "rayli_durak": 0
   }

@@ -1,33 +1,33 @@
 {
   "golgelik_sayisi": 4,
   "aday_durak": 45,
-  "kapsanan_nufus": 2405,
-  "kapsanan_talep_payi": 0.1408,
-  "erisim_alanindaki_nufus": 83590,
-  "en_iyiye_gore_en_az_oran": 0.918,
+  "kapsanan_nufus": 2569,
+  "kapsanan_talep_payi": 0.1406,
+  "erisim_alanindaki_nufus": 91943,
+  "en_iyiye_gore_en_az_oran": 0.917,
   "karsilastirma": {
     "secim": {
-      "fayda": 4691,
-      "nufus": 2405,
-      "talep_payi": 0.1408
+      "fayda": 5139,
+      "nufus": 2569,
+      "talep_payi": 0.1406
     },
     "en_riskli_duraklar": {
-      "fayda": 663,
-      "nufus": 2370,
-      "talep_payi": 0.0135
+      "fayda": 717,
+      "nufus": 2544,
+      "talep_payi": 0.0133
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 1225,
-      "nufus": 2487,
-      "talep_payi": 0.0416
+      "fayda": 1362,
+      "nufus": 2881,
+      "talep_payi": 0.042
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.2441,
-      "25": 0.3582
+      "10": 0.2438,
+      "25": 0.3591
     },
-    "butun_adaylar": 0.4059,
+    "butun_adaylar": 0.4068,
     "talebin_yarisi_icin": null
   },
   "ayni_kalan_secim": {

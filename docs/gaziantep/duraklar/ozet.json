@@ -1,48 +1,48 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 1803,
-  "kapsanan_nufus": 63255,
-  "kapsanan_talep_payi": 0.2496,
-  "erisim_alanindaki_nufus": 872547,
-  "en_iyiye_gore_en_az_oran": 0.913,
+  "kapsanan_nufus": 70085,
+  "kapsanan_talep_payi": 0.2481,
+  "erisim_alanindaki_nufus": 988713,
+  "en_iyiye_gore_en_az_oran": 0.912,
   "karsilastirma": {
     "secim": {
-      "fayda": 114607,
-      "nufus": 63255,
-      "talep_payi": 0.2496
+      "fayda": 131169,
+      "nufus": 70085,
+      "talep_payi": 0.2481
     },
     "en_riskli_duraklar": {
-      "fayda": 26256,
-      "nufus": 49987,
-      "talep_payi": 0.0357
+      "fayda": 28670,
+      "nufus": 51207,
+      "talep_payi": 0.0343
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 31605,
-      "nufus": 27946,
-      "talep_payi": 0.0784
+      "fayda": 35878,
+      "nufus": 30658,
+      "talep_payi": 0.0781
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.0745,
-      "25": 0.1521,
-      "50": 0.2496,
-      "100": 0.3734,
-      "200": 0.5178,
-      "400": 0.6487
+      "10": 0.0744,
+      "25": 0.1526,
+      "50": 0.2481,
+      "100": 0.375,
+      "200": 0.5192,
+      "400": 0.6468
     },
-    "butun_adaylar": 0.7226,
-    "talebin_yarisi_icin": 185
+    "butun_adaylar": 0.7225,
+    "talebin_yarisi_icin": 184
   },
   "ayni_kalan_secim": {
     "yurume_200_m": 0.4,
     "yurume_400_m": 0.48,
-    "kus_ucusu_mesafe": 0.36,
+    "kus_ucusu_mesafe": 0.34,
     "bekleme_agirligi_0.25": 0.82,
     "bekleme_agirligi_0.75": 0.84,
     "faaliyet_payi_0.0": 0.18,
-    "faaliyet_payi_0.5": 0.86,
-    "faaliyet_payi_1.0": 0.92
+    "faaliyet_payi_0.5": 0.84,
+    "faaliyet_payi_1.0": 0.9
   },
   "sehir": "Gaziantep",
   "yil": "2026",
@@ -50,7 +50,7 @@
   "tarifedeki_durak": 3244,
   "puanlanan_durak": 2042,
   "ilk_yuzde10_durak": 205,
-  "ilk_yuzde10_kararli_pay": 0.707,
+  "ilk_yuzde10_kararli_pay": 0.751,
   "ayarlar": {
     "start_hour": 11,
     "end_hour": 17,
@@ -75,20 +75,20 @@
   "kaynak": "Tarife: Gaziantep Büyükşehir Belediyesi Açık Veri Portalı.",
   "resmi_tarife": true,
   "erisim": {
-    "nufus": 974140,
+    "nufus": 1096628,
     "sik_durak": 2126,
-    "ortanca_yurume_m": 252,
+    "ortanca_yurume_m": 250,
     "uzak_nufus_payi": {
-      "300": 0.3984,
-      "400": 0.2704,
-      "500": 0.2032
+      "300": 0.3944,
+      "400": 0.2654,
+      "500": 0.1983
     },
-    "her_durak_uzak_nufus_payi": 0.2235,
-    "uzak_ve_sicak_nufus_payi": 0.1717,
-    "uzak_ve_sicak_nufus": 167294,
-    "uzaktakilerin_sicaktaki_payi": 0.635,
-    "lst_farki_uzak_yakin": 0.77,
-    "ortanca_lst": 47.1,
+    "her_durak_uzak_nufus_payi": 0.2178,
+    "uzak_ve_sicak_nufus_payi": 0.1644,
+    "uzak_ve_sicak_nufus": 180337,
+    "uzaktakilerin_sicaktaki_payi": 0.62,
+    "lst_farki_uzak_yakin": 0.72,
+    "ortanca_lst": 47.0,
     "rayli_durak": 55
   }
 }

@@ -9,11 +9,11 @@
   "road_count": 2130,
   "avg_hvi_percentage": 50.9,
   "category_counts": {
-    "Yüksek": 594,
-    "Kritik": 543,
+    "Yüksek": 598,
+    "Kritik": 550,
     "Orta": 475,
-    "Düşük": 346,
-    "Aşırı Kritik": 172
+    "Düşük": 334,
+    "Aşırı Kritik": 173
   },
   "top_risk_mahalle": "Meydan Mahallesi"
 }

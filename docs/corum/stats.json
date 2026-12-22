@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 3319,
-  "avg_hvi_percentage": 38.2,
+  "avg_hvi_percentage": 43.8,
   "category_counts": {
-    "Orta": 1112,
-    "Yüksek": 991,
-    "Düşük": 649,
-    "Kritik": 452,
-    "Aşırı Kritik": 115
+    "Yüksek": 1064,
+    "Orta": 870,
+    "Kritik": 693,
+    "Düşük": 502,
+    "Aşırı Kritik": 190
   },
   "top_risk_mahalle": "Yeniyol Mahallesi"
 }

@@ -7,10 +7,10 @@
   ],
   "default_year": "2026",
   "road_count": 3313,
-  "avg_hvi_percentage": 44.6,
+  "avg_hvi_percentage": 44.5,
   "category_counts": {
-    "Orta": 846,
-    "Yüksek": 762,
+    "Orta": 847,
+    "Yüksek": 761,
     "Kritik": 758,
     "Düşük": 507,
     "Aşırı Kritik": 440

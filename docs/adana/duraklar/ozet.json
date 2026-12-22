@@ -1,47 +1,47 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 2114,
-  "kapsanan_nufus": 28489,
-  "kapsanan_talep_payi": 0.207,
-  "erisim_alanindaki_nufus": 696974,
+  "kapsanan_nufus": 30332,
+  "kapsanan_talep_payi": 0.2074,
+  "erisim_alanindaki_nufus": 766187,
   "en_iyiye_gore_en_az_oran": 0.876,
   "karsilastirma": {
     "secim": {
-      "fayda": 71629,
-      "nufus": 28489,
-      "talep_payi": 0.207
+      "fayda": 78369,
+      "nufus": 30332,
+      "talep_payi": 0.2074
     },
     "en_riskli_duraklar": {
-      "fayda": 12740,
-      "nufus": 24081,
-      "talep_payi": 0.0219
+      "fayda": 13971,
+      "nufus": 26832,
+      "talep_payi": 0.0221
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 12720,
-      "nufus": 8190,
+      "fayda": 13948,
+      "nufus": 8974,
       "talep_payi": 0.0559
     }
   },
   "getiri": {
     "talep_payi": {
-      "10": 0.062,
-      "25": 0.1313,
-      "50": 0.207,
-      "100": 0.3226,
-      "200": 0.4812,
-      "400": 0.6289
+      "10": 0.0619,
+      "25": 0.13,
+      "50": 0.2074,
+      "100": 0.3245,
+      "200": 0.4821,
+      "400": 0.6299
     },
-    "butun_adaylar": 0.7185,
-    "talebin_yarisi_icin": 220
+    "butun_adaylar": 0.7187,
+    "talebin_yarisi_icin": 219
   },
   "ayni_kalan_secim": {
-    "yurume_200_m": 0.28,
-    "yurume_400_m": 0.46,
+    "yurume_200_m": 0.26,
+    "yurume_400_m": 0.48,
     "kus_ucusu_mesafe": 0.32,
-    "bekleme_agirligi_0.25": 0.66,
-    "bekleme_agirligi_0.75": 0.82,
+    "bekleme_agirligi_0.25": 0.64,
+    "bekleme_agirligi_0.75": 0.84,
     "faaliyet_payi_0.0": 0.14,
-    "faaliyet_payi_0.5": 0.8,
+    "faaliyet_payi_0.5": 0.78,
     "faaliyet_payi_1.0": 0.9
   },
   "sehir": "Adana",
@@ -50,7 +50,7 @@
   "tarifedeki_durak": 6441,
   "puanlanan_durak": 2926,
   "ilk_yuzde10_durak": 293,
-  "ilk_yuzde10_kararli_pay": 0.816,
+  "ilk_yuzde10_kararli_pay": 0.857,
   "ayarlar": {
     "start_hour": 11,
     "end_hour": 17,
@@ -75,18 +75,18 @@
   "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
   "resmi_tarife": false,
   "erisim": {
-    "nufus": 862739,
+    "nufus": 945993,
     "sik_durak": 2308,
-    "ortanca_yurume_m": 336,
+    "ortanca_yurume_m": 335,
     "uzak_nufus_payi": {
-      "300": 0.5577,
-      "400": 0.4115,
-      "500": 0.3124
+      "300": 0.556,
+      "400": 0.4093,
+      "500": 0.3092
     },
-    "her_durak_uzak_nufus_payi": 0.338,
-    "uzak_ve_sicak_nufus_payi": 0.1639,
-    "uzak_ve_sicak_nufus": 141403,
-    "uzaktakilerin_sicaktaki_payi": 0.398,
+    "her_durak_uzak_nufus_payi": 0.3357,
+    "uzak_ve_sicak_nufus_payi": 0.1632,
+    "uzak_ve_sicak_nufus": 154429,
+    "uzaktakilerin_sicaktaki_payi": 0.399,
     "lst_farki_uzak_yakin": -0.76,
     "ortanca_lst": 42.0,
     "rayli_durak": 13

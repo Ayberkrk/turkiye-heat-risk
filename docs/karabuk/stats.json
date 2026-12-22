@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 903,
-  "avg_hvi_percentage": 44.9,
+  "avg_hvi_percentage": 44.6,
   "category_counts": {
-    "Yüksek": 318,
-    "Kritik": 214,
-    "Orta": 205,
+    "Yüksek": 324,
+    "Kritik": 210,
+    "Orta": 209,
     "Düşük": 128,
-    "Aşırı Kritik": 38
+    "Aşırı Kritik": 32
   },
   "top_risk_mahalle": "Bayır Mahallesi"
 }

@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 7406,
-  "avg_hvi_percentage": 44.5,
+  "avg_hvi_percentage": 44.2,
   "category_counts": {
-    "Orta": 2063,
-    "Yüksek": 2052,
-    "Kritik": 1490,
+    "Orta": 2145,
+    "Yüksek": 2007,
+    "Kritik": 1474,
     "Düşük": 1387,
-    "Aşırı Kritik": 414
+    "Aşırı Kritik": 393
   },
   "top_risk_mahalle": "Pınarbaşı Mahallesi"
 }

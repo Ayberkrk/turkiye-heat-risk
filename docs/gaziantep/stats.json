@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 15234,
-  "avg_hvi_percentage": 46.0,
+  "avg_hvi_percentage": 46.2,
   "category_counts": {
-    "Yüksek": 4167,
+    "Yüksek": 4044,
     "Orta": 3623,
-    "Kritik": 3187,
-    "Düşük": 2148,
-    "Aşırı Kritik": 2109
+    "Kritik": 3395,
+    "Aşırı Kritik": 2247,
+    "Düşük": 1925
   },
   "top_risk_mahalle": "Dumlupınar Mahallesi"
 }

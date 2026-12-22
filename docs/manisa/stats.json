@@ -7,13 +7,13 @@
   ],
   "default_year": "2026",
   "road_count": 2470,
-  "avg_hvi_percentage": 46.9,
+  "avg_hvi_percentage": 46.5,
   "category_counts": {
-    "Yüksek": 773,
-    "Kritik": 643,
-    "Orta": 499,
-    "Düşük": 285,
-    "Aşırı Kritik": 270
+    "Yüksek": 813,
+    "Orta": 606,
+    "Kritik": 598,
+    "Düşük": 317,
+    "Aşırı Kritik": 136
   },
-  "top_risk_mahalle": "Muradiye Mahallesi"
+  "top_risk_mahalle": "Cumhuriyet Mahallesi"
 }

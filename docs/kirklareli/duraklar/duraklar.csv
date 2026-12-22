@@ -1,122 +1,122 @@
 durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,lst_ort,ndvi_ort,bekleme_dk,sefer_sayisi,hat_sayisi
-20110,PK-307,İstasyon Mahallesi,Kırklareli Merkez,41.724864,27.211463,83.1,1.0,67.5,41.9,0.175,15.0,12,1
-20122,Dupnisa durağı,Pınar Mahallesi,Kırklareli Merkez,41.726025,27.226479,82.1,1.0,65.7,42.8,0.224,15.0,12,1
-20081,BB-208,Karacaibrahim Mahallesi,Kırklareli Merkez,41.7306,27.225238,81.9,1.0,65.4,43.4,0.218,15.0,12,1
-20109,PK-306,İstasyon Mahallesi,Kırklareli Merkez,41.725689,27.212597,81.7,1.0,65.1,41.7,0.216,15.0,12,1
-20101,BB-217B,Bademlik Mahallesi,Kırklareli Merkez,41.742846,27.212689,81.5,1.0,64.6,42.1,0.215,15.0,12,1
-20068,Emek durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.732794,27.236121,80.4,1.0,62.7,42.7,0.203,15.0,12,1
-20097,Gündöndü durağı,Bademlik Mahallesi,Kırklareli Merkez,41.741951,27.213286,80.0,1.0,62.0,41.7,0.203,15.0,12,1
-20120,Hasankeyf durağı,Pınar Mahallesi,Kırklareli Merkez,41.722978,27.220488,79.5,1.0,61.3,42.2,0.221,15.0,12,1
-20113,Bülent Ecevit durağı,İstasyon Mahallesi,Kırklareli Merkez,41.727817,27.212168,79.5,1.0,61.3,41.8,0.234,15.0,12,1
-20112,Meclis durağı,İstasyon Mahallesi,Kırklareli Merkez,41.72524,27.209908,79.0,1.0,60.4,41.8,0.224,15.0,12,1
-20121,Göbeklitepe durağı,Pınar Mahallesi,Kırklareli Merkez,41.72564,27.221832,78.9,1.0,60.3,41.8,0.217,15.0,12,1
-20102,Çocuk Hakları durağı,Karakaş Mahallesi,Kırklareli Merkez,41.736843,27.211086,78.5,0.91,59.5,41.4,0.19,15.0,12,1
-20080,BB-207,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730041,27.227263,78.2,0.91,59.1,42.2,0.206,15.0,12,1
-20078,BB-205,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730378,27.229406,77.4,0.0,57.8,42.4,0.228,15.0,12,1
+20110,PK-307,İstasyon Mahallesi,Kırklareli Merkez,41.724864,27.211463,83.1,1.0,67.4,41.9,0.175,15.0,12,1
+20122,Dupnisa durağı,Pınar Mahallesi,Kırklareli Merkez,41.726025,27.226479,82.0,1.0,65.5,42.8,0.224,15.0,12,1
+20109,PK-306,İstasyon Mahallesi,Kırklareli Merkez,41.725689,27.212597,81.7,1.0,64.9,41.7,0.216,15.0,12,1
+20101,BB-217B,Bademlik Mahallesi,Kırklareli Merkez,41.742846,27.212689,81.4,1.0,64.4,42.1,0.215,15.0,12,1
+20068,Emek durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.732794,27.236121,80.3,1.0,62.7,42.7,0.203,15.0,12,1
+20081,BB-208,Karacaibrahim Mahallesi,Kırklareli Merkez,41.7306,27.225238,80.1,1.0,62.2,43.4,0.218,15.0,12,1
+20097,Gündöndü durağı,Bademlik Mahallesi,Kırklareli Merkez,41.741951,27.213286,79.9,1.0,61.9,41.7,0.203,15.0,12,1
+20120,Hasankeyf durağı,Pınar Mahallesi,Kırklareli Merkez,41.722978,27.220488,79.4,1.0,61.2,42.2,0.221,15.0,12,1
+20113,Bülent Ecevit durağı,İstasyon Mahallesi,Kırklareli Merkez,41.727817,27.212168,79.4,1.0,61.1,41.8,0.234,15.0,12,1
+20112,Meclis durağı,İstasyon Mahallesi,Kırklareli Merkez,41.72524,27.209908,78.9,1.0,60.2,41.8,0.224,15.0,12,1
+20121,Göbeklitepe durağı,Pınar Mahallesi,Kırklareli Merkez,41.72564,27.221832,78.8,1.0,60.2,41.8,0.217,15.0,12,1
+20102,Çocuk Hakları durağı,Karakaş Mahallesi,Kırklareli Merkez,41.736843,27.211086,78.4,0.91,59.4,41.4,0.19,15.0,12,1
+20080,BB-207,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730041,27.227263,77.4,0.91,57.8,42.2,0.206,15.0,12,1
+20078,BB-205,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730378,27.229406,77.3,0.0,57.7,42.4,0.228,15.0,12,1
 20096,BB-216,Bademlik Mahallesi,Kırklareli Merkez,41.741553,27.211278,77.1,0.0,57.3,41.7,0.217,15.0,12,1
-20079,BB-206,Karacaibrahim Mahallesi,Kırklareli Merkez,41.729514,27.228702,76.2,0.0,55.9,42.1,0.233,15.0,12,1
-20087,BB-210,Akalar Mahallesi,Kırklareli Merkez,41.743118,27.233239,75.7,0.0,55.0,42.9,0.235,15.0,12,1
-20073,Metris Tepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.733962,27.233222,75.6,0.0,54.9,42.1,0.27,15.0,12,1
-20082,BB-209,Akalar Mahallesi,Kırklareli Merkez,41.741294,27.225552,75.6,0.0,54.9,41.4,0.241,15.0,12,1
-20074,Halk durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.733443,27.231852,75.1,0.0,54.1,42.3,0.232,15.0,12,1
-20071,Kocatepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735295,27.239378,74.6,0.0,53.3,43.1,0.217,15.0,12,1
+20079,BB-206,Karacaibrahim Mahallesi,Kırklareli Merkez,41.729514,27.228702,76.2,0.0,55.8,42.1,0.233,15.0,12,1
+20087,BB-210,Akalar Mahallesi,Kırklareli Merkez,41.743118,27.233239,75.6,0.0,55.0,42.9,0.235,15.0,12,1
+20073,Metris Tepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.733962,27.233222,75.5,0.0,54.8,42.1,0.27,15.0,12,1
+20082,BB-209,Akalar Mahallesi,Kırklareli Merkez,41.741294,27.225552,75.5,0.0,54.8,41.4,0.241,15.0,12,1
+20074,Halk durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.733443,27.231852,75.0,0.0,54.0,42.3,0.232,15.0,12,1
+20071,Kocatepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735295,27.239378,74.7,0.0,53.4,43.1,0.217,15.0,12,1
 20075,BB-203,Karacaibrahim Mahallesi,Kırklareli Merkez,41.731378,27.233072,74.4,0.0,53.0,41.9,0.233,15.0,12,1
-20089,BB-212,Akalar Mahallesi,Kırklareli Merkez,41.74044,27.231535,74.3,0.0,52.8,41.5,0.234,15.0,12,1
-20090,BB-213,Akalar Mahallesi,Kırklareli Merkez,41.737617,27.226615,74.3,0.0,52.8,41.5,0.234,15.0,12,1
-20131,OO-506,Akalar Mahallesi,Kırklareli Merkez,41.738929,27.229841,74.3,0.0,52.8,41.5,0.234,15.0,12,1
-20077,BB-204,Karacaibrahim Mahallesi,Kırklareli Merkez,41.729689,27.231881,73.8,0.0,52.1,41.8,0.248,15.0,12,1
-20116,Halide Edip Adıvar durağı,İstasyon Mahallesi,Kırklareli Merkez,41.731442,27.209107,73.0,0.0,50.8,41.5,0.226,15.0,12,1
+20089,BB-212,Akalar Mahallesi,Kırklareli Merkez,41.74044,27.231535,74.2,0.0,52.7,41.5,0.234,15.0,12,1
+20090,BB-213,Akalar Mahallesi,Kırklareli Merkez,41.737617,27.226615,74.2,0.0,52.7,41.5,0.234,15.0,12,1
+20131,OO-506,Akalar Mahallesi,Kırklareli Merkez,41.738929,27.229841,74.2,0.0,52.7,41.5,0.234,15.0,12,1
+20077,BB-204,Karacaibrahim Mahallesi,Kırklareli Merkez,41.729689,27.231881,73.7,0.0,52.0,41.8,0.248,15.0,12,1
 20132,Saranta durağı,Akalar Mahallesi,Kırklareli Merkez,41.740698,27.232182,72.9,0.0,50.7,41.3,0.222,15.0,12,1
+20116,Halide Edip Adıvar durağı,İstasyon Mahallesi,Kırklareli Merkez,41.731442,27.209107,72.8,0.0,50.5,41.5,0.226,15.0,12,1
 20088,BB-211,Akalar Mahallesi,Kırklareli Merkez,41.741594,27.23329,72.7,0.0,50.4,41.6,0.247,15.0,12,1
 20069,BB-201,Kocahıdır Mahallesi,Kırklareli Merkez,41.733121,27.239367,72.3,0.0,49.8,43.3,0.268,15.0,12,1
-20133,OO-507,Akalar Mahallesi,Kırklareli Merkez,41.741471,27.233456,72.0,0.0,49.4,41.4,0.258,15.0,12,1
-20021,Çiğiltepe durağı,Karakaş Mahallesi,Kırklareli Merkez,41.725183,27.214181,71.9,0.0,49.1,41.3,0.257,15.0,12,1
-20094,29 Ekim durağı,Bademlik Mahallesi,Kırklareli Merkez,41.7392,27.210045,71.6,0.0,48.7,41.2,0.287,15.0,12,1
-20095,BB-215,Bademlik Mahallesi,Kırklareli Merkez,41.739246,27.210235,71.6,0.0,48.7,41.2,0.287,15.0,12,1
-20100,BB-217A,Bademlik Mahallesi,Kırklareli Merkez,41.74366,27.210968,71.1,0.0,47.9,43.6,0.259,15.0,12,1
-20072,Duatepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735184,27.23548,70.8,0.0,47.6,42.3,0.312,15.0,12,1
-20106,Bandırma durağı,Karakaş Mahallesi,Kırklareli Merkez,41.719725,27.21117,70.1,0.0,46.5,43.0,0.265,15.0,12,1
-20107,PK-304,Karakaş Mahallesi,Kırklareli Merkez,41.721368,27.212303,70.1,0.0,46.5,43.0,0.265,15.0,12,1
-20108,PK-305,Karakaş Mahallesi,Kırklareli Merkez,41.722753,27.213256,70.1,0.0,46.5,43.0,0.265,15.0,12,1
+20133,OO-507,Akalar Mahallesi,Kırklareli Merkez,41.741471,27.233456,72.0,0.0,49.3,41.4,0.258,15.0,12,1
+20021,Çiğiltepe durağı,Karakaş Mahallesi,Kırklareli Merkez,41.725183,27.214181,71.8,0.0,49.1,41.3,0.257,15.0,12,1
+20094,29 Ekim durağı,Bademlik Mahallesi,Kırklareli Merkez,41.7392,27.210045,71.6,0.0,48.6,41.2,0.287,15.0,12,1
+20095,BB-215,Bademlik Mahallesi,Kırklareli Merkez,41.739246,27.210235,71.6,0.0,48.6,41.2,0.287,15.0,12,1
+20072,Duatepe durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735184,27.23548,70.8,0.0,47.5,42.3,0.312,15.0,12,1
+20100,BB-217A,Bademlik Mahallesi,Kırklareli Merkez,41.74366,27.210968,70.3,0.0,46.8,43.6,0.259,15.0,12,1
+20106,Bandırma durağı,Karakaş Mahallesi,Kırklareli Merkez,41.719725,27.21117,70.2,0.0,46.5,43.0,0.265,15.0,12,1
+20107,PK-304,Karakaş Mahallesi,Kırklareli Merkez,41.721368,27.212303,70.2,0.0,46.5,43.0,0.265,15.0,12,1
+20108,PK-305,Karakaş Mahallesi,Kırklareli Merkez,41.722753,27.213256,70.2,0.0,46.5,43.0,0.265,15.0,12,1
 20099,BB-217,Bademlik Mahallesi,Kırklareli Merkez,41.745076,27.211394,70.1,0.0,46.5,42.5,0.251,15.0,12,1
-20115,PK-308,İstasyon Mahallesi,Kırklareli Merkez,41.729784,27.211913,69.0,0.0,44.8,41.2,0.284,15.0,12,1
-20076,Barış durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730304,27.232939,68.8,0.0,44.6,41.3,0.283,15.0,12,1
+20115,PK-308,İstasyon Mahallesi,Kırklareli Merkez,41.729784,27.211913,68.9,0.0,44.7,41.2,0.284,15.0,12,1
+20076,Barış durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.730304,27.232939,68.8,0.0,44.5,41.3,0.283,15.0,12,1
 20134,OO-508,Doğu Mahallesi,Kırklareli Merkez,41.741995,27.234373,68.7,0.0,44.4,42.1,0.277,15.0,12,1
-20119,Lozangrad durağı,Karakaş Mahallesi,Kırklareli Merkez,41.736044,27.218497,68.6,0.0,44.3,41.1,0.287,15.0,12,1
-20098,Cezaevi durağı,Bademlik Mahallesi,Kırklareli Merkez,41.747184,27.204578,68.4,0.0,44.0,42.9,0.18,15.0,12,1
-20114,İstasyon durağı,İstasyon Mahallesi,Kırklareli Merkez,41.728729,27.213339,68.3,0.0,43.8,40.7,0.288,15.0,12,1
-20092,BB-214,Bademlik Mahallesi,Kırklareli Merkez,41.737343,27.213461,67.6,0.0,42.9,41.2,0.317,15.0,12,1
-20123,Aşağı Pınar durağı,Pınar Mahallesi,Kırklareli Merkez,41.7286,27.232379,67.5,0.0,42.7,41.5,0.29,15.0,12,1
-20124,23 Nisan durağı,Pınar Mahallesi,Kırklareli Merkez,41.729635,27.237668,67.2,0.0,42.2,42.6,0.247,15.0,12,1
-20026,Karagöz durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.732137,27.224687,64.7,0.0,69.0,43.3,0.237,8.6,84,4
-20067,Eski Adliye durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.732279,27.22361,64.2,0.09,77.4,43.2,0.166,7.5,72,3
+20119,Lozangrad durağı,Karakaş Mahallesi,Kırklareli Merkez,41.736044,27.218497,68.6,0.0,44.2,41.1,0.287,15.0,12,1
+20114,İstasyon durağı,İstasyon Mahallesi,Kırklareli Merkez,41.728729,27.213339,68.2,0.0,43.7,40.7,0.288,15.0,12,1
+20098,Cezaevi durağı,Bademlik Mahallesi,Kırklareli Merkez,41.747184,27.204578,67.6,0.0,42.9,42.9,0.18,15.0,12,1
+20092,BB-214,Bademlik Mahallesi,Kırklareli Merkez,41.737343,27.213461,67.6,0.0,42.8,41.2,0.317,15.0,12,1
+20123,Aşağı Pınar durağı,Pınar Mahallesi,Kırklareli Merkez,41.7286,27.232379,67.5,0.0,42.6,41.5,0.29,15.0,12,1
+20124,23 Nisan durağı,Pınar Mahallesi,Kırklareli Merkez,41.729635,27.237668,67.0,0.0,42.1,42.6,0.247,15.0,12,1
+20026,Karagöz durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.732137,27.224687,64.5,0.0,68.6,43.3,0.237,8.6,84,4
+20067,Eski Adliye durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.732279,27.22361,64.2,0.09,77.3,43.2,0.166,7.5,72,3
 20104,PK-303,Karakaş Mahallesi,Kırklareli Merkez,41.720348,27.21398,63.4,0.0,37.0,41.8,0.318,15.0,12,1
-20012,Hürriyet durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.715294,27.197858,62.8,0.0,73.8,41.7,0.252,7.5,24,1
-20024,KK-104,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728957,27.222187,62.5,0.0,73.1,43.6,0.183,7.5,72,3
-20025,Otogar durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.731147,27.223782,62.3,0.0,72.6,43.8,0.214,7.5,72,3
-20000,KK-117,Karacaibrahim Mahallesi,Kırklareli Merkez,41.731038,27.223436,61.9,0.0,71.7,43.3,0.176,7.5,72,3
-20086,BB-218,Yayla Mahallesi,Kırklareli Merkez,41.743698,27.223132,61.8,0.0,71.3,41.9,0.16,7.5,72,3
+20012,Hürriyet durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.715294,27.197858,62.7,0.0,73.7,41.7,0.252,7.5,24,1
+20086,BB-218,Yayla Mahallesi,Kırklareli Merkez,41.743698,27.223132,61.7,0.0,71.2,41.9,0.16,7.5,72,3
+20025,Otogar durağı,Karacaibrahim Mahallesi,Kırklareli Merkez,41.731147,27.223782,61.3,0.0,70.0,43.8,0.214,7.5,72,3
 20103,PK-302,Karakaş Mahallesi,Kırklareli Merkez,41.723398,27.215551,60.7,0.0,33.5,41.3,0.342,15.0,12,1
-20013,Kiraz durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.716718,27.196184,60.4,0.09,84.1,42.3,0.213,6.0,60,2
-20066,KK-116,Karakaş Mahallesi,Kırklareli Merkez,41.732697,27.222005,59.7,0.0,66.1,42.4,0.169,7.5,72,3
-20031,İnönü durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.741034,27.216842,59.6,0.0,57.8,41.7,0.19,8.6,84,4
-20032,KK-106,Demirtaş Mahallesi,Kırklareli Merkez,41.743901,27.218423,59.6,0.0,57.8,41.7,0.19,8.6,84,4
-20063,KK-114,Demirtaş Mahallesi,Kırklareli Merkez,41.737363,27.218118,58.8,0.0,56.1,41.6,0.231,8.6,84,4
-20029,Malazgirt durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.737649,27.21814,58.5,0.0,55.6,41.8,0.249,8.6,84,4
+20013,Kiraz durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.716718,27.196184,60.4,0.09,83.9,42.3,0.213,6.0,60,2
+20000,KK-117,Karacaibrahim Mahallesi,Kırklareli Merkez,41.731038,27.223436,60.3,0.0,67.7,43.3,0.176,7.5,72,3
+20024,KK-104,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728957,27.222187,59.9,0.0,66.7,43.6,0.183,7.5,72,3
+20066,KK-116,Karakaş Mahallesi,Kırklareli Merkez,41.732697,27.222005,59.6,0.0,66.0,42.4,0.169,7.5,72,3
+20031,İnönü durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.741034,27.216842,59.5,0.0,57.5,41.7,0.19,8.6,84,4
+20032,KK-106,Demirtaş Mahallesi,Kırklareli Merkez,41.743901,27.218423,59.5,0.0,57.5,41.7,0.19,8.6,84,4
+20063,KK-114,Demirtaş Mahallesi,Kırklareli Merkez,41.737363,27.218118,58.7,0.0,56.0,41.6,0.231,8.6,84,4
+20029,Malazgirt durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.737649,27.21814,58.5,0.0,55.5,41.8,0.249,8.6,84,4
 20047,KT-401,Atatürk Mahallesi,Kırklareli Merkez,41.751941,27.220729,57.9,0.0,62.0,43.3,0.169,7.5,24,1
-20033,Cumhuriyet durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.745074,27.219366,57.8,0.0,54.0,42.3,0.266,8.6,84,4
-20055,Kazım Karabekir durağı,Atatürk Mahallesi,Kırklareli Merkez,41.752717,27.221216,57.5,0.0,61.1,43.3,0.171,7.5,24,1
-20030,KK-105,Demirtaş Mahallesi,Kırklareli Merkez,41.738786,27.217305,57.5,0.0,53.5,41.5,0.218,8.6,84,4
-20062,KK-113,Bademlik Mahallesi,Kırklareli Merkez,41.738892,27.217005,57.4,0.0,53.3,41.1,0.208,8.6,84,4
-20048,KT-402,Atatürk Mahallesi,Kırklareli Merkez,41.753415,27.222663,57.0,0.0,59.9,43.4,0.174,7.5,24,1
-20049,KT-403,Atatürk Mahallesi,Kırklareli Merkez,41.755712,27.225647,57.0,0.0,59.9,43.4,0.174,7.5,24,1
-20060,10 Kasım durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.745148,27.219017,56.9,0.0,59.7,41.8,0.167,7.5,96,4
-20061,Fevzi Çakmak durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.742949,27.217414,56.9,0.0,59.7,41.8,0.167,7.5,96,4
+20055,Kazım Karabekir durağı,Atatürk Mahallesi,Kırklareli Merkez,41.752717,27.221216,57.6,0.0,61.2,43.3,0.171,7.5,24,1
+20033,Cumhuriyet durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.745074,27.219366,57.5,0.0,53.4,42.3,0.266,8.6,84,4
+20030,KK-105,Demirtaş Mahallesi,Kırklareli Merkez,41.738786,27.217305,57.5,0.0,53.4,41.5,0.218,8.6,84,4
+20062,KK-113,Bademlik Mahallesi,Kırklareli Merkez,41.738892,27.217005,57.4,0.0,53.2,41.1,0.208,8.6,84,4
+20048,KT-402,Atatürk Mahallesi,Kırklareli Merkez,41.753415,27.222663,57.0,0.0,60.0,43.4,0.174,7.5,24,1
+20049,KT-403,Atatürk Mahallesi,Kırklareli Merkez,41.755712,27.225647,57.0,0.0,60.0,43.4,0.174,7.5,24,1
+20060,10 Kasım durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.745148,27.219017,56.8,0.0,59.4,41.8,0.167,7.5,96,4
+20061,Fevzi Çakmak durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.742949,27.217414,56.8,0.0,59.4,41.8,0.167,7.5,96,4
 20007,KK-123,Karahıdır Mahallesi,Kırklareli Merkez,41.718661,27.202451,56.6,0.0,73.2,42.1,0.223,6.0,60,2
 20008,30 Ağustos durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.718439,27.199877,56.6,0.0,73.2,42.1,0.223,6.0,60,2
 20014,Şehit Er Şaban DUMAN,Karahıdır Mahallesi,Kırklareli Merkez,41.717732,27.198253,56.6,0.0,73.2,42.1,0.223,6.0,60,2
 20016,KK-101,Karahıdır Mahallesi,Kırklareli Merkez,41.718628,27.202722,56.6,0.0,73.2,42.1,0.223,6.0,60,2
 20053,KT-404,Atatürk Mahallesi,Kırklareli Merkez,41.75646,27.22602,56.6,0.0,58.9,43.7,0.192,7.5,24,1
 20054,KT-405,Atatürk Mahallesi,Kırklareli Merkez,41.755271,27.224492,56.6,0.0,58.9,43.7,0.192,7.5,24,1
-20027,Dingiloğlu durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735324,27.224808,56.3,0.0,51.1,41.7,0.27,8.6,84,4
+20027,Dingiloğlu durağı,Kocahıdır Mahallesi,Kırklareli Merkez,41.735324,27.224808,56.3,0.0,51.0,41.7,0.27,8.6,84,4
 20051,Hasan Tahsin durağı,Atatürk Mahallesi,Kırklareli Merkez,41.753546,27.22706,55.0,0.0,55.4,43.6,0.228,7.5,24,1
-20117,Festival durağı,İstasyon Mahallesi,Kırklareli Merkez,41.733645,27.212163,55.0,0.0,26.5,40.2,0.353,15.0,12,1
-20083,Zeynep Esin durağı,Yayla Mahallesi,Kırklareli Merkez,41.743033,27.226082,53.0,0.0,59.5,41.1,0.183,6.4,84,3
-20093,Adliye durağı,Bademlik Mahallesi,Kırklareli Merkez,41.737738,27.204615,52.5,0.0,50.1,44.2,0.282,7.5,24,1
-20085,BB-220,Yayla Mahallesi,Kırklareli Merkez,41.74381,27.223285,51.6,0.0,71.3,41.9,0.16,5.0,72,2
-20028,1 mayıs durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.736527,27.220758,51.5,0.0,59.7,41.9,0.186,6.0,60,2
-20015,Üzüm durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.718225,27.199752,51.3,0.0,59.1,40.9,0.32,6.0,60,2
-20001,KK-118,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728349,27.220316,51.3,0.0,59.1,42.1,0.198,6.0,60,2
-20002,İstiklal durağı,İstasyon Mahallesi,Kırklareli Merkez,41.727153,27.215669,51.0,0.0,58.5,41.7,0.195,6.0,60,2
-20003,KK-119,İstasyon Mahallesi,Kırklareli Merkez,41.725505,27.214212,51.0,0.0,58.5,41.7,0.195,6.0,60,2
+20117,Festival durağı,İstasyon Mahallesi,Kırklareli Merkez,41.733645,27.212163,54.9,0.0,26.5,40.2,0.353,15.0,12,1
+20083,Zeynep Esin durağı,Yayla Mahallesi,Kırklareli Merkez,41.743033,27.226082,53.0,0.0,59.4,41.1,0.183,6.4,84,3
+20093,Adliye durağı,Bademlik Mahallesi,Kırklareli Merkez,41.737738,27.204615,52.7,0.0,50.4,44.2,0.282,7.5,24,1
+20085,BB-220,Yayla Mahallesi,Kırklareli Merkez,41.74381,27.223285,51.6,0.0,71.2,41.9,0.16,5.0,72,2
+20028,1 mayıs durağı,Demirtaş Mahallesi,Kırklareli Merkez,41.736527,27.220758,51.5,0.0,59.6,41.9,0.186,6.0,60,2
+20015,Üzüm durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.718225,27.199752,51.2,0.0,58.9,40.9,0.32,6.0,60,2
+20002,İstiklal durağı,İstasyon Mahallesi,Kırklareli Merkez,41.727153,27.215669,51.0,0.0,58.4,41.7,0.195,6.0,60,2
+20003,KK-119,İstasyon Mahallesi,Kırklareli Merkez,41.725505,27.214212,51.0,0.0,58.4,41.7,0.195,6.0,60,2
 20004,KK-120,İstasyon Mahallesi,Kırklareli Merkez,41.723665,27.211486,50.7,0.0,57.6,42.0,0.225,6.0,60,2
 20005,KK-121,İstasyon Mahallesi,Kırklareli Merkez,41.722419,27.209464,50.7,0.0,57.6,42.0,0.225,6.0,60,2
 20006,KK-122,İstasyon Mahallesi,Kırklareli Merkez,41.719951,27.205351,50.7,0.0,57.6,42.0,0.225,6.0,60,2
-20084,Hastane Durağı,Yayla Mahallesi,Kırklareli Merkez,41.743252,27.225937,50.7,0.0,53.8,41.1,0.228,6.4,84,3
+20084,Hastane Durağı,Yayla Mahallesi,Kırklareli Merkez,41.743252,27.225937,50.6,0.0,53.7,41.1,0.228,6.4,84,3
 20019,DSİ,Karakaş Mahallesi,Kırklareli Merkez,41.722399,27.209841,50.0,0.0,56.0,42.1,0.237,6.0,60,2
 20020,Halil İbrahim AKTAŞ DURAĞI,Karakaş Mahallesi,Kırklareli Merkez,41.72413,27.212593,50.0,0.0,56.0,42.1,0.237,6.0,60,2
-20018,KK-102,Karakaş Mahallesi,Kırklareli Merkez,41.72076,27.207165,49.5,0.0,54.6,42.0,0.198,6.0,60,2
+20001,KK-118,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728349,27.220316,49.9,0.0,55.8,42.1,0.198,6.0,60,2
+20018,KK-102,Karakaş Mahallesi,Kırklareli Merkez,41.72076,27.207165,49.4,0.0,54.6,42.0,0.198,6.0,60,2
 20052,Sabiha Gökçen durağı,Atatürk Mahallesi,Kırklareli Merkez,41.755401,27.226424,48.3,0.0,41.5,43.3,0.329,7.5,24,1
 20064,KK-115,Karakaş Mahallesi,Kırklareli Merkez,41.736261,27.218901,48.0,0.0,35.7,40.8,0.324,8.6,84,4
-20056,Ali Rıza Efendi,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749997,27.219168,47.8,0.0,50.6,43.3,0.256,6.0,60,2
-20034,Sabahattin Ali durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.746805,27.219941,47.6,0.0,50.3,41.6,0.222,6.0,60,2
-20036,Çağdaş durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.748915,27.219621,47.6,0.0,50.3,41.6,0.222,6.0,60,2
-20037,Anafartalar durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749956,27.219459,47.6,0.0,50.3,41.6,0.222,6.0,60,2
+20056,Ali Rıza Efendi,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749997,27.219168,47.7,0.0,50.5,43.3,0.256,6.0,60,2
 20065,Özgürlük durağı,Karakaş Mahallesi,Kırklareli Merkez,41.73322,27.219015,47.6,0.0,35.0,40.7,0.307,8.6,84,4
-20023,KK-103,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728129,27.219816,47.2,0.0,49.3,41.3,0.253,6.0,60,2
+20034,Sabahattin Ali durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.746805,27.219941,47.5,0.0,50.1,41.6,0.222,6.0,60,2
+20036,Çağdaş durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.748915,27.219621,47.5,0.0,50.1,41.6,0.222,6.0,60,2
+20037,Anafartalar durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749956,27.219459,47.5,0.0,50.1,41.6,0.222,6.0,60,2
 20022,Orman İşletme durağı,Karakaş Mahallesi,Kırklareli Merkez,41.727049,27.215924,47.1,0.0,49.1,41.3,0.257,6.0,60,2
-20017,Yahya Kaptan durağı,Karakaş Mahallesi,Kırklareli Merkez,41.71959,27.205014,47.0,0.0,48.9,41.4,0.19,6.0,60,2
-20057,Zübeyde Hanım durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749059,27.219343,45.4,0.0,45.1,41.1,0.245,6.0,60,2
-20058,Gazi Mustafa Kemal durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.747722,27.219545,45.4,0.0,45.1,41.1,0.245,6.0,60,2
-20059,KK-112,Cumhuriyet Mahallesi,Kırklareli Merkez,41.746642,27.219708,45.4,0.0,45.1,41.1,0.245,6.0,60,2
-20070,BB-202,Doğu Mahallesi,Kırklareli Merkez,41.735305,27.241632,45.3,0.0,35.9,43.1,0.221,7.5,24,1
+20017,Yahya Kaptan durağı,Karakaş Mahallesi,Kırklareli Merkez,41.71959,27.205014,47.1,0.0,49.0,41.4,0.19,6.0,60,2
+20023,KK-103,Karacaibrahim Mahallesi,Kırklareli Merkez,41.728129,27.219816,47.0,0.0,48.9,41.3,0.253,6.0,60,2
+20070,BB-202,Doğu Mahallesi,Kırklareli Merkez,41.735305,27.241632,45.5,0.0,36.3,43.1,0.221,7.5,24,1
+20057,Zübeyde Hanım durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.749059,27.219343,45.3,0.0,44.9,41.1,0.245,6.0,60,2
+20058,Gazi Mustafa Kemal durağı,Cumhuriyet Mahallesi,Kırklareli Merkez,41.747722,27.219545,45.3,0.0,44.9,41.1,0.245,6.0,60,2
+20059,KK-112,Cumhuriyet Mahallesi,Kırklareli Merkez,41.746642,27.219708,45.3,0.0,44.9,41.1,0.245,6.0,60,2
 20009,19 Mayıs durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.719648,27.19505,44.5,0.0,67.2,42.8,0.214,3.8,96,2
-20045,KK-110,Cumhuriyet Mahallesi,Kırklareli Merkez,41.754837,27.216938,42.8,0.0,54.7,43.3,0.186,4.3,84,2
-20046,KK-111,Cumhuriyet Mahallesi,Kırklareli Merkez,41.752367,27.218183,42.8,0.0,54.7,43.3,0.186,4.3,84,2
-20035,KK-107,Cumhuriyet Mahallesi,Kırklareli Merkez,41.747944,27.219765,42.5,0.0,39.0,41.4,0.32,6.0,60,2
-20038,Naim Süleymanoğlu durağı,Atatürk Mahallesi,Kırklareli Merkez,41.752193,27.21861,42.2,0.0,53.0,43.1,0.175,4.3,84,2
-20039,KK-108,Atatürk Mahallesi,Kırklareli Merkez,41.753236,27.218132,42.2,0.0,53.0,43.1,0.175,4.3,84,2
-20011,Yurt durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.7195,27.193531,41.4,0.0,50.7,42.4,0.287,4.3,84,2
+20035,KK-107,Cumhuriyet Mahallesi,Kırklareli Merkez,41.747944,27.219765,42.5,0.0,38.9,41.4,0.32,6.0,60,2
+20011,Yurt durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.7195,27.193531,41.4,0.0,50.8,42.4,0.287,4.3,84,2
+20045,KK-110,Cumhuriyet Mahallesi,Kırklareli Merkez,41.754837,27.216938,41.1,0.0,50.1,43.3,0.186,4.3,84,2
+20046,KK-111,Cumhuriyet Mahallesi,Kırklareli Merkez,41.752367,27.218183,41.1,0.0,50.1,43.3,0.186,4.3,84,2
+20038,Naim Süleymanoğlu durağı,Atatürk Mahallesi,Kırklareli Merkez,41.752193,27.21861,40.8,0.0,49.2,43.1,0.175,4.3,84,2
+20039,KK-108,Atatürk Mahallesi,Kırklareli Merkez,41.753236,27.218132,40.8,0.0,49.2,43.1,0.175,4.3,84,2
 20010,Teknik Bilimler durağı,Karahıdır Mahallesi,Kırklareli Merkez,41.720155,27.193995,40.4,0.0,54.5,43.1,0.281,3.8,96,2
 20050,Ata durağı,Atatürk Mahallesi,Kırklareli Merkez,41.757152,27.226934,39.9,0.0,53.1,44.5,0.262,3.8,48,1
-20044,KK-109,Bademlik Mahallesi,Kırklareli Merkez,41.774475,27.207284,39.8,0.0,40.3,42.5,0.261,5.0,36,1
+20044,KK-109,Bademlik Mahallesi,Kırklareli Merkez,41.774475,27.207284,34.5,0.0,28.8,42.5,0.261,5.0,36,1
