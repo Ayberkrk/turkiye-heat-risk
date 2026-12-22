@@ -1,0 +1,64 @@
+{
+  "golgelik_sayisi": 4,
+  "aday_durak": 45,
+  "kapsanan_nufus": 2405,
+  "kapsanan_talep_payi": 0.1403,
+  "erisim_alanindaki_nufus": 89492,
+  "en_iyiye_gore_en_az_oran": 0.914,
+  "karsilastirma": {
+    "secim": {
+      "fayda": 5004,
+      "nufus": 2405,
+      "talep_payi": 0.1403
+    },
+    "en_riskli_duraklar": {
+      "fayda": 685,
+      "nufus": 2370,
+      "talep_payi": 0.013
+    },
+    "en_cok_seferli_duraklar": {
+      "fayda": 1295,
+      "nufus": 2487,
+      "talep_payi": 0.0411
+    }
+  },
+  "ayni_kalan_secim": {
+    "yurume_200_m": 0.75,
+    "yurume_400_m": 0.75,
+    "kus_ucusu_mesafe": 0.5,
+    "bekleme_agirligi_0.25": 0.75,
+    "bekleme_agirligi_0.75": 1.0,
+    "faaliyet_payi_0.0": 0.0,
+    "faaliyet_payi_0.5": 1.0,
+    "faaliyet_payi_1.0": 0.75
+  },
+  "sehir": "Eskişehir",
+  "yil": "2026",
+  "uretim_tarihi": "2026-12-22",
+  "tarifedeki_durak": 70,
+  "puanlanan_durak": 49,
+  "ilk_yuzde10_durak": 5,
+  "ilk_yuzde10_kararli_pay": 0.6,
+  "ayarlar": {
+    "start_hour": 11,
+    "end_hour": 17,
+    "max_wait_min": 15.0,
+    "wait_weight": 0.5,
+    "max_road_distance_m": 100.0,
+    "walk_m": 300.0,
+    "cell_m": 100.0,
+    "min_trips": 12,
+    "activity_share": 0.75
+  },
+  "sinirlamalar": [
+    "Yalnızca tramvay durakları puanlanır; otobüs tarifesi olmadığı için sonuç şehrin toplu taşımasını temsil etmez.",
+    "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
+    "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
+    "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
+    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
+  ],
+  "durak_turu": "tramvay",
+  "kaynak": "Tarife: ESTRAM tramvay GTFS'i, Ayberk Korkmaz tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
+  "resmi_tarife": false
+}

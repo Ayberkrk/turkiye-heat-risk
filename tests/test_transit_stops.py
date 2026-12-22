@@ -57,6 +57,64 @@ def test_wait_is_trip_weighted_half_headway_with_cap(tmp_path):
     assert service.loc["A", "bekleme_dk"] == pytest.approx((36 * 5 + 1 * 15) / 37)
 
 
+def test_same_departure_listed_twice_counts_once(tmp_path):
+    trips = [("t1", "1", "HI"), ("t2", "1", "HI")]
+    service = ts.stop_service(_write_gtfs(tmp_path / "g.zip", _trip("t1", 12) + _trip("t2", 12), trips))
+    assert service.set_index("durak_id").loc["A", "sefer_sayisi"] == 1
+
+
+def test_iett_format_blank_times_variants_and_broken_coordinates(tmp_path):
+    """Noktalı virgül, .csv, boş ara saatler, hat başına birden çok route_id, bozuk ondalık ayırıcı."""
+    tables = {
+        "stops": ["stop_id;stop_name;stop_lat;stop_lon", "A;A;410.191.700.005.564;286.843.529.999.755",
+                  "B;B;41.02;28.69", "C;C;41.03;28.70"],
+        "calendar": ["service_id;wednesday", "0;1"],
+        "routes": ["route_id;route_short_name;route_type", "10;34;3", "11;34;3"],
+        "trips": ["trip_id;route_id;service_id", "x;10;0", "y;11;0"],
+        # B'nin saati iki uç arasından: x için 10:55-11:15 -> 11:05 (pencere içinde), A pencere dışında.
+        "stop_times": ["trip_id;stop_id;stop_sequence;departure_time", "x;A;1;10:55:00", "x;B;2;", "x;C;3;11:15:00",
+                       "y;A;1;12:00:00", "y;B;2;", "y;C;3;12:20:00"],
+    }
+    with zipfile.ZipFile(tmp_path / "g.zip", "w") as archive:
+        for name, rows in tables.items():
+            archive.writestr(f"{name}.csv", "\ufeff" + "\n".join(rows))
+    service = ts.stop_service(tmp_path / "g.zip").set_index("durak_id")
+    assert service.loc["A", ["enlem", "boylam"]].tolist() == pytest.approx([41.0191700005564, 28.6843529999755])
+    assert service["sefer_sayisi"].to_dict() == {"A": 1, "B": 2, "C": 0}
+    assert service.loc["B", "hat_sayisi"] == 1
+
+
+def test_only_buses_count(tmp_path):
+    trips = [("t", "T", "HI"), ("b", "B", "HI")]
+    path = _write_gtfs(tmp_path / "g.zip", _trip("t", 12) + _trip("b", 13), trips, route_types={"T": 0})
+    assert ts.stop_service(path).set_index("durak_id").loc["A", "sefer_sayisi"] == 1
+    # Tramvay beslemesinde (Eskişehir) yalnızca tramvay kalır.
+    tram = ts.stop_service(_write_gtfs(tmp_path / "t.zip", _trip("t", 12) + _trip("b", 13) + _trip("b2", 14),
+                                       [*trips, ("b2", "B", "HI")], route_types={"T": 0}), route_type=ts.TRAM_ROUTE_TYPE)
+    assert tram.set_index("durak_id").loc["A", "sefer_sayisi"] == 1
+
+
+def test_degrees_repairs_both_broken_separator_forms():
+    values = pd.Series(["41.0191", "410.191.700.005.564", "409.385", "294.095", None])
+    assert ts._degrees(values)[:4].tolist() == pytest.approx([41.0191, 41.0191700005564, 40.9385, 29.4095])
+    assert np.isnan(ts._degrees(values)[4])
+
+
+def test_network_distance_changes_the_choice():
+    # Durak 0 kalabalığın 50 m karşısında ama arada dere var; durak 1 aynı kıyıda 200 m ötede.
+    lines = gpd.GeoDataFrame(geometry=[LineString([(0, 0), (2000, 0)]), LineString([(0, 50), (2000, 50)]),
+                                       LineString([(2000, 0), (2000, 50)])], crs=CRS)
+    stops = _stops([(0, 0), (200, 50)], [90, 60])
+    cells = gpd.GeoDataFrame({"nufus": [100.0]}, geometry=[Point(0, 50)], crs=CRS)
+    assert ts.select_shelters(stops, cells, 1)[0]["durak_id"].item() == "0"
+    network = ts.WalkNetwork.from_lines(lines, CRS)
+    assert ts.select_shelters(stops, cells, 1, network=network)[0]["durak_id"].item() == "1"
+
+
+def test_default_count_is_a_tenth_of_candidates_up_to_fifty():
+    assert [stop_heat.default_count(n) for n in (4, 111, 4000)] == [1, 11, 50]
+
+
 def test_gtfs_without_weekday_surface_service_is_an_error(tmp_path):
     with pytest.raises(ValueError, match="hafta içi"):
         ts.stop_service(_write_gtfs(tmp_path / "g.zip", _trip("p", 12), [("p", "1", "PZ")]))
@@ -148,6 +206,22 @@ def test_demand_cells_do_not_double_count_overlapping_roads():
     assert cells["nufus"].sum() == pytest.approx(4900)
 
 
+def _write_osm(path):
+    """OGR'nin okuduğu küçük OSM dosyası: 100 m aralıklı doğu-batı sokakları, iki dik sokak, bir hastane."""
+    xs, ys = range(500000, 501001, 250), range(4250000, 4252000, 100)
+    wgs = gpd.GeoSeries([Point(x, y) for y in ys for x in xs], crs=CRS).to_crs("EPSG:4326")
+    node = lambda row, column: row * len(xs) + column + 1  # noqa: E731
+    text = [f'<node id="{i + 1}" version="1" lat="{p.y:.7f}" lon="{p.x:.7f}">'
+            + ('<tag k="amenity" v="hospital"/>' if i == 7 else "") + "</node>" for i, p in enumerate(wgs)]
+    ways = [[node(r, c) for c in range(len(xs))] for r in range(len(ys))]
+    ways += [[node(r, c) for r in range(len(ys))] for c in (0, 2)]
+    for k, refs in enumerate(ways):
+        text.append(f'<way id="{k + 1}" version="1">' + "".join(f'<nd ref="{r}"/>' for r in refs)
+                    + '<tag k="highway" v="residential"/></way>')
+    path.write_text('<?xml version="1.0"?><osm version="0.6">' + "".join(text) + "</osm>", encoding="utf-8")
+    return path
+
+
 def test_command_writes_all_outputs(monkeypatch, tmp_path):
     proc = tmp_path / "proc"
     proc.mkdir()
@@ -157,6 +231,7 @@ def test_command_writes_all_outputs(monkeypatch, tmp_path):
                         population_adapter_path="unused")
     monkeypatch.setattr("stop_heat.city_data_proc", lambda city_id: proc)
     monkeypatch.setattr("stop_heat.load_city_config", lambda city_id: config)
+    monkeypatch.setattr("stop_heat.resolve_pbf_path", lambda city_id: _write_osm(tmp_path / "sokaklar.osm"))
     table = _stop_table([(500500, 4250000 + 400 * k) for k in range(4)])
     points = [(f"S{k}", r.enlem, r.boylam) for k, r in enumerate(table.itertuples())] + [("SON", 38.0, 26.0)]
     times = [(f"t{i}", f"{11 + i // 4}:{(i % 4) * 15:02d}:00", s, n)
@@ -171,4 +246,6 @@ def test_command_writes_all_outputs(monkeypatch, tmp_path):
     assert np.allclose(chosen["enlem"], located["enlem"], atol=1e-5)
     summary = json.loads((tmp_path / "out" / "ozet.json").read_text(encoding="utf-8"))
     assert summary["puanlanan_durak"] == 4 and summary["sinirlamalar"]
+    assert set(summary["ayni_kalan_secim"]) >= {"yurume_200_m", "kus_ucusu_mesafe", "faaliyet_payi_0.0"}
+    assert 0 < summary["kapsanan_talep_payi"] <= 1
     assert "hangi durağa gölgelik" in (tmp_path / "out" / "index.html").read_text(encoding="utf-8")

@@ -1,0 +1,64 @@
+{
+  "golgelik_sayisi": 50,
+  "aday_durak": 1803,
+  "kapsanan_nufus": 63110,
+  "kapsanan_talep_payi": 0.2466,
+  "erisim_alanindaki_nufus": 968724,
+  "en_iyiye_gore_en_az_oran": 0.905,
+  "karsilastirma": {
+    "secim": {
+      "fayda": 126424,
+      "nufus": 63110,
+      "talep_payi": 0.2466
+    },
+    "en_riskli_duraklar": {
+      "fayda": 27992,
+      "nufus": 49987,
+      "talep_payi": 0.0343
+    },
+    "en_cok_seferli_duraklar": {
+      "fayda": 35178,
+      "nufus": 33400,
+      "talep_payi": 0.079
+    }
+  },
+  "ayni_kalan_secim": {
+    "yurume_200_m": 0.4,
+    "yurume_400_m": 0.46,
+    "kus_ucusu_mesafe": 0.36,
+    "bekleme_agirligi_0.25": 0.8,
+    "bekleme_agirligi_0.75": 0.84,
+    "faaliyet_payi_0.0": 0.18,
+    "faaliyet_payi_0.5": 0.88,
+    "faaliyet_payi_1.0": 0.94
+  },
+  "sehir": "Gaziantep",
+  "yil": "2026",
+  "uretim_tarihi": "2026-12-22",
+  "tarifedeki_durak": 3244,
+  "puanlanan_durak": 2042,
+  "ilk_yuzde10_durak": 205,
+  "ilk_yuzde10_kararli_pay": 0.707,
+  "ayarlar": {
+    "start_hour": 11,
+    "end_hour": 17,
+    "max_wait_min": 15.0,
+    "wait_weight": 0.5,
+    "max_road_distance_m": 100.0,
+    "walk_m": 300.0,
+    "cell_m": 100.0,
+    "min_trips": 12,
+    "activity_share": 0.75
+  },
+  "sinirlamalar": [
+    "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
+    "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
+    "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
+    "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
+    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
+  ],
+  "durak_turu": "otobüs",
+  "kaynak": "Tarife: Gaziantep Büyükşehir Belediyesi Açık Veri Portalı.",
+  "resmi_tarife": true
+}

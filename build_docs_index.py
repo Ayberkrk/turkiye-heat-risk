@@ -103,6 +103,20 @@ def _is_current(stats: dict) -> bool:
     return stats.get("formula_version") == HVI_FORMULA_VERSION
 
 
+def _has_stop_map(city_id: str) -> bool:
+    return (DOCS_DIR / city_id / "duraklar" / "index.html").exists()
+
+
+def _stop_map_note(cities: list[dict]) -> str:
+    """Durak haritası olan şehirlere doğrudan bağlantı veren paragraf (bkz. stop_heat.py)."""
+    links = [f'<a href="./{quote(c["city_id"], safe="_")}/duraklar/">{escape(c["name"])}</a>'
+             for c in cities if _has_stop_map(c["city_id"])]
+    if not links:
+        return ""
+    return ('<p class="aciklama"><b>Durak ısı riski ve gölgelik yer seçimi:</b> hangi durakta beklemek en riskli, '
+            f'sınırlı sayıda gölgelik nereye konmalı? {len(links)} şehir: {", ".join(links)}.</p>')
+
+
 def _city_card(stats: dict) -> str:
     years = ", ".join(escape(year) for year in stats["years"])
     top_mahalle = stats.get("top_risk_mahalle") or "Bilinmiyor"
@@ -124,6 +138,8 @@ def _city_card(stats: dict) -> str:
     # İndirme bağlantıları yalnızca paket üretilmişse gösterilir (bkz.
     # core/export.py); eski formülle kalan haritaların paketi yoktur.
     links = [f'<a href="./{city_id}/index.html">Harita</a>']
+    if _has_stop_map(stats["city_id"]):
+        links.append(f'<a href="./{city_id}/duraklar/">Durak haritası</a>')
     if (DOCS_DIR / stats["city_id"] / "indir" / "ozet.html").exists():
         links += [
             f'<a href="./{city_id}/indir/ozet.html">Özet rapor</a>',
@@ -199,6 +215,7 @@ tıklayarak yol bazlı interaktif haritayı açabilirsiniz.</p>
 ve yazdırılabilir bir özet indirilebilir. Veri ODbL 1.0 (OpenStreetMap
 türevi), kod MIT lisanslıdır. Yöntem, sınırlamalar ve kod:
 <a href="{REPO_URL}">GitHub</a>.</p>
+{_stop_map_note(cities)}
 <div class="arama">
 <label for="sehir-arama">Şehir ara</label>
 <input id="sehir-arama" type="search" placeholder="Şehir adı" autocomplete="off">

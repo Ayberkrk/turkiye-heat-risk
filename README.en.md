@@ -682,13 +682,19 @@ effect of this is unknown.
 ## Transit stop heat risk and shelter siting
 
 The HVI scores roads, but the person exposed for longest is the passenger waiting at
-a stop. `stop_heat.py` combines the HVI with an official GTFS timetable. The first
-city is İzmir (ESHOT buses): [map](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/),
-[all stops](docs/izmir/duraklar/duraklar.csv),
-[50 proposed stops](docs/izmir/duraklar/golgelik_onerisi.csv).
+a stop. `stop_heat.py` combines the HVI with a bus timetable (GTFS). 15 cities have a map:
+
+- **Official timetable:** [İzmir](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/), [İstanbul (Fatih)](https://ayberkrk.github.io/turkiye-heat-risk/istanbul/duraklar/), [Konya](https://ayberkrk.github.io/turkiye-heat-risk/konya/duraklar/), [Gaziantep](https://ayberkrk.github.io/turkiye-heat-risk/gaziantep/duraklar/)
+- **Community timetable** ([kk-gtfs](https://github.com/Egezenn/kk-gtfs), from Kentkart data, CC0): [Adana](https://ayberkrk.github.io/turkiye-heat-risk/adana/duraklar/), [Antalya](https://ayberkrk.github.io/turkiye-heat-risk/antalya/duraklar/), [Burdur](https://ayberkrk.github.io/turkiye-heat-risk/burdur/duraklar/), [Düzce](https://ayberkrk.github.io/turkiye-heat-risk/duzce/duraklar/), [Erzurum](https://ayberkrk.github.io/turkiye-heat-risk/erzurum/duraklar/), [Kastamonu](https://ayberkrk.github.io/turkiye-heat-risk/kastamonu/duraklar/), [Kırklareli](https://ayberkrk.github.io/turkiye-heat-risk/kirklareli/duraklar/), [Kocaeli](https://ayberkrk.github.io/turkiye-heat-risk/kocaeli/duraklar/), [Muğla](https://ayberkrk.github.io/turkiye-heat-risk/mugla/duraklar/), [Ordu](https://ayberkrk.github.io/turkiye-heat-risk/ordu/duraklar/)
+- **Tram timetable:** [Eskişehir](https://ayberkrk.github.io/turkiye-heat-risk/eskisehir/duraklar/), compiled for the ESTRAM lines in this project, not an
+  official GTFS feed. There is no bus timetable, so only tram stops are scored.
+
+Each `docs/<city>/duraklar/` folder holds all stops (`duraklar.csv`), the proposed
+stops (`golgelik_onerisi.csv`) and the measurements (`ozet.json`).
 
 ```bash
-python stop_heat.py --city izmir --count 50
+python stop_heat.py --city izmir
+python build_docs_index.py   # home page link after adding a city
 ```
 
 **Stop risk (0-100)** is the geometric mean of the HVI of the nearest road and the
@@ -696,29 +702,52 @@ average weekday wait between 11:00 and 17:00. The wait is half the headway per r
 (at most 15 minutes), weighted by trips. The last stop of a trip is not counted,
 because passengers only alight there.
 
-**Siting** is a weighted maximum coverage problem: each resident benefits by the
-highest risk among the sheltered stops within 300 m, and the total is maximised.
-Stops with fewer than two departures per hour are not candidates. A greedy method
-finds the solution and a Lagrangian relaxation bounds its distance from the optimum.
+**Demand** is 75% daytime activity and 25% resident population nearby. Activity is estimated
+from schools, hospitals, workplaces, shops and interchanges in OSM (`core/activity.py`).
+`--activity-share` changes the share.
 
-| İzmir, 50 shelters | Residents within 300 m |
-|---|---|
-| **Selection** (at least 93% of the optimum) | **~458,000** |
-| 50 candidate stops with most departures | ~126,000 |
-| 50 candidate stops with highest risk | ~91,000 |
+The share was tested against 2025 weekday passages at 185 rail stations in İstanbul
+([İBB Open Data Portal](https://data.ibb.gov.tr/dataset/rayli-sistemler-istasyon-bazli-yolcu-ve-yolculuk-sayilari),
+`tools/calibrate_activity.py`). The table shows how well the model explains stations in
+districts it was not fitted on (600 m walking area):
 
-**Robustness.** With a wait weight of 0.25-0.75 or a wait cap of 10-20 minutes, 35-43
-of the 50 stops stay the same. With a walking distance of 200 or 400 m only 9-18 do,
-while Karabağlar and Buca make up most of the selection in every trial. Read the list
-as priority areas, not as exact stops. 57% of the top 10% riskiest stops stay there
-when the weight changes (`kararlilik` column).
+| Activity share | 0 | 0.25 | 0.50 | **0.75** | 1 |
+|---|---|---|---|---|---|
+| R² | 0.04 | 0.16 | 0.23 | **0.26** | 0.20 |
 
-**Limitations.** Stop-level boardings are not open data, so demand is the resident
-population nearby; interchanges and business districts are understated. Existing
-shelters are unknown, so proposals need a field check. Waits are estimated from the
-timetable and walking distance is a straight line. OSM stops may be too sparse for
-this analysis (about 120 bus stops in Eskişehir), so a new city needs an official
-GTFS feed: `--gtfs file.zip` or an entry in `GTFS_FEEDS`.
+The best fit is 0.92-0.95 (95% interval 0.62-1.00). Bus stops may depend more on housing than
+rail stations do, and OSM may be less complete in other cities, so 0.75, on the lower side of
+the interval, is used. R² is low: residents and activity explain only a quarter of the
+variation between stations.
+
+**Siting** is a weighted maximum coverage problem: demand benefits by the highest risk
+among the sheltered stops within a 300 m walk on the OSM street network, and the total
+is maximised. Stops with fewer than two departures per hour are not candidates. A greedy
+method finds the solution and a Lagrangian relaxation bounds its distance from the
+optimum. There are 50 shelters, or a tenth of the candidate stops in small cities.
+
+| İzmir, 50 shelters | Demand covered | Residents within a 300 m walk |
+|---|---|---|
+| **Selection** (at least 78% of the optimum) | **13.8%** | **~144,000** |
+| 50 candidate stops with most departures | 3.6% | ~51,000 |
+| 50 candidate stops with highest risk | 1.0% | ~59,000 |
+
+The network walk reaches about 40% of the area of a straight-line 300 m circle, so the
+~458,000 residents reported in the first version were too optimistic.
+
+**Robustness.** In İzmir 76-86% of the selection stays the same with a wait weight of
+0.25-0.75 or an activity share of 0.5-1. Only 30-34% does with a walking distance of 200 or
+400 m, and 12% when demand is residents only. Read the list as priority areas, not as exact
+stops (28 of the 50 proposals in İzmir are in Konak, Buca and Karabağlar). Every city's
+shares are in the `ayni_kalan_secim` field of `ozet.json`.
+
+**Limitations.** Bus boardings per stop are not open data; the activity share is carried over
+from rail stations and untested outside İstanbul. Activity is understated where OSM is
+incomplete. Only bus stops are scored, except in Eskişehir. Existing shelters are unknown,
+so proposals need a field check. Waits are estimated from the timetable. Scores are scaled within each city and do not compare
+cities. A new city needs a GTFS feed: `--gtfs file.zip` or an entry in `GTFS_FEEDS`;
+OSM stops are too sparse in most cities.
+
 
 ## 2020 → 2026: Findings
 
@@ -988,6 +1017,8 @@ turkiye-heat-risk/
 │   │   ├── sensitivity.py     #   road buffer sensitivity and 2020-2026 Shapley decomposition
 │   │   ├── export.py          #   city data package
 │   │   ├── osm_amenities.py   #   health/green space/building layers (from OSM)
+│   │   ├── walk_network.py    #   walking distance on the OSM network
+│   │   ├── activity.py        #   daytime activity from OSM
 │   │   ├── hvi.py             #   multi-component HVI computation
 │   │   ├── map_builder.py     #   interactive Folium map (offline + hosting version)
 │   │   ├── night_lst.py       #   optional: neighbourhood-scale MODIS night heat island layer

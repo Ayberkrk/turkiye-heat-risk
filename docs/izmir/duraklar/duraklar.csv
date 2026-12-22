@@ -3799,7 +3799,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 51293,Çınar,Gödence Mahallesi,Seferihisar,38.2743,26.9218,57.1,0.0,29.1,41.5,0.384,15.0,2,1
 51294,Akasya,Gödence Mahallesi,Seferihisar,38.272537,26.920707,57.1,0.0,29.1,41.5,0.384,15.0,2,1
 51295,Akasya,Gödence Mahallesi,Seferihisar,38.272682,26.920713,57.1,0.0,29.1,41.5,0.384,15.0,2,1
-51299, Beyler Yol ayrımı,Gödence Mahallesi,Seferihisar,38.271173,26.919759,57.1,0.0,29.1,41.5,0.384,15.0,2,1
+51299,Beyler Yol ayrımı,Gödence Mahallesi,Seferihisar,38.271173,26.919759,57.1,0.0,29.1,41.5,0.384,15.0,2,1
 20097,Eski Sinema,Balatçık Mahallesi,Çiğli,38.515859,27.042617,57.1,0.0,41.7,45.8,0.154,10.8,191,13
 31898,Yasemin,Egemenlik Mahallesi,Bornova,38.4159,27.2424,57.1,0.0,29.1,46.1,0.133,15.0,11,1
 31899,Yasemin,Egemenlik Mahallesi,Bornova,38.4158,27.2424,57.1,0.0,29.1,46.1,0.133,15.0,10,1
@@ -4155,7 +4155,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 21583,Seyrek Belediyesi,İnönü Mahallesi,Menemen,38.578292,26.978718,55.6,0.0,37.8,42.8,0.14,11.2,47,4
 21585,Kumtepe,İnönü Mahallesi,Menemen,38.57927,26.97731,55.6,0.0,37.8,42.8,0.14,11.2,47,4
 51297,Gödence Meydan,Gödence Mahallesi,Seferihisar,38.2699,26.9183,55.6,0.0,27.3,40.4,0.256,15.0,2,1
-51298, Beyler Yol ayrımı,Gödence Mahallesi,Seferihisar,38.270973,26.919748,55.6,0.0,27.3,40.4,0.256,15.0,2,1
+51298,Beyler Yol ayrımı,Gödence Mahallesi,Seferihisar,38.270973,26.919748,55.6,0.0,27.3,40.4,0.256,15.0,2,1
 10545,Oyak Sitesi Son Durak,Fahrettin Altay Mahallesi,Karabağlar,38.3917,27.0676,55.6,0.0,27.3,38.6,0.392,15.0,5,1
 11908,Yeşildere Cami,Ballıkuyu Mahallesi,Konak,38.413534,27.154217,55.6,0.0,54.6,45.0,0.224,7.8,25,2
 41040,Başpınar,Kırklar Mahallesi,Buca,38.305374,27.305934,55.6,0.0,27.3,44.3,0.302,15.0,2,1
@@ -4964,6 +4964,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 50384,Otoban Kavşağı,Kahramandere Mahallesi,Güzelbahçe,38.3662,26.8739,51.0,0.0,28.2,42.0,0.163,12.1,89,10
 30140,Üçüncü Sanayi,Çınarlı Mahallesi,Konak,38.4458,27.181,51.0,0.0,38.2,45.3,0.109,9.2,188,14
 30492,Egemenlik,Yeşilova Mahallesi,Bornova,38.436139,27.208115,51.0,0.0,38.9,43.4,0.173,9.0,20,1
+50175,Teleferik,Teleferik Mahallesi,Balçova,38.387616,27.042901,51.0,0.0,38.0,41.9,0.193,9.2,70,5
 30344,Terbay,Naldöken Mahallesi,Bornova,38.4558,27.2572,51.0,0.0,35.3,45.3,0.193,9.9,79,5
 21406,Asarlık Giriş,Ulus Mahallesi,Menemen,38.58218,27.0693,51.0,0.0,39.6,43.9,0.188,8.9,83,5
 23989,Havacılık Lisesi,Ulus Mahallesi,Menemen,38.580895,27.067608,51.0,0.0,39.6,43.9,0.188,8.9,83,5
@@ -5116,6 +5117,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 50526,Kalabak,Kalabak Mahallesi,Urla,38.355128,26.807055,50.2,0.0,25.5,38.3,0.209,12.9,14,1
 10687,Havalimanı,Sevgi Mahallesi,Gaziemir,38.295371,27.140364,50.2,0.0,27.5,45.7,0.166,12.0,30,2
 50402,Yelki Villakent,Mustafa Kemal Paşa Mahallesi,Güzelbahçe,38.331258,26.863378,50.2,0.0,28.9,40.4,0.175,11.5,64,7
+50020,Dokuz Eylül Hastanesi İstasyon,Korutürk Mahallesi,Balçova,38.39413,27.039401,50.2,0.0,28.4,43.3,0.232,11.7,207,21
 23261,Akkoç,Gazi Mustafa Kemal Mahallesi,Menemen,38.58186,26.97134,50.2,0.0,29.8,41.2,0.22,11.2,47,4
 32240,Çınar,Meriç Mahallesi,Bornova,38.420601,27.1824,50.2,0.0,21.2,42.9,0.222,15.0,10,1
 50709,Çardak,İçmeler Mahallesi,Urla,38.309052,26.688359,50.2,0.0,21.2,38.5,0.262,15.0,25,8
@@ -5369,6 +5371,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 31200,Birlik Sitesi,Osmangazi Mahallesi,Bayraklı,38.47095,27.19615,48.7,0.0,42.2,44.1,0.237,7.5,24,1
 10233,Koruluk,Selçuk Mahallesi,Konak,38.4125,27.1313,48.6,0.0,28.7,38.9,0.221,10.8,71,5
 50120,Begonya,Kalabak Mahallesi,Urla,38.3585,26.8146,48.6,0.0,22.2,37.7,0.156,13.5,20,4
+50199,Korutürk,Korutürk Mahallesi,Balçova,38.393362,27.038132,48.6,0.0,31.6,43.1,0.265,9.9,67,6
 10213,Çankaya,Akdeniz Mahallesi,Konak,38.4235,27.1375,48.6,0.0,42.1,42.9,0.086,7.5,44,2
 20194,Bostanlı Pazaryeri,Atakent Mahallesi,Karşıyaka,38.4606,27.0869,48.6,0.0,21.6,39.7,0.303,13.8,163,16
 11886,Aziziye Parkı,Kocakapı Mahallesi,Konak,38.420312,27.152501,48.6,0.0,42.1,42.7,0.199,7.5,24,1
@@ -5403,7 +5406,6 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 30688,Şen,Kemalpaşa Mahallesi,Bornova,38.4344,27.2784,48.3,0.0,28.3,43.7,0.147,10.8,71,5
 22023,Tarihi Su Kemeri,Evka-2 Mahallesi,Çiğli,38.5022,27.084,48.3,0.0,19.3,42.2,0.364,15.0,6,1
 30384,Karaçam Giriş,Karaçam Mahallesi,Bornova,38.508899,27.269629,48.3,0.0,19.3,41.8,0.209,15.0,2,1
-50020,Dokuz Eylül Hastanesi İstasyon,Korutürk Mahallesi,Balçova,38.39413,27.039401,48.3,0.0,28.4,43.3,0.232,10.7,225,21
 40894,Tınaztepe Yerleşke Son Durak,Adatepe Mahallesi,Buca,38.368654,27.210809,48.3,0.0,35.4,42.7,0.205,8.7,242,13
 30136,Stadyum İstasyon,Çınar Mahallesi,Bornova,38.4415,27.18,48.3,0.0,26.2,43.3,0.22,11.5,91,7
 21420,Astsubay Lojmanları,9 Eylül Mahallesi,Menemen,38.53707,27.032883,48.3,0.0,35.8,44.5,0.258,8.6,92,5
@@ -5662,7 +5664,6 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 31841,Bahçeşehir Koleji,Kazımdirik Mahallesi,Bornova,38.4446,27.2019,46.0,0.0,32.4,42.2,0.158,8.6,21,1
 16080,Uzundere Yol Ayrımı,Uzundere Mahallesi,Karabağlar,38.347478,27.099284,46.0,0.0,40.3,46.5,0.246,6.9,39,2
 50003,Üçkuyular İskele Son Durak,Bahçelerarası Mahallesi,Balçova,38.405053,27.069047,46.0,0.0,19.3,43.9,0.173,13.5,20,2
-50175,Teleferik,Teleferik Mahallesi,Balçova,38.387616,27.042901,46.0,0.0,38.0,41.9,0.193,7.3,88,5
 30532,Duyar,Egemenlik Mahallesi,Bornova,38.424933,27.23923,46.0,0.0,37.1,45.6,0.097,7.5,24,1
 31533,Öğretmen Evi,Mansuroğlu Mahallesi,Bayraklı,38.4563,27.1883,46.0,0.0,43.4,41.6,0.144,6.4,28,1
 40130,Mimarlık Fakültesi,Adatepe Mahallesi,Buca,38.3684,27.2066,45.9,0.0,29.5,41.0,0.262,9.3,97,5
@@ -5805,10 +5806,10 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 41395,Turizm Fakültesi,Adatepe Mahallesi,Buca,38.381339,27.223478,43.6,0.0,24.0,42.4,0.195,10.0,18,1
 31505,Gökdere Vadi,Gökdere Mahallesi,Bornova,38.388442,27.236342,43.6,0.0,14.7,40.9,0.24,15.0,10,1
 31506,Gökdere Vadi,Gökdere Mahallesi,Bornova,38.388755,27.236441,43.6,0.0,14.7,40.9,0.24,15.0,10,1
-50199,Korutürk,Korutürk Mahallesi,Balçova,38.393362,27.038132,43.6,0.0,31.6,43.1,0.265,7.8,85,6
 31241,Ali İhsan Bey,Atatürk Mahallesi,Bornova,38.47618,27.20285,43.5,0.0,32.7,42.4,0.173,7.5,72,3
 31242,Ali İhsan Bey,Atatürk Mahallesi,Bornova,38.4756,27.20297,43.5,0.0,32.7,42.4,0.173,7.5,72,3
 30726,Dostlar,Kavaklıdere Mahallesi,Bornova,38.4492,27.312,43.5,0.0,21.6,41.1,0.156,10.9,33,2
+50001,Üçkuyular İskele Son Durak,Bahçelerarası Mahallesi,Balçova,38.404997,27.069271,43.5,0.0,19.3,43.9,0.173,12.0,30,3
 50071,Camcı,Maltepe Mahallesi,Güzelbahçe,38.3816,26.9135,43.5,0.0,18.1,38.3,0.241,12.7,91,11
 10037,Konak,Konak Mahallesi,Konak,38.416633,27.126987,43.5,0.0,17.7,41.2,0.242,12.9,21,2
 24264,Düğün Salonu,29 Ekim Mahallesi,Menemen,38.551911,27.026416,43.4,0.0,22.6,42.6,0.309,10.5,66,5
@@ -6229,6 +6230,7 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 31485,Şehit Erkan Er Ortaokulu,Evka 3 Mahallesi,Bornova,38.4654,27.2516,36.5,0.0,14.2,41.9,0.358,10.6,96,6
 20022,Bostanlı İskele,Bostanlı Mahallesi,Karşıyaka,38.453344,27.097673,36.4,0.0,13.1,36.9,0.058,11.2,16,1
 31430,Öğretmen Evleri,Evka 3 Mahallesi,Bornova,38.4691,27.2393,36.4,0.0,15.2,42.5,0.334,10.0,18,1
+50186,Dokuz Eylül Deniz Bilimleri,Bahçelerarası Mahallesi,Balçova,38.4082,27.043601,36.4,0.0,12.1,41.6,0.437,11.9,29,3
 51910,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398638,27.06632,36.4,0.0,8.6,42.9,0.338,15.0,10,1
 51911,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398573,27.06623,36.4,0.0,8.6,42.9,0.338,15.0,9,1
 51912,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398462,27.066078,36.4,0.0,8.6,42.9,0.338,15.0,1,1
@@ -6281,11 +6283,11 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 31482,Bornova Tenis Kulübü,Evka 3 Mahallesi,Bornova,38.4657,27.2398,35.3,0.0,15.8,43.2,0.367,9.0,120,6
 31353,Yıldıztepe,İnönü Mahallesi,Bornova,38.47868,27.21281,35.3,0.0,38.7,43.1,0.149,3.9,46,1
 31351,İnönü,İnönü Mahallesi,Bornova,38.4768,27.214875,35.2,0.0,38.6,43.0,0.131,3.9,46,1
+50187,Dokuz Eylül Deniz Bilimleri,Bahçelerarası Mahallesi,Balçova,38.4083,27.043801,35.2,0.0,12.1,41.6,0.437,11.1,23,2
 30557,Bornova Anadolu Lisesi,Kazımdirik Mahallesi,Bornova,38.447201,27.2193,35.2,0.0,14.7,41.5,0.381,9.5,41,3
 32423,Seyit Şanlı Anadolu Lisesi,Atatürk Mahallesi,Bornova,38.481854,27.204101,35.2,0.0,20.0,42.3,0.281,7.4,104,5
 51909,Özbek Çamlı,Özbek Mahallesi,Urla,38.386664,26.678329,35.1,0.0,7.7,36.8,0.43,15.0,1,1
 31771,Evka 3 Aktarma Merkezi,Erzene Mahallesi,Bornova,38.465875,27.228779,35.1,0.0,16.4,43.9,0.275,8.6,33,3
-50001,Üçkuyular İskele Son Durak,Bahçelerarası Mahallesi,Balçova,38.404997,27.069271,35.0,0.0,19.3,43.9,0.173,7.5,48,3
 31490,Kardelen,Evka 3 Mahallesi,Bornova,38.469,27.2488,35.0,0.0,15.3,41.5,0.362,9.1,33,2
 20032,Bostanlı İskele,Bostanlı Mahallesi,Karşıyaka,38.453489,27.097641,34.9,0.0,13.1,36.9,0.058,10.3,35,2
 50067,Maltepe,Maltepe Mahallesi,Güzelbahçe,38.3838,26.9205,34.9,0.0,9.8,35.8,0.271,12.7,91,11
@@ -6381,11 +6383,9 @@ durak_id,durak_adi,mahalle_adi,ilce_adi,enlem,boylam,durak_riski,kararlilik,hvi,
 31498,Umut,Evka 3 Mahallesi,Bornova,38.47366,27.255501,29.3,0.0,16.7,42.6,0.304,5.7,63,2
 51923,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398396,27.066426,29.3,0.0,8.6,42.9,0.338,9.5,19,1
 31500,Sevgi,Evka 3 Mahallesi,Bornova,38.4739,27.2539,29.3,0.0,16.7,42.5,0.287,5.7,63,2
-50186,Dokuz Eylül Deniz Bilimleri,Bahçelerarası Mahallesi,Balçova,38.4082,27.043601,29.1,0.0,12.1,41.6,0.437,7.3,47,3
 30013,Bornova Metro,Kazımdirik Mahallesi,Bornova,38.458727,27.214644,28.6,0.0,23.2,43.9,0.172,4.0,45,1
 51917,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398433,27.06626,28.6,0.0,8.6,42.9,0.338,9.0,20,1
 51918,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.398306,27.066082,27.4,0.0,8.6,42.9,0.338,8.2,22,1
-50187,Dokuz Eylül Deniz Bilimleri,Bahçelerarası Mahallesi,Balçova,38.4083,27.043801,27.0,0.0,12.1,41.6,0.437,6.2,41,2
 31276,Büyük Park,Erzene Mahallesi,Bornova,38.4619,27.217584,26.8,0.0,10.4,40.1,0.361,6.8,112,7
 51921,Fahrettin Altay Aktarma Merkezi,Bahçelerarası Mahallesi,Balçova,38.39849,27.066551,26.3,0.0,8.6,42.9,0.338,7.5,24,1
 32203,Kavaklıdere Çıkış,Kavaklıdere Mahallesi,Bornova,38.451604,27.320613,25.8,0.0,13.2,40.0,0.264,5.2,69,2

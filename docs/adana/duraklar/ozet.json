@@ -1,0 +1,64 @@
+{
+  "golgelik_sayisi": 50,
+  "aday_durak": 2114,
+  "kapsanan_nufus": 27755,
+  "kapsanan_talep_payi": 0.2067,
+  "erisim_alanindaki_nufus": 753122,
+  "en_iyiye_gore_en_az_oran": 0.872,
+  "karsilastirma": {
+    "secim": {
+      "fayda": 77042,
+      "nufus": 27755,
+      "talep_payi": 0.2067
+    },
+    "en_riskli_duraklar": {
+      "fayda": 13871,
+      "nufus": 26372,
+      "talep_payi": 0.0221
+    },
+    "en_cok_seferli_duraklar": {
+      "fayda": 13712,
+      "nufus": 8551,
+      "talep_payi": 0.0558
+    }
+  },
+  "ayni_kalan_secim": {
+    "yurume_200_m": 0.26,
+    "yurume_400_m": 0.48,
+    "kus_ucusu_mesafe": 0.3,
+    "bekleme_agirligi_0.25": 0.64,
+    "bekleme_agirligi_0.75": 0.84,
+    "faaliyet_payi_0.0": 0.1,
+    "faaliyet_payi_0.5": 0.8,
+    "faaliyet_payi_1.0": 0.92
+  },
+  "sehir": "Adana",
+  "yil": "2026",
+  "uretim_tarihi": "2026-12-22",
+  "tarifedeki_durak": 6441,
+  "puanlanan_durak": 2926,
+  "ilk_yuzde10_durak": 293,
+  "ilk_yuzde10_kararli_pay": 0.816,
+  "ayarlar": {
+    "start_hour": 11,
+    "end_hour": 17,
+    "max_wait_min": 15.0,
+    "wait_weight": 0.5,
+    "max_road_distance_m": 100.0,
+    "walk_m": 300.0,
+    "cell_m": 100.0,
+    "min_trips": 12,
+    "activity_share": 0.75
+  },
+  "sinirlamalar": [
+    "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
+    "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
+    "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
+    "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
+    "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
+    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
+  ],
+  "durak_turu": "otobüs",
+  "kaynak": "Tarife: kk-gtfs (CC0), Kentkart verisinden topluluk tarafından derlenmiştir; resmi belediye GTFS'i değildir.",
+  "resmi_tarife": false
+}

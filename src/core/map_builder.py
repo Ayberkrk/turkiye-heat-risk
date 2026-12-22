@@ -210,6 +210,33 @@ def _load_night_lst(config: CityConfig, default_year: str) -> gpd.GeoDataFrame |
     return night_gdf
 
 
+_DOWNLOAD_LINK_END = "Verileri indir (Excel, CSV, görseller)</a>"
+
+
+def stop_map_link(city_id: str) -> str:
+    """Durak haritası üretilmiş şehrin panel bağlantısı, yoksa boş metin (bkz. stop_heat.py)."""
+    if not (DOCS_DIR / city_id / "duraklar" / "index.html").exists():
+        return ""
+    return (f"<br>\n        <a href='{escape(SITE_URL)}/{escape(city_id)}/duraklar/' "
+            "style='color:#fdae6b; font-size:13px;'>Durak ısı riski ve gölgelik haritası</a>")
+
+
+def add_stop_map_link(city_id: str) -> bool:
+    """Yayındaki şehir sayfasına durak bağlantısını ekler; harita yeniden üretilmez.
+
+    Şehir haritasını baştan kurmak uydu verisi ister, durak analizi istemez.
+    """
+    page, link = DOCS_DIR / city_id / "index.html", stop_map_link(city_id)
+    if not link or not page.exists():
+        return False
+    html = page.read_text(encoding="utf-8")
+    if link in html or html.count(_DOWNLOAD_LINK_END) != 1:
+        return False
+    with atomic_output_path(page) as temporary:
+        temporary.write_text(html.replace(_DOWNLOAD_LINK_END, _DOWNLOAD_LINK_END + link), encoding="utf-8")
+    return True
+
+
 def _base_map(config: CityConfig, roads: gpd.GeoDataFrame, years: list[str], default_year: str,
               night_gdf: gpd.GeoDataFrame | None):
     """Ortak folium haritasını (katmanlar, lejant, kontrol paneli) kurar."""
@@ -363,7 +390,7 @@ def _base_map(config: CityConfig, roads: gpd.GeoDataFrame, years: list[str], def
         Alan: {escape(config.name)} (metro alanı)</small>
         <hr style='border-color:#555; margin:8px 0'>
         <a href='{escape(SITE_URL)}/{escape(config.city_id)}/indir/ozet.html' target='_blank' rel='noopener'
-           style='color:#fdae6b; font-size:13px;'>&#8681; Verileri indir (Excel, CSV, görseller)</a>
+           style='color:#fdae6b; font-size:13px;'>&#8681; Verileri indir (Excel, CSV, görseller)</a>{stop_map_link(config.city_id)}
         </div>
     </div>
     """

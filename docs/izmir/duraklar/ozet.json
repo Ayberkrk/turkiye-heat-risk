@@ -1,26 +1,40 @@
 {
   "golgelik_sayisi": 50,
   "aday_durak": 4157,
-  "kapsanan_nufus": 458222,
+  "kapsanan_nufus": 144466,
+  "kapsanan_talep_payi": 0.1381,
   "erisim_alanindaki_nufus": 3055547,
-  "en_iyiye_gore_en_az_oran": 0.928,
+  "en_iyiye_gore_en_az_oran": 0.775,
   "karsilastirma": {
     "secim": {
-      "fayda": 351569,
-      "nufus": 458222
+      "fayda": 268272,
+      "nufus": 144466,
+      "talep_payi": 0.1381
     },
     "en_riskli_duraklar": {
-      "fayda": 80175,
-      "nufus": 90574
+      "fayda": 27029,
+      "nufus": 59034,
+      "talep_payi": 0.0101
     },
     "en_cok_seferli_duraklar": {
-      "fayda": 76338,
-      "nufus": 126144
+      "fayda": 66171,
+      "nufus": 51451,
+      "talep_payi": 0.0362
     }
+  },
+  "ayni_kalan_secim": {
+    "yurume_200_m": 0.3,
+    "yurume_400_m": 0.34,
+    "kus_ucusu_mesafe": 0.26,
+    "bekleme_agirligi_0.25": 0.82,
+    "bekleme_agirligi_0.75": 0.86,
+    "faaliyet_payi_0.0": 0.12,
+    "faaliyet_payi_0.5": 0.76,
+    "faaliyet_payi_1.0": 0.84
   },
   "sehir": "İzmir",
   "yil": "2026",
-  "uretim_tarihi": "2026-12-15",
+  "uretim_tarihi": "2026-12-22",
   "tarifedeki_durak": 11894,
   "puanlanan_durak": 6394,
   "ilk_yuzde10_durak": 640,
@@ -33,14 +47,18 @@
     "max_road_distance_m": 100.0,
     "walk_m": 300.0,
     "cell_m": 100.0,
-    "min_trips": 12
+    "min_trips": 12,
+    "activity_share": 0.75
   },
   "sinirlamalar": [
-    "Durak düzeyinde biniş verisi açık değil; talep, çevrede yaşayan nüfustur. Aktarma merkezleri ve iş bölgeleri olduğundan düşük görünür.",
+    "Yalnızca otobüs durakları puanlanır; metro, tramvay, tren ve vapur dışarıdadır.",
+    "Otobüs durağı düzeyinde biniş verisi açık değil. Talebin %75'i OSM'deki gündüz faaliyeti (okul, hastane, iş, alışveriş, aktarma), %25'i çevrede yaşayan nüfustur; bu pay İstanbul raylı istasyon yolcu sayılarına dayanır, başka şehirlerde sınanmadı.",
+    "OSM'de eksik çizilmiş semtlerde faaliyet ve yaya yolu olduğundan az görünür.",
     "Mevcut gölgelikler tarifede yok; seçilen durakta zaten gölgelik olabilir, sahada kontrol edilmelidir.",
     "Bekleme tarifeden tahmindir, gecikmeleri içermez.",
-    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir.",
-    "Yürüme mesafesi kuş uçuşudur."
+    "Yüzey sıcaklığı hissedilen sıcaklık değildir ve yaklaşık 100 m çözünürlüktedir."
   ],
-  "kaynak": "Tarife: ESHOT GTFS, İzmir Büyükşehir Belediyesi Açık Veri Portalı."
+  "durak_turu": "otobüs",
+  "kaynak": "Tarife: ESHOT GTFS, İzmir Büyükşehir Belediyesi Açık Veri Portalı.",
+  "resmi_tarife": true
 }

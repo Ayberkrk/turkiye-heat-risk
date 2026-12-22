@@ -742,13 +742,19 @@ etkisi bilinmiyor.
 ## Durak ısı riski ve gölgelik yer seçimi
 
 HVI yolları puanlar; sıcağa uzun süre maruz kalan ise durakta bekleyen yolcudur.
-`stop_heat.py` HVI çıktısını resmi bir GTFS tarifesiyle birleştirir. İlk şehir
-İzmir'dir (ESHOT): [harita](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/),
-[tüm duraklar](docs/izmir/duraklar/duraklar.csv),
-[önerilen 50 durak](docs/izmir/duraklar/golgelik_onerisi.csv).
+`stop_heat.py` HVI çıktısını otobüs tarifesiyle (GTFS) birleştirir. 15 şehirde harita var:
+
+- **Resmi tarife:** [İzmir](https://ayberkrk.github.io/turkiye-heat-risk/izmir/duraklar/), [İstanbul (Fatih)](https://ayberkrk.github.io/turkiye-heat-risk/istanbul/duraklar/), [Konya](https://ayberkrk.github.io/turkiye-heat-risk/konya/duraklar/), [Gaziantep](https://ayberkrk.github.io/turkiye-heat-risk/gaziantep/duraklar/)
+- **Topluluk tarifesi** ([kk-gtfs](https://github.com/Egezenn/kk-gtfs), Kentkart verisinden, CC0): [Adana](https://ayberkrk.github.io/turkiye-heat-risk/adana/duraklar/), [Antalya](https://ayberkrk.github.io/turkiye-heat-risk/antalya/duraklar/), [Burdur](https://ayberkrk.github.io/turkiye-heat-risk/burdur/duraklar/), [Düzce](https://ayberkrk.github.io/turkiye-heat-risk/duzce/duraklar/), [Erzurum](https://ayberkrk.github.io/turkiye-heat-risk/erzurum/duraklar/), [Kastamonu](https://ayberkrk.github.io/turkiye-heat-risk/kastamonu/duraklar/), [Kırklareli](https://ayberkrk.github.io/turkiye-heat-risk/kirklareli/duraklar/), [Kocaeli](https://ayberkrk.github.io/turkiye-heat-risk/kocaeli/duraklar/), [Muğla](https://ayberkrk.github.io/turkiye-heat-risk/mugla/duraklar/), [Ordu](https://ayberkrk.github.io/turkiye-heat-risk/ordu/duraklar/)
+- **Tramvay tarifesi:** [Eskişehir](https://ayberkrk.github.io/turkiye-heat-risk/eskisehir/duraklar/), ESTRAM hatları için bu projede derlendi, resmi
+  GTFS değildir. Otobüs tarifesi olmadığından yalnızca tramvay durakları puanlanır.
+
+Her şehrin `docs/<şehir>/duraklar/` klasöründe tüm duraklar (`duraklar.csv`), öneri
+listesi (`golgelik_onerisi.csv`) ve ölçümler (`ozet.json`) bulunur.
 
 ```bash
-python stop_heat.py --city izmir --count 50
+python stop_heat.py --city izmir
+python build_docs_index.py   # yeni şehirden sonra ana sayfa bağlantısı
 ```
 
 **Durak riski (0-100)**, durağın en yakın yolunun HVI'si ile hafta içi 11:00-17:00
@@ -756,30 +762,52 @@ arasındaki ortalama beklemenin geometrik ortalamasıdır. Bekleme, hat başına
 aralığının yarısıdır (en çok 15 dakika) ve hatların sefer sayısıyla ağırlıklandırılır.
 Seferin son durağı sayılmaz, çünkü orada yolcu iner.
 
-**Yer seçimi** ağırlıklı bir maksimum kapsama problemidir: her kişi, 300 m içindeki
-gölgelikli durakların en risklisi kadar fayda sağlar, toplam fayda en büyüklenir.
-Saatte ikiden az sefer alan duraklar aday değildir. Çözüm açgözlü yöntemle bulunur,
-en iyiye uzaklığı Lagrange gevşetmesiyle sınırlanır.
+**Talep**, %75 gündüz faaliyeti ve %25 çevrede yaşayan nüfustur. Faaliyet OSM'deki okul,
+hastane, iş yeri, alışveriş ve aktarma noktalarından tahmin edilir (`core/activity.py`).
+`--activity-share` payı değiştirir.
 
-| İzmir, 50 gölgelik | 300 m içindeki nüfus |
-|---|---|
-| **Seçim** (en iyinin en az %93'ü) | **~458.000** |
-| En çok seferli 50 aday durak | ~126.000 |
-| En riskli 50 aday durak | ~91.000 |
+Pay, İstanbul'daki 185 raylı istasyonun 2025 hafta içi geçiş sayılarıyla
+([İBB Açık Veri Portalı](https://data.ibb.gov.tr/dataset/rayli-sistemler-istasyon-bazli-yolcu-ve-yolculuk-sayilari))
+sınandı (`tools/calibrate_activity.py`). Aşağıda, modelin kurulurken görmediği ilçelerdeki
+istasyonları ne kadar açıkladığı var (600 m yürüme alanı):
 
-**Sonucun dayanıklılığı.** Bekleme ağırlığı 0,25-0,75 ya da bekleme tavanı 10-20
-dakika olduğunda 50 durağın 35-43'ü aynı kalır. Yürüme mesafesi 200 ya da 400 m
-alınırsa yalnızca 9-18'i aynıdır; Karabağlar ve Buca ise her denemede seçimin
-çoğunluğunu oluşturur. Liste bu yüzden kesin duraklar değil, öncelikli bölgeler
-olarak okunmalıdır. Risk sıralamasında ilk %10'daki durakların %57'si ağırlık
-değişse de orada kalır (`kararlilik` sütunu).
+| Faaliyetin payı | 0 | 0,25 | 0,50 | **0,75** | 1 |
+|---|---|---|---|---|---|
+| R² | 0,04 | 0,16 | 0,23 | **0,26** | 0,20 |
 
-**Sınırlamalar.** Durak düzeyinde biniş verisi açık olmadığı için talep, çevrede
-yaşayan nüfustur; aktarma merkezleri ve iş bölgeleri olduğundan düşük görünür.
-Mevcut gölgelikler bilinmez, öneriler sahada doğrulanmalıdır. Bekleme tarifeden
-tahmindir, yürüme mesafesi kuş uçuşudur. OSM'deki durak verisi bu analiz için
-yeterli olmayabilir (ör. Eskişehir'de yaklaşık 120 otobüs durağı), bu yüzden yeni
-şehir için resmi GTFS gerekir: `--gtfs dosya.zip` ya da `GTFS_FEEDS` kaydı.
+En iyi uyum 0,92-0,95'tedir (%95 aralık 0,62-1,00). Otobüs durağı raylı istasyona göre konuta
+daha bağlı ve OSM başka şehirlerde daha eksik olabileceği için aralığın alt yanındaki 0,75
+kullanılır. R² düşüktür: nüfus ve faaliyet, istasyonlar arasındaki farkın yalnızca dörtte
+birini açıklar.
+
+**Yer seçimi** ağırlıklı bir maksimum kapsama problemidir: talep, OSM yol ağında 300 m
+yürüyerek ulaşılan gölgelikli durakların en risklisi kadar fayda sağlar, toplam fayda en
+büyüklenir. Saatte ikiden az sefer alan duraklar aday değildir. Çözüm açgözlü yöntemle
+bulunur, en iyiye uzaklığı Lagrange gevşetmesiyle sınırlanır. Gölgelik sayısı 50'dir,
+küçük şehirlerde aday durakların onda biri.
+
+| İzmir, 50 gölgelik | Kapsanan talep | 300 m yürümedeki nüfus |
+|---|---|---|
+| **Seçim** (en iyinin en az %78'i) | **%13,8** | **~144.000** |
+| En çok seferli 50 aday durak | %3,6 | ~51.000 |
+| En riskli 50 aday durak | %1,0 | ~59.000 |
+
+Yol ağı mesafesi kuş uçuşu 300 m'lik dairenin ortalama %40'ı kadar alana ulaşır; ilk
+sürümdeki ~458.000 kişi bu yüzden fazla iyimserdi.
+
+**Sonucun dayanıklılığı.** İzmir'de bekleme ağırlığı 0,25-0,75 ya da faaliyet payı 0,5-1
+olduğunda seçimin %76-86'sı aynı kalır. Yürüme mesafesi 200 ya da 400 m alınırsa
+%30-34'ü, talep yalnızca konut nüfusu olursa %12'si aynıdır. Liste kesin duraklar değil,
+öncelikli bölgeler olarak okunmalıdır (İzmir'de 50 önerinin 28'i Konak, Buca ve
+Karabağlar'da). Her şehrin oranları `ozet.json` içindeki `ayni_kalan_secim` alanındadır.
+
+**Sınırlamalar.** Otobüs durağı düzeyinde biniş verisi açık değildir; faaliyet payı raylı
+istasyonlardan taşınmıştır ve İstanbul dışında sınanmamıştır. OSM'nin eksik olduğu semtlerde
+faaliyet düşük çıkar. Eskişehir dışında yalnızca otobüs durakları puanlanır. Mevcut
+gölgelikler bilinmez, öneriler sahada doğrulanmalıdır. Bekleme tarifeden tahmindir.
+Skorlar şehir içinde ölçeklendiği için şehirler birbiriyle karşılaştırılamaz. Yeni şehir için GTFS gerekir: `--gtfs dosya.zip`
+ya da `GTFS_FEEDS` kaydı; OSM durakları çoğu şehirde yetersizdir.
+
 
 ## 2020 → 2026: Bulgular
 
@@ -1053,6 +1081,8 @@ turkiye-heat-risk/
 │   │   ├── sensitivity.py     #   yol tamponu duyarlılığı ve 2020-2026 Shapley ayrıştırması
 │   │   ├── export.py          #   şehir veri paketi
 │   │   ├── osm_amenities.py   #   sağlık/yeşil alan/bina katmanları (OSM'den)
+│   │   ├── walk_network.py    #   OSM yol ağında yürüme mesafesi
+│   │   ├── activity.py        #   OSM'den gündüz faaliyeti
 │   │   ├── hvi.py             #   çok bileşenli HVI hesaplama
 │   │   ├── map_builder.py     #   interaktif Folium haritası (çevrimdışı + barındırma sürümü)
 │   │   ├── night_lst.py       #   isteğe bağlı: mahalle ölçeğinde MODIS gece ısı adası katmanı

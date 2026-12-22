@@ -5,10 +5,18 @@ değişiklikleri sürüm sürüm listeler.
 
 ## Unreleased
 
-- **Durak ısı riski ve gölgelik yer seçimi**: `stop_heat.py`, HVI'yi resmi GTFS
-  tarifesiyle birleştirip durakları puanlıyor ve sınırlı sayıda gölgelik için
-  durak seçiyor (`core/transit_stops.py`). İlk şehir İzmir: 6.394 durak,
-  harita ve tablolar `docs/izmir/duraklar/` altında.
+- **Durak ısı riski ve gölgelik yer seçimi**: `stop_heat.py`, HVI'yi otobüs
+  tarifesiyle (GTFS) birleştirip durakları puanlıyor ve sınırlı sayıda gölgelik
+  için durak seçiyor (`core/transit_stops.py`). 15 şehir: İzmir, İstanbul (Fatih),
+  Konya, Gaziantep, Adana, Antalya, Burdur, Düzce, Erzurum, Kastamonu, Kırklareli,
+  Kocaeli, Muğla, Ordu ve Eskişehir (yalnızca tramvay).
+- Yürüme mesafesi kuş uçuşu değil, OSM yol ağı üzerinden (`core/walk_network.py`).
+- Talep konut nüfusuna ek olarak gündüz faaliyetini de sayıyor (`core/activity.py`,
+  `--activity-share`). Faaliyetin payı (0,75) İstanbul'daki 185 raylı istasyonun
+  2025 yolcu sayılarıyla sınandı (`tools/calibrate_activity.py`). `ozet.json` her varsayım için seçimin ne kadarının aynı
+  kaldığını veriyor.
+- Durak haritalarına ana sayfadan, şehir kartlarından ve şehir haritalarından
+  bağlantı var.
 
 ## 2.1.2 - 2026-12-15
 
