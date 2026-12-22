@@ -18,18 +18,26 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Yükleme ve dağıtım ayrı işlerdir: aynı işte dağıtım, paket GitHub'ın listesine
+# düşmeden onu arayıp "0 artifact" hatası veriyordu. Başarısız dağıtım, paket
+# yeniden yüklenmeden tek başına tekrar çalıştırılabilir.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
